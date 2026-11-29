@@ -58,6 +58,11 @@ Orquestador principal (`ProcesoMatricula`) y frontend web integrado.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\mvnw.cmd spring-boot:run
 ```
+## Terminal 4- "REPORTES SERVICE"
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
+.\mvnw.cmd -f reportes-service\pom.xml spring-boot:run
+```
 
 > **Nota:** Si PowerShell ya tiene `JAVA_HOME` configurado en las variables del sistema, no hace falta escribir la primera línea.
 

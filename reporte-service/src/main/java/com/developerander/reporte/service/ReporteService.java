@@ -86,4 +86,45 @@ public class ReporteService {
         log.info("📋 [REPORTE] Listando matrículas con estado: {}", estado);
         return matriculaClient.obtenerPorEstado(estado.toUpperCase(), authHeader);
     }
+
+    // ── GENERAR CSV ───────────────────────────────────────────────────
+    // Convierte el listado de matrículas en bytes UTF-8 de un CSV con BOM
+    // para que Excel lo abra correctamente con tildes y ñ.
+    // Si estado == null o vacío, exporta todas.
+    public byte[] generarCsv(String estado, String authHeader) {
+        log.info("📥 [REPORTE] Generando CSV, estado='{}' ...", estado);
+
+        List<MatriculaDto> lista;
+        if (estado != null && !estado.isBlank()) {
+            lista = matriculaClient.obtenerPorEstado(estado.toUpperCase(), authHeader);
+        } else {
+            lista = matriculaClient.obtenerTodasLasMatriculas(authHeader);
+        }
+
+        StringBuilder sb = new StringBuilder();
+        // BOM UTF-8 — necesario para que Excel reconozca tildes y ñ al abrir el CSV
+        sb.append('\uFEFF');
+        // Cabecera
+        sb.append("ID_MATRICULA,ID_ESTUDIANTE,ID_CARGO,ID_AULA,FECHA_MATRICULA,ESTADO\n");
+        // Filas
+        for (MatriculaDto m : lista) {
+            sb.append(safeObj(m.getIdMatricula())).append(',')
+              .append(safeObj(m.getIdEstudiante())).append(',')
+              .append(safeObj(m.getIdCargo())).append(',')
+              .append(safeObj(m.getIdAula())).append(',')
+              .append(m.getFechaMatricula() != null ? m.getFechaMatricula().toString() : "").append(',')
+              .append(safeObj(m.getEstado())).append('\n');
+        }
+
+        log.info("📥 [REPORTE] CSV generado con {} filas", lista.size());
+        return sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    private String safeObj(Object val) {
+        return val != null ? val.toString() : "";
+    }
+
+    private String safe(String val) {
+        return val != null ? val : "";
+    }
 }

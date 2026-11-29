@@ -7,10 +7,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 // ══════════════════════════════════════════════════════════════════════
@@ -23,7 +25,10 @@ import java.util.List;
 // No modifica datos — solo consulta y presenta estadísticas.
 // ══════════════════════════════════════════════════════════════════════
 @RestController
-@CrossOrigin(origins = "*")
+// exposedHeaders → permite que el JS del frontend lea X-Correlation-ID
+// y Content-Disposition desde response.headers.get() después del fetch().
+// Sin esto el browser bloquea la lectura por política CORS.
+@CrossOrigin(origins = "*", exposedHeaders = {"X-Correlation-ID", "Content-Disposition"})
 @RequestMapping("/api/v1/reportes")
 @Tag(name = "Reportes", description = "Consultas y estadísticas agregadas de matrículas escolares")
 public class ReporteController {
@@ -46,7 +51,9 @@ public class ReporteController {
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
         ResumenReporteDto resumen = reporteService.generarResumen(authHeader);
-        return ResponseEntity.ok(resumen);
+        return ResponseEntity.ok()
+                .header("X-Correlation-ID", safeCorr())
+                .body(resumen);
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -63,7 +70,9 @@ public class ReporteController {
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
         List<MatriculaDto> lista = reporteService.listarTodasLasMatriculas(authHeader);
-        return ResponseEntity.ok(lista);
+        return ResponseEntity.ok()
+                .header("X-Correlation-ID", safeCorr())
+                .body(lista);
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -82,6 +91,44 @@ public class ReporteController {
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
         List<MatriculaDto> lista = reporteService.listarPorEstado(estado, authHeader);
-        return ResponseEntity.ok(lista);
+        return ResponseEntity.ok()
+                .header("X-Correlation-ID", safeCorr())
+                .body(lista);
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // GET /api/v1/reportes/matriculas/csv
+    // Descarga el listado de matrículas como archivo CSV.
+    // Parámetro opcional ?estado=REGISTRADA|ANULADA  (sin valor = todas)
+    // ══════════════════════════════════════════════════════════════════
+    @Operation(
+        summary = "Descargar reporte en CSV",
+        description = "Genera y descarga un archivo CSV con el listado de matrículas. "
+                    + "Parámetro opcional 'estado' para filtrar: REGISTRADA | ANULADA. "
+                    + "Sin parámetro descarga todas."
+    )
+    @ApiResponse(responseCode = "200", description = "Archivo CSV generado exitosamente")
+    @GetMapping("/matriculas/csv")
+    public ResponseEntity<byte[]> descargarCsv(
+            @Parameter(description = "Filtro opcional de estado: REGISTRADA | ANULADA")
+            @RequestParam(required = false) String estado,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
+
+        byte[] csv = reporteService.generarCsv(estado, authHeader);
+
+        String sufijo  = (estado != null && !estado.isBlank()) ? "_" + estado.toLowerCase() : "_todas";
+        String archivo = "matriculas" + sufijo + "_" + LocalDate.now() + ".csv";
+
+        return ResponseEntity.ok()
+                .header("Content-Type", "text/csv; charset=UTF-8")
+                .header("Content-Disposition", "attachment; filename=\"" + archivo + "\"")
+                .header("X-Correlation-ID", safeCorr())
+                .body(csv);
+    }
+
+    // ── Helper: evita NullPointerException si el MDC no tiene valor ──
+    private String safeCorr() {
+        String v = MDC.get("correlationId");
+        return v != null ? v : "";
     }
 }
