@@ -54,6 +54,36 @@
             font-size: 0.85rem;
             color: #64748b;
         }
+        /* ── Módulo Reportes ── */
+        .nav-tab-modulo .nav-link {
+            color: #475569;
+            font-size: 0.88rem;
+            padding: 0.4rem 1rem;
+            border-radius: 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-tab-modulo .nav-link.active {
+            color: #1a365d;
+            font-weight: 600;
+            border-bottom: 2px solid #1a365d;
+            background: transparent;
+        }
+        .stat-reporte {
+            border-left: 4px solid;
+            border-radius: 6px;
+        }
+        .stat-reporte.azul  { border-left-color: #3b82f6; background: #eff6ff; }
+        .stat-reporte.verde { border-left-color: #22c55e; background: #f0fdf4; }
+        .stat-reporte.rojo  { border-left-color: #ef4444; background: #fef2f2; }
+        .mes-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
     </style>
 </head>
 <body>
@@ -75,6 +105,9 @@
                 </a>
                 <a href="http://localhost:8085/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-warning d-none d-md-flex align-items-center gap-1">
                     <i class="bi bi-shield-lock"></i> Swagger Auth (8085)
+                </a>
+                <a href="http://localhost:8084/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-info d-none d-md-flex align-items-center gap-1">
+                    <i class="bi bi-bar-chart-line"></i> Swagger Reportes (8084)
                 </a>
                 <div id="userHeaderInfo" class="text-end text-white d-none border-start ps-3 border-secondary">
                     <span class="d-block small fw-bold"><i class="bi bi-person-circle"></i> <span id="lblNombreUsuario">-</span></span>
@@ -134,19 +167,136 @@
         </div>
     </div>
 
+    <!-- ══════════════════════════════════════════════════════════
+         MÓDULO REPORTES — consume reporte-service (puerto 8084)
+         ══════════════════════════════════════════════════════════ -->
+    <div id="moduloReportes" class="d-none">
+        <div class="container-fluid px-4 py-4">
+
+            <!-- ALERTA SOA -->
+            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
+                <div>
+                    <i class="bi bi-bar-chart-line-fill text-info me-1"></i>
+                    <strong>Reporte-Service (8084):</strong>
+                    <span class="text-muted ms-1">Datos consultados vía SOA al microservice-colegio (8080). Sin BD propia.</span>
+                </div>
+                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                    <span class="badge bg-info text-dark"><i class="bi bi-plug-fill"></i> GET /api/v1/reportes</span>
+                    <span class="badge bg-dark font-monospace" id="txtCorrReporte">X-Correlation-ID: —</span>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE ESTADÍSTICAS -->
+            <div class="row g-3 mb-4" id="tarjetasResumen">
+                <div class="col-md-4">
+                    <div class="card stat-reporte azul p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Total Matrículas</div>
+                        <h2 class="fw-bold mb-0 text-primary" id="rptTotal">—</h2>
+                        <small class="text-muted">Registros en el sistema</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-reporte verde p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Registradas</div>
+                        <h2 class="fw-bold mb-0 text-success" id="rptRegistradas">—</h2>
+                        <small class="text-muted">Estado REGISTRADA</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-reporte rojo p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Anuladas</div>
+                        <h2 class="fw-bold mb-0 text-danger" id="rptAnuladas">—</h2>
+                        <small class="text-muted">Estado ANULADA</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA: DESGLOSE POR MES + LISTADO DETALLE -->
+            <div class="row g-4">
+
+                <!-- DESGLOSE POR MES -->
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-calendar2-week text-info me-1"></i>Matrículas por Mes</span>
+                            <button class="btn btn-sm btn-outline-info py-0" onclick="cargarReporteResumen()">
+                                <i class="bi bi-arrow-clockwise"></i> Actualizar
+                            </button>
+                        </div>
+                        <div class="card-body" id="rptPorMesContainer">
+                            <div class="text-center text-muted small py-3">
+                                <i class="bi bi-info-circle me-1"></i>Haz clic en «Actualizar» para cargar
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top py-2 small text-muted">
+                            <span id="rptGeneradoEn">Generado: —</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LISTADO DETALLADO -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-table text-info me-1"></i>Listado de Matrículas (desde reporte-service)</span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary active" id="rptFiltroTodas" onclick="filtroReporte('TODAS')">Todas</button>
+                                <button class="btn btn-outline-secondary" id="rptFiltroReg" onclick="filtroReporte('REGISTRADA')">Registradas</button>
+                                <button class="btn btn-outline-secondary" id="rptFiltroAnul" onclick="filtroReporte('ANULADA')">Anuladas</button>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="width:40px">#</th>
+                                            <th>ID Matrícula</th>
+                                            <th>ID Estudiante</th>
+                                            <th style="width:105px">Fecha</th>
+                                            <th class="text-center" style="width:120px">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rptTablaBody">
+                                        <tr><td colspan="5" class="text-center text-muted small py-4">
+                                            Selecciona un filtro para cargar datos del reporte-service
+                                        </td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between">
+                            <span><i class="bi bi-cloud-arrow-down text-info"></i> Fuente: <code>reporte-service:8084 → microservice-colegio:8080</code></span>
+                            <span id="rptContador">—</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    </div><!-- /vistaDashboard -->
+
     <!-- VISTA 2: PANEL PRINCIPAL DE MATRÍCULAS (PROTEGIDO CON JWT) -->
     <div id="vistaDashboard" class="d-none">
-        <!-- SUB-BARRA / BREADCRUMB -->
-        <div class="bg-white border-bottom py-2">
+        <!-- SUB-BARRA / TABS DE MÓDULOS -->
+        <div class="bg-white border-bottom">
             <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0 small">
-                        <li class="breadcrumb-item"><a href="#"><i class="bi bi-house"></i> Inicio</a></li>
-                        <li class="breadcrumb-item">Módulo Académico</li>
-                        <li class="breadcrumb-item active" aria-current="page">Registro de Matrículas 2026</li>
-                    </ol>
-                </nav>
-                <div class="small text-muted">
+                <ul class="nav nav-tab-modulo mb-0" id="tabsModulo">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="mostrarModulo('matriculas', this)">
+                            <i class="bi bi-pencil-square me-1"></i>Matrículas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="mostrarModulo('reportes', this)">
+                            <i class="bi bi-bar-chart-line me-1"></i>Reportes
+                            <span class="badge bg-info text-dark ms-1" style="font-size:0.65rem;">8084</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="small text-muted py-2">
                     <i class="bi bi-calendar3"></i> Año Lectivo 2026
                 </div>
             </div>
@@ -154,7 +304,7 @@
 
         <!-- CONTENIDO PRINCIPAL -->
         <div class="container-fluid px-4 py-4">
-
+            <div id="moduloMatriculas">
             <!-- ALERTA DE MEDIACIÓN ESB (TRAZABILIDAD + JWT) -->
             <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
                 <div>
@@ -356,14 +506,125 @@
         </div>
     </div>
 
+    <!-- ══════════════════════════════════════════════════════════
+         MÓDULO REPORTES — consume reporte-service (puerto 8084)
+         ══════════════════════════════════════════════════════════ -->
+    <div id="moduloReportes" class="d-none">
+        <div class="container-fluid px-4 py-4">
+
+            <!-- ALERTA SOA -->
+            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
+                <div>
+                    <i class="bi bi-bar-chart-line-fill text-info me-1"></i>
+                    <strong>Reporte-Service (8084):</strong>
+                    <span class="text-muted ms-1">Datos consultados vía SOA al microservice-colegio (8080). Sin BD propia.</span>
+                </div>
+                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                    <span class="badge bg-info text-dark"><i class="bi bi-plug-fill"></i> GET /api/v1/reportes</span>
+                    <span class="badge bg-dark font-monospace" id="txtCorrReporte">X-Correlation-ID: —</span>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE ESTADÍSTICAS -->
+            <div class="row g-3 mb-4" id="tarjetasResumen">
+                <div class="col-md-4">
+                    <div class="card stat-reporte azul p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Total Matrículas</div>
+                        <h2 class="fw-bold mb-0 text-primary" id="rptTotal">—</h2>
+                        <small class="text-muted">Registros en el sistema</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-reporte verde p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Registradas</div>
+                        <h2 class="fw-bold mb-0 text-success" id="rptRegistradas">—</h2>
+                        <small class="text-muted">Estado REGISTRADA</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-reporte rojo p-3 h-100">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Anuladas</div>
+                        <h2 class="fw-bold mb-0 text-danger" id="rptAnuladas">—</h2>
+                        <small class="text-muted">Estado ANULADA</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA: DESGLOSE POR MES + LISTADO DETALLE -->
+            <div class="row g-4">
+
+                <!-- DESGLOSE POR MES -->
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-calendar2-week text-info me-1"></i>Matrículas por Mes</span>
+                            <button class="btn btn-sm btn-outline-info py-0" onclick="cargarReporteResumen()">
+                                <i class="bi bi-arrow-clockwise"></i> Actualizar
+                            </button>
+                        </div>
+                        <div class="card-body" id="rptPorMesContainer">
+                            <div class="text-center text-muted small py-3">
+                                <i class="bi bi-info-circle me-1"></i>Haz clic en «Actualizar» para cargar
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top py-2 small text-muted">
+                            <span id="rptGeneradoEn">Generado: —</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LISTADO DETALLADO -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-table text-info me-1"></i>Listado de Matrículas (desde reporte-service)</span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary active" id="rptFiltroTodas" onclick="filtroReporte('TODAS')">Todas</button>
+                                <button class="btn btn-outline-secondary" id="rptFiltroReg" onclick="filtroReporte('REGISTRADA')">Registradas</button>
+                                <button class="btn btn-outline-secondary" id="rptFiltroAnul" onclick="filtroReporte('ANULADA')">Anuladas</button>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="width:40px">#</th>
+                                            <th>ID Matrícula</th>
+                                            <th>ID Estudiante</th>
+                                            <th style="width:105px">Fecha</th>
+                                            <th class="text-center" style="width:120px">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rptTablaBody">
+                                        <tr><td colspan="5" class="text-center text-muted small py-4">
+                                            Selecciona un filtro para cargar datos del reporte-service
+                                        </td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between">
+                            <span><i class="bi bi-cloud-arrow-down text-info"></i> Fuente: <code>reporte-service:8084 → microservice-colegio:8080</code></span>
+                            <span id="rptContador">—</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    </div><!-- /vistaDashboard -->
+
     <!-- PIE DE PÁGINA UNIVERSITARIO -->
     <footer class="footer-utp py-3 mt-5">
         <div class="container-fluid px-4 text-center">
             <p class="mb-1 fw-semibold text-secondary">
-                Facultad de Ingeniería • Carrera de Ingeniería de Sistemas e Informática
+                IEP SEÑOR DE LOS MILAGROS PIURA
             </p>
             <p class="mb-0 text-muted" style="font-size: 0.8rem;">
-                Curso: Arquitectura Orientada a Servicios (SOA) • Avance 3 (APF3) • Docente: Mg. Kenky Rodríguez López
+                Propietario:Anderson Oliva Seminario
             </p>
         </div>
     </footer>
@@ -373,11 +634,14 @@
 
     <!-- LÓGICA JAVASCRIPT CONECTADA A AUTH-SERVICE (8085) + MATRICULA-SERVICE (8080) -->
     <script>
-        const AUTH_URL = 'http://localhost:8085/api/v1/auth/login';
+        const AUTH_URL            = 'http://localhost:8085/api/v1/auth/login';
         const ENDPOINT_MATRICULAS = '/api/v1/matriculas';
+        const REPORTE_URL         = 'http://localhost:8084/api/v1/reportes';
 
-        let registrosGlobales = [];
-        let estadoFiltroActual = 'TODAS';
+        let registrosGlobales   = [];
+        let estadoFiltroActual  = 'TODAS';
+        let rptDatosGlobales    = [];   // caché del listado del reporte-service
+        let rptFiltroActual     = 'TODAS';
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
@@ -707,6 +971,124 @@
             document.getElementById('txtIdCargo').value = gen();
             document.getElementById('txtIdAula').value = gen();
             document.getElementById('selectEstudiantePreset').value = 'CUSTOM';
+        }
+
+        // ══════════════════════════════════════════════════════════
+        // MÓDULO REPORTES — funciones que consumen reporte-service
+        // ══════════════════════════════════════════════════════════
+
+        function mostrarModulo(modulo, linkEl) {
+            // Ocultar/mostrar paneles
+            document.getElementById('moduloMatriculas').classList.add('d-none');
+            document.getElementById('moduloReportes').classList.add('d-none');
+            document.getElementById('modulo' + modulo.charAt(0).toUpperCase() + modulo.slice(1)).classList.remove('d-none');
+
+            // Marcar tab activa
+            document.querySelectorAll('#tabsModulo .nav-link').forEach(l => l.classList.remove('active'));
+            linkEl.classList.add('active');
+
+            // Auto-cargar al abrir Reportes
+            if (modulo === 'reportes') {
+                cargarReporteResumen();
+                filtroReporte('TODAS');
+            }
+        }
+
+        // Carga el resumen estadístico desde GET /api/v1/reportes/resumen
+        async function cargarReporteResumen() {
+            try {
+                const res = await fetch(`${REPORTE_URL}/resumen`, {
+                    headers: authHeaders()
+                });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrReporte').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                document.getElementById('rptTotal').innerText       = data.totalMatriculas ?? '—';
+                document.getElementById('rptRegistradas').innerText = data.matriculasRegistradas ?? '—';
+                document.getElementById('rptAnuladas').innerText    = data.matriculasAnuladas ?? '—';
+                document.getElementById('rptGeneradoEn').innerText  = 'Generado: ' + (data.generadoEn ? data.generadoEn.substring(0,19).replace('T',' ') : '—');
+
+                // Desglose por mes
+                const container = document.getElementById('rptPorMesContainer');
+                const porMes = data.matriculasPorMes || {};
+                const meses  = Object.keys(porMes).sort().reverse();
+
+                if (meses.length === 0) {
+                    container.innerHTML = '<p class="text-muted small text-center py-3">Sin datos disponibles</p>';
+                } else {
+                    const max = Math.max(...Object.values(porMes));
+                    container.innerHTML = meses.map(mes => `
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="mes-badge">${mes}</span>
+                                <strong>${porMes[mes]}</strong>
+                            </div>
+                            <div class="progress" style="height:8px">
+                                <div class="progress-bar bg-info" style="width:${Math.round(porMes[mes]/max*100)}%"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                document.getElementById('rptPorMesContainer').innerHTML =
+                    `<div class="alert alert-warning small py-2">No se pudo conectar con reporte-service (8084): ${err.message}</div>`;
+            }
+        }
+
+        // Carga el listado desde GET /api/v1/reportes/matriculas o /matriculas/estado/{estado}
+        async function filtroReporte(estado) {
+            rptFiltroActual = estado;
+            ['TODAS','REGISTRADA','ANULADA'].forEach(e => {
+                const btn = document.getElementById('rptFiltro' + (e === 'TODAS' ? 'Todas' : e === 'REGISTRADA' ? 'Reg' : 'Anul'));
+                btn.classList.toggle('active', e === estado);
+            });
+
+            const url = estado === 'TODAS'
+                ? `${REPORTE_URL}/matriculas`
+                : `${REPORTE_URL}/matriculas/estado/${estado}`;
+
+            const tbody = document.getElementById('rptTablaBody');
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-3"><span class="spinner-border spinner-border-sm text-info"></span> Consultando reporte-service...</td></tr>`;
+
+            try {
+                const res = await fetch(url, { headers: authHeaders() });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrReporte').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                rptDatosGlobales = await res.json();
+                renderizarTablaReporte();
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5"><div class="alert alert-warning small py-2 m-0">No se pudo conectar con reporte-service (8084): ${err.message}</div></td></tr>`;
+                document.getElementById('rptContador').innerText = 'Error de conexión';
+            }
+        }
+
+        function renderizarTablaReporte() {
+            const tbody = document.getElementById('rptTablaBody');
+            document.getElementById('rptContador').innerText = `${rptDatosGlobales.length} registro(s)`;
+
+            if (rptDatosGlobales.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted small py-4">Sin registros para el filtro seleccionado.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rptDatosGlobales.map((m, i) => {
+                const badge = m.estado === 'REGISTRADA'
+                    ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2">REGISTRADA</span>'
+                    : '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2">ANULADA</span>';
+                return `
+                    <tr>
+                        <td class="text-center text-muted small">${i + 1}</td>
+                        <td><span class="uuid-code" title="${m.idMatricula}">${m.idMatricula}</span></td>
+                        <td><small class="font-monospace text-secondary">${(m.idEstudiante||'').substring(0,18)}…</small></td>
+                        <td><small>${m.fechaMatricula || '—'}</small></td>
+                        <td class="text-center">${badge}</td>
+                    </tr>`;
+            }).join('');
         }
     </script>
 </body>
