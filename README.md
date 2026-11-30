@@ -18,7 +18,9 @@ Backend modular basado en Arquitectura Orientada a Servicios (SOA) desarrollado 
 | :--- | :--- | :---: | :--- |
 | `auth-service` | `/auth-service` | `8085` | `colegio_auth_db` |
 | `tesoreria-service` | `/tesoreria-service` | `8081` | `colegio_tesoreria_db` |
+| `alumnos-service` | `/alumnos-service` | `8082` | `colegio_estudiante_db` |
 | `matricula-service` | `/` (raíz) | `8080` | `colegio_matricula_db` |
+| `reporte-service` | `/reporte-service` | `8084` | *(sin BD propia)* |
 
 ---
 
@@ -52,16 +54,24 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\mvnw.cmd -f tesoreria-service\pom.xml spring-boot:run
 ```
 
-### Terminal 3 — `matricula-service` (Puerto 8080)
+### Terminal 3 — `alumnos-service` (Puerto 8082)
+Gestión de estudiantes reales y apoderados en `colegio_estudiante_db`.
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
+.\mvnw.cmd -f alumnos-service\pom.xml spring-boot:run
+```
+
+### Terminal 4 — `matricula-service` (Puerto 8080)
 Orquestador principal (`ProcesoMatricula`) y frontend web integrado.
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\mvnw.cmd spring-boot:run
 ```
-## Terminal 4- "REPORTES SERVICE"
+
+### Terminal 5 — `reporte-service` (Puerto 8084)
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
-.\mvnw.cmd -f reportes-service\pom.xml spring-boot:run
+.\mvnw.cmd -f reporte-service\pom.xml spring-boot:run
 ```
 
 > **Nota:** Si PowerShell ya tiene `JAVA_HOME` configurado en las variables del sistema, no hace falta escribir la primera línea.
@@ -75,6 +85,8 @@ Una vez levantados los 3 servicios:
 - **Sistema Web (Frontend):** `http://localhost:8080`
 - **Swagger Matrícula:** `http://localhost:8080/swagger-ui.html`
 - **Swagger Tesorería:** `http://localhost:8081/swagger-ui.html`
+- **Swagger Alumnos:** `http://localhost:8082/swagger-ui.html`
+- **Swagger Reportes:** `http://localhost:8084/swagger-ui.html`
 - **Swagger Auth:** `http://localhost:8085/swagger-ui.html`
 
 ---

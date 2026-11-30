@@ -106,6 +106,9 @@
                 <a href="http://localhost:8085/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-warning d-none d-md-flex align-items-center gap-1">
                     <i class="bi bi-shield-lock"></i> Swagger Auth (8085)
                 </a>
+                <a href="http://localhost:8082/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-success d-none d-md-flex align-items-center gap-1">
+                    <i class="bi bi-people"></i> Swagger Alumnos (8082)
+                </a>
                 <a href="http://localhost:8084/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-info d-none d-md-flex align-items-center gap-1">
                     <i class="bi bi-bar-chart-line"></i> Swagger Reportes (8084)
                 </a>
@@ -174,12 +177,18 @@
             <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
                 <ul class="nav nav-tab-modulo mb-0" id="tabsModulo">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#" onclick="mostrarModulo('matriculas', this)">
+                        <a class="nav-link active" id="tabMatriculas" href="#" onclick="mostrarModulo('matriculas', this)">
                             <i class="bi bi-pencil-square me-1"></i>Matrículas
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="mostrarModulo('reportes', this)">
+                        <a class="nav-link" id="tabEstudiantes" href="#" onclick="mostrarModulo('estudiantes', this)">
+                            <i class="bi bi-people me-1"></i>Estudiantes
+                            <span class="badge bg-success-subtle text-success border border-success-subtle ms-1" style="font-size:0.65rem;">8082</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="tabReportes" href="#" onclick="mostrarModulo('reportes', this)">
                             <i class="bi bi-bar-chart-line me-1"></i>Reportes
                             <span class="badge bg-info text-dark ms-1" style="font-size:0.65rem;">8084</span>
                         </a>
@@ -514,6 +523,246 @@
         </div>
     </div>
 
+    <!-- ══════════════════════════════════════════════════════════
+         MÓDULO ESTUDIANTES — consume alumnos-service (puerto 8082)
+         ══════════════════════════════════════════════════════════ -->
+    <div id="moduloEstudiantes" class="d-none">
+        <div class="container-fluid px-4 py-4">
+
+            <!-- ALERTA SOA -->
+            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
+                <div>
+                    <i class="bi bi-people-fill text-success me-1"></i>
+                    <strong>Alumnos-Service (8082):</strong>
+                    <span class="text-muted ms-1">Gestión de estudiantes reales y apoderados en <code>colegio_estudiante_db</code> (sin duplicidad de DNI ni código).</span>
+                </div>
+                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
+                    <span class="badge bg-dark font-monospace" id="txtCorrAlumnos">X-Correlation-ID: —</span>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE RESUMEN -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase fw-semibold">Estudiantes Registrados</div>
+                                <h3 class="fw-bold mb-0 text-dark" id="estTotal">0</h3>
+                                <small class="text-muted">En <code>colegio_estudiante_db</code></small>
+                            </div>
+                            <div class="p-3 bg-success bg-opacity-10 text-success rounded">
+                                <i class="bi bi-person-badge fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase fw-semibold">Apoderados Registrados</div>
+                                <h3 class="fw-bold mb-0 text-primary" id="estTotalApoderados">0</h3>
+                                <small class="text-muted">Padres / tutores únicos por DNI</small>
+                            </div>
+                            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded">
+                                <i class="bi bi-people fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase fw-semibold">Último Código Asignado</div>
+                                <h3 class="fw-bold mb-0 text-info" id="estUltimoCodigo">—</h3>
+                                <small class="text-muted">Se autogenera si se deja vacío</small>
+                            </div>
+                            <div class="p-3 bg-info bg-opacity-10 text-info rounded">
+                                <i class="bi bi-upc-scan fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILA DE TRABAJO: FORMULARIO Y LISTADO -->
+            <div class="row g-4">
+
+                <!-- PANEL IZQUIERDO: FORMULARIO DE ESTUDIANTE + APODERADO -->
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <span id="estFormTitulo"><i class="bi bi-person-plus-fill text-success me-1"></i> Registrar Estudiante</span>
+                            <span class="badge bg-light text-dark border" id="estFormBadge">POST /api/v1/estudiantes</span>
+                        </div>
+                        <div class="card-body">
+                            <form id="formEstudiante" onsubmit="guardarEstudiante(event)">
+                                <input type="hidden" id="estEditId" value="">
+
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">DNI (8 dígitos) <span class="text-danger">*</span></label>
+                                        <input type="text" id="estDni" class="form-control form-control-sm" maxlength="8" pattern="\d{8}" placeholder="Ej: 75123456" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Código Estudiante</label>
+                                        <input type="text" id="estCodigo" class="form-control form-control-sm" maxlength="20" placeholder="Auto (Ej: 2026-0004)">
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Nombres <span class="text-danger">*</span></label>
+                                        <input type="text" id="estNombres" class="form-control form-control-sm" maxlength="100" placeholder="Ej: Sofía Valentina" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Apellidos <span class="text-danger">*</span></label>
+                                        <input type="text" id="estApellidos" class="form-control form-control-sm" maxlength="100" placeholder="Ej: Mendoza Cruz" required>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                                        <input type="date" id="estFechaNac" class="form-control form-control-sm" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Sexo <span class="text-danger">*</span></label>
+                                        <select id="estSexo" class="form-select form-select-sm" required>
+                                            <option value="F">Femenino (F)</option>
+                                            <option value="M">Masculino (M)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label small fw-bold">Dirección</label>
+                                        <input type="text" id="estDireccion" class="form-control form-control-sm" maxlength="200" placeholder="Av. / Jr. / Calle...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold">Parentesco <span class="text-danger">*</span></label>
+                                        <select id="estParentesco" class="form-select form-select-sm" required>
+                                            <option value="Padre">Padre</option>
+                                            <option value="Madre">Madre</option>
+                                            <option value="Tutor">Tutor</option>
+                                            <option value="Tío/a">Tío/a</option>
+                                            <option value="Abuelo/a">Abuelo/a</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- SECCIÓN APODERADO -->
+                                <div class="border-top pt-2 mb-3">
+                                    <label class="form-label small fw-bold mb-1">
+                                        <i class="bi bi-person-hearts text-primary"></i> Apoderado <span class="text-danger">*</span>
+                                    </label>
+                                    <select id="estSelectApoderado" class="form-select form-select-sm mb-2" onchange="toggleApoderadoForm(this.value)">
+                                        <option value="NUEVO">-- Registrar nuevo apoderado --</option>
+                                    </select>
+
+                                    <div id="estNuevoApoderadoBox" class="p-2 bg-light border rounded">
+                                        <div class="small text-muted mb-2">Datos del apoderado (si el DNI ya existe, se reutiliza sin duplicar):</div>
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-md-5">
+                                                <input type="text" id="apodDni" class="form-control form-control-sm" maxlength="8" pattern="\d{8}" placeholder="DNI Apoderado (8 díg.)">
+                                            </div>
+                                            <div class="col-md-7">
+                                                <input type="text" id="apodCelular" class="form-control form-control-sm" maxlength="15" placeholder="Celular (Ej: 987654321)">
+                                            </div>
+                                        </div>
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-md-6">
+                                                <input type="text" id="apodNombres" class="form-control form-control-sm" maxlength="100" placeholder="Nombres del apoderado">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="text" id="apodApellidos" class="form-control form-control-sm" maxlength="100" placeholder="Apellidos del apoderado">
+                                            </div>
+                                        </div>
+                                        <input type="email" id="apodCorreo" class="form-control form-control-sm" maxlength="120" placeholder="Correo electrónico (Ej: padre@gmail.com)">
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-success btn-sm py-2 fw-semibold" id="btnGuardarEstudiante">
+                                        <i class="bi bi-person-check"></i> Registrar Estudiante
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="btnCancelarEditEst" onclick="cancelarEdicionEstudiante()">
+                                        <i class="bi bi-x-circle"></i> Cancelar Edición
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div id="estMsgAlerta" class="mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL DERECHO: LISTADO DE ESTUDIANTES -->
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-table text-success"></i>
+                                <span>Padrón de Estudiantes Reales</span>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-success py-0" onclick="cargarEstudiantes()">
+                                <i class="bi bi-arrow-clockwise"></i> Actualizar
+                            </button>
+                        </div>
+                        <div class="card-body p-3">
+                            <div class="row mb-3 g-2">
+                                <div class="col-md-8">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="txtBuscarEstudiante"
+                                               placeholder="Buscar por DNI, código, nombres o apellidos..."
+                                               onkeyup="filtrarTablaEstudiantes(this.value)">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <span class="text-muted small" id="estContador">0 registro(s)</span>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="width:40px">#</th>
+                                            <th style="width:95px">Código</th>
+                                            <th style="width:85px">DNI</th>
+                                            <th>Estudiante</th>
+                                            <th>Apoderado</th>
+                                            <th class="text-center" style="width:125px">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="estTablaBody">
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted small">
+                                                <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
+                                                Cargando estudiantes desde alumnos-service (8082)...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-database-check text-success"></i> Conexión activa: <code>colegio_estudiante_db</code> (Puerto 8082)</span>
+                            <span id="estUltimaActualizacion">Actualizado: --:--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     </div><!-- /vistaDashboard -->
 
     <!-- PIE DE PÁGINA UNIVERSITARIO -->
@@ -535,12 +784,17 @@
     <script>
         const AUTH_URL            = 'http://localhost:8085/api/v1/auth/login';
         const ENDPOINT_MATRICULAS = '/api/v1/matriculas';
+        const ALUMNOS_URL         = 'http://localhost:8082/api/v1/estudiantes';
+        const APODERADOS_URL      = 'http://localhost:8082/api/v1/apoderados';
         const REPORTE_URL         = 'http://localhost:8084/api/v1/reportes';
 
         let registrosGlobales   = [];
         let estadoFiltroActual  = 'TODAS';
         let rptDatosGlobales    = [];   // caché del listado del reporte-service
         let rptFiltroActual     = 'TODAS';
+        let estudiantesGlobales = [];   // caché de estudiantes reales (8082)
+        let estudiantesMap      = {};   // idEstudiante -> objeto estudiante
+        let apoderadosGlobales  = [];   // caché de apoderados (8082)
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
@@ -563,7 +817,7 @@
                 document.getElementById('userHeaderInfo').classList.remove('d-none');
                 document.getElementById('lblNombreUsuario').innerText = nombre || 'Usuario';
                 document.getElementById('lblRolUsuario').innerText = rol || 'ROL';
-                cargarMatriculas();
+                cargarEstudiantes(true).then(() => cargarMatriculas());
             } else {
                 document.getElementById('vistaLogin').classList.remove('d-none');
                 document.getElementById('vistaDashboard').classList.add('d-none');
@@ -777,12 +1031,17 @@
                 const badge = esReg 
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-lg"></i> REGISTRADA</span>'
                     : '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1"><i class="bi bi-x-lg"></i> ANULADA</span>';
+                const est = estudiantesMap[m.idEstudiante];
+                const colEstudiante = est
+                    ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div>
+                       <small class="font-monospace text-secondary" title="${m.idEstudiante}">DNI: ${est.dni} · ${m.idEstudiante.substring(0, 12)}...</small>`
+                    : `<small class="font-monospace text-secondary" title="${m.idEstudiante}">${m.idEstudiante.substring(0, 18)}...</small>`;
 
                 return `
                     <tr>
                         <td class="text-center text-muted small">${idx + 1}</td>
                         <td><span class="uuid-code" title="${m.idMatricula}">${m.idMatricula}</span></td>
-                        <td><small class="font-monospace text-secondary" title="${m.idEstudiante}">${m.idEstudiante.substring(0, 18)}...</small></td>
+                        <td>${colEstudiante}</td>
                         <td><small>${m.fechaMatricula}</small></td>
                         <td class="text-center">${badge}</td>
                         <td class="text-center">
@@ -879,15 +1138,19 @@
         function mostrarModulo(modulo, linkEl) {
             // Ocultar/mostrar paneles
             document.getElementById('moduloMatriculas').classList.add('d-none');
+            document.getElementById('moduloEstudiantes').classList.add('d-none');
             document.getElementById('moduloReportes').classList.add('d-none');
             document.getElementById('modulo' + modulo.charAt(0).toUpperCase() + modulo.slice(1)).classList.remove('d-none');
 
             // Marcar tab activa
             document.querySelectorAll('#tabsModulo .nav-link').forEach(l => l.classList.remove('active'));
-            linkEl.classList.add('active');
+            if (linkEl) linkEl.classList.add('active');
 
-            // Auto-cargar al abrir Reportes
-            if (modulo === 'reportes') {
+            // Auto-cargar al abrir cada pestaña
+            if (modulo === 'estudiantes') {
+                cargarEstudiantes();
+                cargarApoderados();
+            } else if (modulo === 'reportes') {
                 cargarReporteResumen();
                 filtroReporte('TODAS');
             }
@@ -979,11 +1242,16 @@
                 const badge = m.estado === 'REGISTRADA'
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2">REGISTRADA</span>'
                     : '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2">ANULADA</span>';
+                const est = estudiantesMap[m.idEstudiante];
+                const colEst = est
+                    ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div>
+                       <small class="font-monospace text-secondary">DNI: ${est.dni} · ${(m.idEstudiante||'').substring(0,12)}…</small>`
+                    : `<small class="font-monospace text-secondary">${(m.idEstudiante||'').substring(0,18)}…</small>`;
                 return `
                     <tr>
                         <td class="text-center text-muted small">${i + 1}</td>
                         <td><span class="uuid-code" title="${m.idMatricula}">${m.idMatricula}</span></td>
-                        <td><small class="font-monospace text-secondary">${(m.idEstudiante||'').substring(0,18)}…</small></td>
+                        <td>${colEst}</td>
                         <td><small>${m.fechaMatricula || '—'}</small></td>
                         <td class="text-center">${badge}</td>
                     </tr>`;
@@ -1028,6 +1296,300 @@
                 alert('No se pudo descargar el CSV: ' + err.message +
                       '\n\nAsegúrate de que reporte-service (8084) está levantado.');
             }
+        }
+
+        // ══════════════════════════════════════════════════════════
+        // MÓDULO ESTUDIANTES — consume alumnos-service (puerto 8082)
+        // ══════════════════════════════════════════════════════════
+
+        async function cargarEstudiantes(silencioso = false) {
+            try {
+                const res = await fetch(ALUMNOS_URL, { headers: authHeaders() });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrAlumnos').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (res.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                estudiantesGlobales = await res.json();
+                estudiantesMap = {};
+                estudiantesGlobales.forEach(e => { estudiantesMap[e.idEstudiante] = e; });
+
+                poblarSelectEstudiantesMatricula();
+                renderizarTablaEstudiantes();
+                actualizarMetricasEstudiantes();
+                document.getElementById('estUltimaActualizacion').innerText = 'Actualizado: ' + new Date().toLocaleTimeString();
+            } catch (err) {
+                if (!silencioso) {
+                    document.getElementById('estTablaBody').innerHTML = `
+                        <tr><td colspan="6"><div class="alert alert-warning small py-2 m-0">
+                            No se pudo conectar con <code>alumnos-service (8082)</code>: ${err.message}
+                        </div></td></tr>`;
+                }
+            }
+        }
+
+        async function cargarApoderados() {
+            try {
+                const res = await fetch(APODERADOS_URL, { headers: authHeaders() });
+                if (!res.ok) return;
+                apoderadosGlobales = await res.json();
+                document.getElementById('estTotalApoderados').innerText = apoderadosGlobales.length;
+
+                const sel = document.getElementById('estSelectApoderado');
+                const valorPrevio = sel.value;
+                sel.innerHTML = '<option value="NUEVO">-- Registrar nuevo apoderado --</option>' +
+                    apoderadosGlobales.map(a =>
+                        `<option value="${a.idApoderado}">${a.apellidos}, ${a.nombres} (DNI: ${a.dni})</option>`
+                    ).join('');
+                if (valorPrevio && [...sel.options].some(o => o.value === valorPrevio)) {
+                    sel.value = valorPrevio;
+                }
+                toggleApoderadoForm(sel.value);
+            } catch (e) {
+                // Ignorar si está apagado
+            }
+        }
+
+        function poblarSelectEstudiantesMatricula() {
+            const sel = document.getElementById('selectEstudiantePreset');
+            if (!sel || estudiantesGlobales.length === 0) return;
+
+            const valorActual = document.getElementById('txtIdEstudiante').value;
+            sel.innerHTML = estudiantesGlobales.map(e =>
+                `<option value="${e.idEstudiante}">${e.apellidos}, ${e.nombres} (DNI: ${e.dni} · Cód: ${e.codigoEstudiante})</option>`
+            ).join('') + '<option value="CUSTOM">-- Ingresar otro UUID manualmente --</option>';
+
+            if ([...sel.options].some(o => o.value === valorActual)) {
+                sel.value = valorActual;
+            } else {
+                sel.selectedIndex = 0;
+                document.getElementById('txtIdEstudiante').value = sel.value;
+            }
+        }
+
+        function actualizarMetricasEstudiantes() {
+            document.getElementById('estTotal').innerText = estudiantesGlobales.length;
+            if (estudiantesGlobales.length > 0) {
+                const codigos = estudiantesGlobales.map(e => e.codigoEstudiante).filter(Boolean).sort();
+                document.getElementById('estUltimoCodigo').innerText = codigos[codigos.length - 1] || '—';
+            } else {
+                document.getElementById('estUltimoCodigo').innerText = '—';
+            }
+        }
+
+        function toggleApoderadoForm(val) {
+            const box = document.getElementById('estNuevoApoderadoBox');
+            const esNuevo = val === 'NUEVO';
+            box.classList.toggle('d-none', !esNuevo);
+            ['apodDni', 'apodNombres', 'apodApellidos', 'apodCelular', 'apodCorreo'].forEach(id => {
+                document.getElementById(id).required = esNuevo;
+            });
+        }
+
+        async function guardarEstudiante(e) {
+            e.preventDefault();
+            const editId = document.getElementById('estEditId').value;
+            const btn = document.getElementById('btnGuardarEstudiante');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Guardando...';
+
+            const apodSel = document.getElementById('estSelectApoderado').value;
+            const payload = {
+                codigoEstudiante: document.getElementById('estCodigo').value.trim() || null,
+                dni: document.getElementById('estDni').value.trim(),
+                nombres: document.getElementById('estNombres').value.trim(),
+                apellidos: document.getElementById('estApellidos').value.trim(),
+                fechaNacimiento: document.getElementById('estFechaNac').value,
+                sexo: document.getElementById('estSexo').value,
+                direccion: document.getElementById('estDireccion').value.trim() || null,
+                parentesco: document.getElementById('estParentesco').value,
+                idApoderado: apodSel !== 'NUEVO' ? apodSel : null,
+                apoderado: apodSel === 'NUEVO' ? {
+                    dni: document.getElementById('apodDni').value.trim(),
+                    nombres: document.getElementById('apodNombres').value.trim(),
+                    apellidos: document.getElementById('apodApellidos').value.trim(),
+                    celular: document.getElementById('apodCelular').value.trim(),
+                    correo: document.getElementById('apodCorreo').value.trim()
+                } : null
+            };
+
+            const url    = editId ? `${ALUMNOS_URL}/${editId}` : ALUMNOS_URL;
+            const method = editId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: authHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(payload)
+                });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrAlumnos').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (res.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+
+                const data = await res.json();
+                if (res.ok) {
+                    mostrarAlertaEstudiantes(
+                        `<strong>${editId ? 'Actualizado' : 'Registrado'} (${res.status}):</strong> ${data.apellidos}, ${data.nombres} (Código: <code>${data.codigoEstudiante}</code>)`,
+                        'success'
+                    );
+                    cancelarEdicionEstudiante();
+                    await cargarApoderados();
+                    await cargarEstudiantes();
+                } else {
+                    const cod = data.codigo ? `[${data.codigo}] ` : '';
+                    mostrarAlertaEstudiantes(`<strong>Error (${res.status}):</strong> ${cod}${data.mensaje || data.error || 'No se pudo guardar'}`, 'danger');
+                }
+            } catch (err) {
+                mostrarAlertaEstudiantes('Error de comunicación con alumnos-service (8082): ' + err.message, 'danger');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = editId
+                    ? '<i class="bi bi-check2-square"></i> Actualizar Estudiante'
+                    : '<i class="bi bi-person-check"></i> Registrar Estudiante';
+            }
+        }
+
+        function editarEstudiante(id) {
+            const est = estudiantesMap[id];
+            if (!est) return;
+
+            document.getElementById('estEditId').value = est.idEstudiante;
+            document.getElementById('estDni').value = est.dni || '';
+            document.getElementById('estCodigo').value = est.codigoEstudiante || '';
+            document.getElementById('estNombres').value = est.nombres || '';
+            document.getElementById('estApellidos').value = est.apellidos || '';
+            document.getElementById('estFechaNac').value = est.fechaNacimiento || '';
+            document.getElementById('estSexo').value = est.sexo || 'F';
+            document.getElementById('estDireccion').value = est.direccion || '';
+            document.getElementById('estParentesco').value = est.parentesco || 'Padre';
+            document.getElementById('estSelectApoderado').value = est.idApoderado || 'NUEVO';
+            toggleApoderadoForm(document.getElementById('estSelectApoderado').value);
+
+            document.getElementById('estFormTitulo').innerHTML = '<i class="bi bi-pencil-square text-warning me-1"></i> Editar Estudiante';
+            document.getElementById('estFormBadge').innerText = 'PUT /api/v1/estudiantes/{id}';
+            document.getElementById('btnGuardarEstudiante').innerHTML = '<i class="bi bi-check2-square"></i> Actualizar Estudiante';
+            document.getElementById('btnCancelarEditEst').classList.remove('d-none');
+        }
+
+        function cancelarEdicionEstudiante() {
+            document.getElementById('formEstudiante').reset();
+            document.getElementById('estEditId').value = '';
+            document.getElementById('estSelectApoderado').value = 'NUEVO';
+            toggleApoderadoForm('NUEVO');
+            document.getElementById('estFormTitulo').innerHTML = '<i class="bi bi-person-plus-fill text-success me-1"></i> Registrar Estudiante';
+            document.getElementById('estFormBadge').innerText = 'POST /api/v1/estudiantes';
+            document.getElementById('btnGuardarEstudiante').innerHTML = '<i class="bi bi-person-check"></i> Registrar Estudiante';
+            document.getElementById('btnCancelarEditEst').classList.add('d-none');
+        }
+
+        async function eliminarEstudiante(id) {
+            const est = estudiantesMap[id];
+            const nombre = est ? `${est.apellidos}, ${est.nombres} (DNI: ${est.dni})` : id;
+            if (!confirm(`¿Confirma eliminar al estudiante:\n${nombre}?`)) return;
+
+            try {
+                const res = await fetch(`${ALUMNOS_URL}/${id}`, {
+                    method: 'DELETE',
+                    headers: authHeaders()
+                });
+                if (res.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+                if (res.status === 204 || res.ok) {
+                    mostrarAlertaEstudiantes(`Estudiante <code>${nombre}</code> eliminado.`, 'secondary');
+                    await cargarEstudiantes();
+                } else {
+                    const data = await res.json().catch(() => ({}));
+                    mostrarAlertaEstudiantes(data.mensaje || 'No se pudo eliminar el estudiante.', 'danger');
+                }
+            } catch (err) {
+                mostrarAlertaEstudiantes('Error al eliminar: ' + err.message, 'danger');
+            }
+        }
+
+        function matricularEstudianteDirecto(idEstudiante) {
+            const tabMat = document.getElementById('tabMatriculas');
+            mostrarModulo('matriculas', tabMat);
+            const sel = document.getElementById('selectEstudiantePreset');
+            if ([...sel.options].some(o => o.value === idEstudiante)) {
+                sel.value = idEstudiante;
+            } else {
+                sel.value = 'CUSTOM';
+            }
+            document.getElementById('txtIdEstudiante').value = idEstudiante;
+        }
+
+        function renderizarTablaEstudiantes(lista = null) {
+            const tbody = document.getElementById('estTablaBody');
+            const datos = lista !== null ? lista : estudiantesGlobales;
+            document.getElementById('estContador').innerText = `Mostrando ${datos.length} de ${estudiantesGlobales.length}`;
+
+            if (datos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted small">No se encontraron estudiantes.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = datos.map((e, i) => {
+                const apodText = e.apoderado
+                    ? `<div class="small">${e.apoderado.apellidos}, ${e.apoderado.nombres}</div>
+                       <small class="text-muted">${e.parentesco} · ${e.apoderado.celular}</small>`
+                    : `<small class="text-muted">${e.parentesco || '—'}</small>`;
+                return `
+                    <tr>
+                        <td class="text-center text-muted small">${i + 1}</td>
+                        <td><span class="uuid-code">${e.codigoEstudiante}</span></td>
+                        <td><small class="font-monospace">${e.dni}</small></td>
+                        <td>
+                            <div class="fw-semibold small">${e.apellidos}, ${e.nombres}</div>
+                            <small class="text-muted">${e.sexo === 'F' ? 'Fem.' : 'Masc.'} · Nac: ${e.fechaNacimiento || '—'}</small>
+                        </td>
+                        <td>${apodText}</td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary py-0 px-2" title="Matricular este estudiante" onclick="matricularEstudianteDirecto('${e.idEstudiante}')">
+                                    <i class="bi bi-journal-plus"></i>
+                                </button>
+                                <button class="btn btn-outline-warning text-dark py-0 px-2" title="Editar" onclick="editarEstudiante('${e.idEstudiante}')">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-outline-danger py-0 px-2" title="Eliminar" onclick="eliminarEstudiante('${e.idEstudiante}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function filtrarTablaEstudiantes(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                renderizarTablaEstudiantes();
+                return;
+            }
+            const filtrados = estudiantesGlobales.filter(e =>
+                (e.dni && e.dni.toLowerCase().includes(q)) ||
+                (e.codigoEstudiante && e.codigoEstudiante.toLowerCase().includes(q)) ||
+                (e.nombres && e.nombres.toLowerCase().includes(q)) ||
+                (e.apellidos && e.apellidos.toLowerCase().includes(q))
+            );
+            renderizarTablaEstudiantes(filtrados);
+        }
+
+        function mostrarAlertaEstudiantes(html, tipo) {
+            const div = document.getElementById('estMsgAlerta');
+            div.className = `alert alert-${tipo} alert-dismissible fade show small py-2 px-3 mt-3`;
+            div.innerHTML = `${html}<button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>`;
+            div.classList.remove('d-none');
         }
     </script>
 </body>
