@@ -1,4 +1,4 @@
-package com.developerander.tesoreria.config;
+package com.developerander.alumnos.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -15,9 +15,9 @@ public class SwaggerConfig {
     public OpenAPI alumnosOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("💰 AlummnosService — SOA | I.E.P. Señor de los Milagros")
+                        .title("AlumnosService — SOA | I.E.P. Señor de los Milagros")
                         .version("1.0.0")
-                        .description("Microservicio alumnos: consulta de alumnos (RN-0), "))
+                        .description("Microservicio de Estudiantes y Apoderados (colegio_estudiante_db, Puerto 8082)."))
                 .components(new Components()
                         .addSecuritySchemes("BearerAuth", new SecurityScheme()
                                 .type(SecurityScheme.Type.HTTP)
