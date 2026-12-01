@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I.E.P. Señor de los Milagros - Sistema de Matrícula (SIGA)</title>
-    <link rel="icon" type="image/jpeg" href="/img/escudo.jpeg">
     <!-- Bootstrap 5.3 CSS Oficial -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -15,21 +15,25 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #333;
         }
+
         .navbar-custom {
             background-color: #1a365d;
             border-bottom: 3px solid #c53030;
         }
+
         .card {
             border: 1px solid #dce2e6;
             border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
+
         .card-header-custom {
             background-color: #f8fafc;
             border-bottom: 1px solid #e2e8f0;
             font-weight: 600;
             font-size: 0.95rem;
         }
+
         .table thead th {
             background-color: #f1f5f9;
             font-size: 0.82rem;
@@ -37,6 +41,7 @@
             letter-spacing: 0.5px;
             color: #475569;
         }
+
         .uuid-code {
             font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.8rem;
@@ -45,16 +50,19 @@
             padding: 2px 6px;
             border-radius: 4px;
         }
+
         .breadcrumb-item a {
             color: #1a365d;
             text-decoration: none;
         }
+
         .footer-utp {
             background: #fff;
             border-top: 1px solid #e2e8f0;
             font-size: 0.85rem;
             color: #64748b;
         }
+
         /* ── Módulo Reportes ── */
         .nav-tab-modulo .nav-link {
             color: #475569;
@@ -63,19 +71,34 @@
             border-radius: 0;
             border-bottom: 2px solid transparent;
         }
+
         .nav-tab-modulo .nav-link.active {
             color: #1a365d;
             font-weight: 600;
             border-bottom: 2px solid #1a365d;
             background: transparent;
         }
+
         .stat-reporte {
             border-left: 4px solid;
             border-radius: 6px;
         }
-        .stat-reporte.azul  { border-left-color: #3b82f6; background: #eff6ff; }
-        .stat-reporte.verde { border-left-color: #22c55e; background: #f0fdf4; }
-        .stat-reporte.rojo  { border-left-color: #ef4444; background: #fef2f2; }
+
+        .stat-reporte.azul {
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .stat-reporte.verde {
+            border-left-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .stat-reporte.rojo {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
         .mes-badge {
             display: inline-block;
             background: #e2e8f0;
@@ -85,47 +108,36 @@
             font-size: 0.8rem;
             margin: 2px;
         }
-        /* ── Splash / Loader de Inicio de Sesión ── */
+
+        /* ── Pantalla de carga al iniciar sesión ── */
         #loginLoaderOverlay {
             position: fixed;
             inset: 0;
+            background: linear-gradient(155deg, #1a365d 0%, #0f2544 100%);
             z-index: 9999;
-            background: rgba(15, 37, 68, 0.94);
-            backdrop-filter: blur(6px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #fff;
-            transition: opacity 0.35s ease;
-        }
-        #loginLoaderOverlay.fade-out {
-            opacity: 0;
-            pointer-events: none;
         }
         .loader-logo-ring {
-            position: relative;
-            width: 148px;
-            height: 148px;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            border-top-color: #60a5fa;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .loader-logo-ring::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.15);
-            border-top-color: #60a5fa;
-            border-right-color: #f87171;
-            animation: spinRing 1s linear infinite;
+            animation: spinRing 1.2s linear infinite;
+            padding: 6px;
         }
         .loader-logo-ring img {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
+            object-fit: cover;
             background: #fff;
             padding: 4px;
             animation: pulseLogo 1.6s ease-in-out infinite;
@@ -143,7 +155,7 @@
             height: 100%;
             background: linear-gradient(90deg, #60a5fa, #38bdf8);
             border-radius: 999px;
-            transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
         @keyframes spinRing {
             to { transform: rotate(360deg); }
@@ -154,6 +166,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- PANTALLA DE CARGA AL INICIAR SESIÓN -->
@@ -161,7 +174,7 @@
         <div class="loader-logo-ring mb-3">
             <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros">
         </div>
-        <h5 class="fw-bold mb-1 tracking-wide">I.E.P. SEÑOR DE LOS MILAGROS</h5>
+        <h5 class="fw-bold mb-1">I.E.P. SEÑOR DE LOS MILAGROS</h5>
         <div class="small text-white-50" id="loaderStatusText">Iniciando sesión en Sistema SIGA...</div>
         <div class="loader-progress-track">
             <div class="loader-progress-bar" id="loaderProgressBar"></div>
@@ -172,34 +185,41 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
         <div class="container-fluid px-4">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 shadow-sm" style="width: 42px; height: 42px; object-fit: cover;">
+                <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 shadow-sm" style="width: 44px; height: 44px; object-fit: cover;">
                 <div>
                     <span class="fw-bold d-block lh-1">I.E.P. SEÑOR DE LOS MILAGROS</span>
                     <small class="text-white-50" style="font-size: 0.72rem;">Bernal, Sechura · Sistema de Información y Gestión Académica (SIGA)</small>
                 </div>
             </a>
-            
+
             <div class="d-flex align-items-center gap-3">
-                <a href="/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1">
-                    <i class="bi bi-file-earmark-code"></i> Swagger Matrícula (8080)
-                </a>
-                <a href="http://localhost:8085/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-warning d-none d-md-flex align-items-center gap-1">
-                    <i class="bi bi-shield-lock"></i> Swagger Auth (8085)
-                </a>
-                <a href="http://localhost:8081/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-light d-none d-lg-flex align-items-center gap-1">
-                    <i class="bi bi-cash-coin"></i> Swagger Tesorería (8081)
-                </a>
-                <a href="http://localhost:8082/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-success d-none d-md-flex align-items-center gap-1">
-                    <i class="bi bi-people"></i> Swagger Alumnos (8082)
-                </a>
-                <a href="http://localhost:8084/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-info d-none d-md-flex align-items-center gap-1">
-                    <i class="bi bi-bar-chart-line"></i> Swagger Reportes (8084)
-                </a>
+                <div id="swaggerNavButtons" class="d-flex align-items-center gap-2">
+                    <a href="/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1">
+                        <i class="bi bi-file-earmark-code"></i> Swagger Matrícula (8080)
+                    </a>
+                    <a href="http://localhost:8085/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-warning d-none d-md-flex align-items-center gap-1">
+                        <i class="bi bi-shield-lock"></i> Swagger Auth (8085)
+                    </a>
+                    <a href="http://localhost:8081/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-light d-none d-lg-flex align-items-center gap-1">
+                        <i class="bi bi-cash-coin"></i> Swagger Tesorería (8081)
+                    </a>
+                    <a href="http://localhost:8082/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-success d-none d-md-flex align-items-center gap-1">
+                        <i class="bi bi-people"></i> Swagger Alumnos (8082)
+                    </a>
+                    <a href="http://localhost:8084/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-info d-none d-md-flex align-items-center gap-1">
+                        <i class="bi bi-bar-chart-line"></i> Swagger Reportes (8084)
+                    </a>
+                </div>
+                <span id="badgePortalEstudianteNav" class="badge bg-light text-dark d-none py-2 px-3">
+                    <i class="bi bi-mortarboard-fill text-primary me-1"></i> Portal del Estudiante
+                </span>
                 <div id="userHeaderInfo" class="text-end text-white d-none border-start ps-3 border-secondary">
-                    <span class="d-block small fw-bold"><i class="bi bi-person-circle"></i> <span id="lblNombreUsuario">-</span></span>
+                    <span class="d-block small fw-bold"><i class="bi bi-person-circle"></i> <span
+                            id="lblNombreUsuario">-</span></span>
                     <div class="d-flex align-items-center justify-content-end gap-2">
                         <span class="badge bg-info text-dark" style="font-size: 0.68rem;" id="lblRolUsuario">-</span>
-                        <button class="btn btn-link btn-sm text-warning p-0 text-decoration-none" style="font-size: 0.72rem;" onclick="cerrarSesion()">
+                        <button class="btn btn-link btn-sm text-warning p-0 text-decoration-none"
+                            style="font-size: 0.72rem;" onclick="cerrarSesion()">
                             <i class="bi bi-box-arrow-right"></i> Salir
                         </button>
                     </div>
@@ -232,13 +252,13 @@
                     <div id="carruselVidaEscolar" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel" data-bs-interval="10000" data-bs-pause="false">
                         <div class="carousel-inner">
                             <div class="carousel-item active text-center">
-                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
+                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 380px; object-fit: contain;">
                             </div>
                             <div class="carousel-item text-center">
-                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
+                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 380px; object-fit: contain;">
                             </div>
                             <div class="carousel-item text-center">
-                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
+                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-auto mw-100 mx-auto rounded" style="height: 380px; object-fit: contain;">
                             </div>
                         </div>
                     </div>
@@ -258,7 +278,7 @@
             <div class="col-lg-5 bg-white p-4 p-lg-5 d-flex flex-column justify-content-center border-start">
                 <div class="mx-auto w-100" style="max-width: 420px;">
                     <div class="text-center pb-3 mb-4 border-bottom">
-                        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 border shadow mb-3" style="width: 140px; height: 140px; object-fit: cover;">
+                        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 border shadow mb-3" style="width: 120px; height: 120px; object-fit: cover;">
                         <h5 class="fw-bold mb-1">Acceso al Sistema SIGA (SOA Auth)</h5>
                         <div class="small text-muted">Autenticación vía <code>auth-service:8085</code></div>
                     </div>
@@ -272,14 +292,62 @@
                             <label class="form-label small fw-bold">Contraseña</label>
                             <input type="password" id="loginPass" class="form-control" value="123456" required>
                         </div>
-                        <div class="d-grid mb-4">
+                        <div class="d-grid mb-3">
                             <button type="submit" id="btnLogin" class="btn btn-primary py-2 fw-semibold">
                                 <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT
                             </button>
                         </div>
+                        <div class="text-center mb-3">
+                            <button type="button" class="btn btn-link btn-sm text-decoration-none" onclick="toggleRegistroEstudiante(true)">
+                                <i class="bi bi-person-plus"></i> ¿Eres estudiante nuevo? Regístrate aquí
+                            </button>
+                        </div>
                     </form>
 
-                    <div class="border-top pt-3">
+                    <form id="formRegistroEstudiante" class="d-none" onsubmit="registrarEstudianteRapido(event)">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold small text-primary"><i class="bi bi-mortarboard"></i> Registro Rápido de Estudiante</span>
+                            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="toggleRegistroEstudiante(false)">Volver al login</button>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <input type="text" id="regUser" class="form-control form-control-sm" placeholder="Usuario *" minlength="3" required>
+                            </div>
+                            <div class="col-6">
+                                <input type="password" id="regPass" class="form-control form-control-sm" placeholder="Contraseña *" minlength="4" required>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-5">
+                                <input type="text" id="regDni" class="form-control form-control-sm" placeholder="DNI (8 díg.) *" maxlength="8" pattern="\d{8}" required>
+                            </div>
+                            <div class="col-7">
+                                <select id="regSexo" class="form-select form-select-sm">
+                                    <option value="M">Masculino (M)</option>
+                                    <option value="F">Femenino (F)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <input type="text" id="regNombres" class="form-control form-control-sm" placeholder="Nombres *" required>
+                            </div>
+                            <div class="col-6">
+                                <input type="text" id="regApellidos" class="form-control form-control-sm" placeholder="Apellidos *" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted mb-1">Fecha de Nacimiento</label>
+                            <input type="date" id="regFechaNac" class="form-control form-control-sm" value="2012-05-10">
+                        </div>
+                        <div class="d-grid mb-2">
+                            <button type="submit" id="btnRegEst" class="btn btn-success btn-sm py-2 fw-semibold">
+                                <i class="bi bi-check-circle"></i> Crear Cuenta e Ingresar al Portal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="loginQuickAccessBox" class="border-top pt-3">
                         <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (clave: <code>123456</code>):</div>
                         <div class="d-flex flex-wrap gap-1">
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('secretaria')">secretaria</button>
@@ -287,6 +355,8 @@
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('docente')">docente</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('direccion')">direccion</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('apoderado')">apoderado</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm py-1" onclick="llenarLogin('estudiante')"><i class="bi bi-mortarboard"></i> estudiante</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm py-1" onclick="llenarLogin('estudiante_deuda')">est. con deuda</button>
                         </div>
                     </div>
 
@@ -303,20 +373,23 @@
             <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
                 <ul class="nav nav-tab-modulo mb-0" id="tabsModulo">
                     <li class="nav-item">
-                        <a class="nav-link active" id="tabMatriculas" href="#" onclick="mostrarModulo('matriculas', this)">
+                        <a class="nav-link active" id="tabMatriculas" href="#"
+                            onclick="mostrarModulo('matriculas', this)">
                             <i class="bi bi-pencil-square me-1"></i>Matrículas
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="tabEstudiantes" href="#" onclick="mostrarModulo('estudiantes', this)">
                             <i class="bi bi-people me-1"></i>Estudiantes
-                            <span class="badge bg-success-subtle text-success border border-success-subtle ms-1" style="font-size:0.65rem;">8082</span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle ms-1"
+                                style="font-size:0.65rem;">8082</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="tabTesoreria" href="#" onclick="mostrarModulo('tesoreria', this)">
                             <i class="bi bi-cash-coin me-1"></i>Tesorería
-                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle ms-1" style="font-size:0.65rem;">8081</span>
+                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle ms-1"
+                                style="font-size:0.65rem;">8081</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -335,731 +408,1012 @@
         <!-- CONTENIDO PRINCIPAL -->
         <div class="container-fluid px-4 py-4">
             <div id="moduloMatriculas">
-            <!-- ALERTA DE MEDIACIÓN ESB (TRAZABILIDAD + JWT) -->
-            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
-                <div>
-                    <i class="bi bi-diagram-3-fill text-primary me-1"></i>
-                    <strong>Trazabilidad SOA / ESB + JWT:</strong>
-                    <span class="text-muted ms-1">Peticiones autenticadas con Bearer Token y rastreadas con MDC:</span>
-                </div>
-                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
-                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
-                    <span class="badge bg-dark font-monospace" id="txtCorrelationId">X-Correlation-ID: (Esperando...)</span>
-                </div>
-            </div>
-
-            <!-- TARJETAS DE RESUMEN ADMINISTRATIVO -->
-            <div class="row g-3 mb-4">
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Total</div>
-                                <h3 class="fw-bold mb-0 text-dark" id="numTotal">0</h3>
-                                <small class="text-muted">Registros totales</small>
-                            </div>
-                            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded">
-                                <i class="bi bi-folder2-open fs-3"></i>
-                            </div>
-                        </div>
+                <!-- ALERTA DE MEDIACIÓN ESB (TRAZABILIDAD + JWT) -->
+                <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small"
+                    role="alert">
+                    <div>
+                        <i class="bi bi-diagram-3-fill text-primary me-1"></i>
+                        <strong>Trazabilidad SOA / ESB + JWT:</strong>
+                        <span class="text-muted ms-1">Peticiones autenticadas con Bearer Token y rastreadas con
+                            MDC:</span>
+                    </div>
+                    <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                        <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
+                        <span class="badge bg-dark font-monospace" id="txtCorrelationId">X-Correlation-ID:
+                            (Esperando...)</span>
                     </div>
                 </div>
 
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Registradas</div>
-                                <h3 class="fw-bold mb-0 text-success" id="numRegistradas">0</h3>
-                                <small class="text-success">Pagadas y activas</small>
-                            </div>
-                            <div class="p-3 bg-success bg-opacity-10 text-success rounded">
-                                <i class="bi bi-check-circle fs-3"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Pendientes Pago</div>
-                                <h3 class="fw-bold mb-0 text-warning" id="numPendientesPago">0</h3>
-                                <small class="text-muted">Por cobrar en caja</small>
-                            </div>
-                            <div class="p-3 bg-warning bg-opacity-10 text-warning rounded">
-                                <i class="bi bi-hourglass-split fs-3"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Lobby Espera / Anul.</div>
-                                <h3 class="fw-bold mb-0 text-info"><span id="numEnEspera">0</span> <small class="fs-6 text-danger">/ <span id="numAnuladas">0</span></small></h3>
-                                <small class="text-muted">Cola vacante / Bajas</small>
-                            </div>
-                            <div class="p-3 bg-info bg-opacity-10 text-info rounded">
-                                <i class="bi bi-people fs-3"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FILA DE TRABAJO: FORMULARIO Y LISTADO -->
-            <div class="row g-4">
-                
-                <!-- PANEL IZQUIERDO: FORMULARIO DE REGISTRO -->
-                <div class="col-lg-4">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-pencil-square text-primary me-1"></i> Formulario de Matrícula</span>
-                            <span class="badge bg-light text-dark border">POST /api/v1/matriculas</span>
-                        </div>
-                        <div class="card-body">
-                            <form id="formRegistro" onsubmit="guardarMatricula(event)">
-                                
-                                <!-- SELECCIÓN DE ALUMNO (Coincide con init_soa_xampp.sql) -->
-                                <div class="mb-3">
-                                    <label class="form-label small fw-bold">Estudiante / Código UUID <span class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm mb-1" id="selectEstudiantePreset" onchange="seleccionarEstudiante(this.value)">
-                                        <option value="550e8400-e29b-41d4-a716-446655440001">García López, María Fernanda (DNI: 73215489 - Sin deuda)</option>
-                                        <option value="550e8400-e29b-41d4-a716-446655440002">Pérez Ramos, Juan Carlos (DNI: 74581290 - Sin deuda)</option>
-                                        <option value="550e8400-e29b-41d4-a716-446655440003">Silva Morales, Andrea Nicole (DNI: 76123498 - Con deuda RN-01)</option>
-                                        <option value="CUSTOM">-- Ingresar otro UUID manualmente --</option>
-                                    </select>
-                                    <input type="text" class="form-control form-control-sm font-monospace text-muted" id="txtIdEstudiante" 
-                                           value="550e8400-e29b-41d4-a716-446655440001" required>
+                <!-- TARJETAS DE RESUMEN ADMINISTRATIVO -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Total</div>
+                                    <h3 class="fw-bold mb-0 text-dark" id="numTotal">0</h3>
+                                    <small class="text-muted">Registros totales</small>
                                 </div>
+                                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded">
+                                    <i class="bi bi-folder2-open fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                                <!-- CONCEPTO / TARIFA VARIABLE (TESORERÍA) -->
-                                <div class="mb-3">
-                                    <label class="form-label small fw-bold">Concepto y Monto (Tesorería) <span class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm mb-1" id="selectTarifaPreset" onchange="seleccionarTarifa(this.value)">
-                                        <option value="Matrícula Regular 2026|300.00|0">Matrícula Regular 2026 — S/. 300.00</option>
-                                        <option value="Ratificación de Matrícula 2026|250.00|0">Ratificación de Matrícula 2026 — S/. 250.00</option>
-                                        <option value="Matrícula por Traslado 2026|350.00|0">Matrícula por Traslado 2026 — S/. 350.00</option>
-                                        <option value="Matrícula Exonerada / Beca|0.00|1">Matrícula Exonerada / Beca — S/. 0.00</option>
-                                        <option value="CUSTOM">-- Personalizar concepto y monto --</option>
-                                    </select>
-                                    <div class="row g-1 mb-1">
-                                        <div class="col-8">
-                                            <input type="text" class="form-control form-control-sm" id="txtConceptoMatricula" value="Matrícula Regular 2026" placeholder="Concepto" required>
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Registradas</div>
+                                    <h3 class="fw-bold mb-0 text-success" id="numRegistradas">0</h3>
+                                    <small class="text-success">Pagadas y activas</small>
+                                </div>
+                                <div class="p-3 bg-success bg-opacity-10 text-success rounded">
+                                    <i class="bi bi-check-circle fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Pendientes Pago</div>
+                                    <h3 class="fw-bold mb-0 text-warning" id="numPendientesPago">0</h3>
+                                    <small class="text-muted">Por cobrar en caja</small>
+                                </div>
+                                <div class="p-3 bg-warning bg-opacity-10 text-warning rounded">
+                                    <i class="bi bi-hourglass-split fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Lobby Espera / Anul.</div>
+                                    <h3 class="fw-bold mb-0 text-info"><span id="numEnEspera">0</span> <small
+                                            class="fs-6 text-danger">/ <span id="numAnuladas">0</span></small></h3>
+                                    <small class="text-muted">Cola vacante / Bajas</small>
+                                </div>
+                                <div class="p-3 bg-info bg-opacity-10 text-info rounded">
+                                    <i class="bi bi-people fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILA DE TRABAJO: FORMULARIO Y LISTADO -->
+                <div class="row g-4">
+
+                    <!-- PANEL IZQUIERDO: FORMULARIO DE REGISTRO -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-pencil-square text-primary me-1"></i> Formulario de
+                                    Matrícula</span>
+                                <span class="badge bg-light text-dark border">POST /api/v1/matriculas</span>
+                            </div>
+                            <div class="card-body">
+                                <form id="formRegistro" onsubmit="guardarMatricula(event)">
+
+                                    <!-- SELECCIÓN DE ALUMNO (Coincide con init_soa_xampp.sql) -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Estudiante / Código UUID <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select form-select-sm mb-1" id="selectEstudiantePreset"
+                                            onchange="seleccionarEstudiante(this.value)">
+                                            <option value="550e8400-e29b-41d4-a716-446655440001">García López, María
+                                                Fernanda (DNI: 73215489 - Sin deuda)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440002">Pérez Ramos, Juan
+                                                Carlos (DNI: 74581290 - Sin deuda)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440003">Silva Morales, Andrea
+                                                Nicole (DNI: 76123498 - Con deuda RN-01)</option>
+                                            <option value="CUSTOM">-- Ingresar otro UUID manualmente --</option>
+                                        </select>
+                                        <input type="text"
+                                            class="form-control form-control-sm font-monospace text-muted"
+                                            id="txtIdEstudiante" value="550e8400-e29b-41d4-a716-446655440001" required>
+                                    </div>
+
+                                    <!-- CONCEPTO / TARIFA VARIABLE (TESORERÍA) -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Concepto y Monto (Tesorería) <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select form-select-sm mb-1" id="selectTarifaPreset"
+                                            onchange="seleccionarTarifa(this.value)">
+                                            <option value="Matrícula Regular 2026|300.00|0">Matrícula Regular 2026 — S/.
+                                                300.00</option>
+                                            <option value="Ratificación de Matrícula 2026|250.00|0">Ratificación de
+                                                Matrícula 2026 — S/. 250.00</option>
+                                            <option value="Matrícula por Traslado 2026|350.00|0">Matrícula por Traslado
+                                                2026 — S/. 350.00</option>
+                                            <option value="Matrícula Exonerada / Beca|0.00|1">Matrícula Exonerada / Beca
+                                                — S/. 0.00</option>
+                                            <option value="CUSTOM">-- Personalizar concepto y monto --</option>
+                                        </select>
+                                        <div class="row g-1 mb-1">
+                                            <div class="col-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    id="txtConceptoMatricula" value="Matrícula Regular 2026"
+                                                    placeholder="Concepto" required>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="input-group input-group-sm">
+                                                    <span class="input-group-text">S/.</span>
+                                                    <input type="number" step="0.01" min="0" class="form-control"
+                                                        id="txtMontoMatricula" value="300.00" required>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="col-4">
-                                            <div class="input-group input-group-sm">
-                                                <span class="input-group-text">S/.</span>
-                                                <input type="number" step="0.01" min="0" class="form-control" id="txtMontoMatricula" value="300.00" required>
+                                        <div class="form-check form-switch mt-1">
+                                            <input class="form-check-input" type="checkbox" id="chkPagoInmediato">
+                                            <label class="form-check-label small text-muted" for="chkPagoInmediato">
+                                                Pago inmediato en caja (si no, queda <code>PENDIENTE_PAGO</code>)
+                                            </label>
+                                        </div>
+                                        <input type="hidden" id="txtIdCargo"
+                                            value="c0000000-0000-0000-0000-000000000001">
+                                    </div>
+
+                                    <!-- AULA / VACANTE -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Aula / Grado y Sección <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select form-select-sm mb-1" id="selectAulaPreset"
+                                            onchange="seleccionarAula(this.value)">
+                                            <option value="550e8400-e29b-41d4-a716-446655440013">5to Primaria - Sección
+                                                "A" (10 vacantes)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440011">3ro Primaria - Sección
+                                                "A" (1 vacante - Concurrencia)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440012">4to Primaria - Sección
+                                                "B" (0 vacantes - RN-02)</option>
+                                        </select>
+                                        <input type="text"
+                                            class="form-control form-control-sm font-monospace text-muted"
+                                            id="txtIdAula" value="550e8400-e29b-41d4-a716-446655440013" required>
+                                        <div id="boxColaEspera"
+                                            class="alert alert-info py-2 px-2 mt-2 mb-0 small d-none">
+                                            <div class="fw-semibold mb-1"><i class="bi bi-hourglass"></i> Aula sin
+                                                vacantes disponibles</div>
+                                            <div class="form-check mb-0">
+                                                <input class="form-check-input" type="checkbox" id="chkColaEspera">
+                                                <label class="form-check-label" for="chkColaEspera">
+                                                    Enviar a <strong>Lobby / Cola de Espera</strong>
+                                                    (<code>EN_ESPERA</code>, sin generar cargo)
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="form-check form-switch mt-1">
-                                        <input class="form-check-input" type="checkbox" id="chkPagoInmediato">
-                                        <label class="form-check-label small text-muted" for="chkPagoInmediato">
-                                            Pago inmediato en caja (si no, queda <code>PENDIENTE_PAGO</code>)
-                                        </label>
+
+                                    <!-- FECHA -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Fecha de Matrícula <span
+                                                class="text-danger">*</span></label>
+                                        <input type="date" class="form-control form-control-sm" id="txtFechaMatricula"
+                                            required>
                                     </div>
-                                    <input type="hidden" id="txtIdCargo" value="c0000000-0000-0000-0000-000000000001">
+
+                                    <div class="d-grid gap-2 pt-2">
+                                        <button type="submit" class="btn btn-primary btn-sm py-2 fw-semibold"
+                                            id="btnGuardar">
+                                            <i class="bi bi-save2"></i> Guardar Matrícula
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                            onclick="generarAleatorios()">
+                                            <i class="bi bi-shuffle"></i> Generar nuevos UUIDs aleatorios
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div id="msgAlerta" class="mt-3 d-none"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL DERECHO: LISTADO Y CONSULTAS -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-table text-primary"></i>
+                                    <span>Registro Consolidado de Matrículas</span>
                                 </div>
 
-                                <!-- AULA / VACANTE -->
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" class="btn btn-outline-primary active" id="filtroTodas"
+                                        onclick="aplicarFiltro('TODAS')">Todas</button>
+                                    <button type="button" class="btn btn-outline-primary" id="filtroReg"
+                                        onclick="aplicarFiltro('REGISTRADA')">Registradas</button>
+                                    <button type="button" class="btn btn-outline-warning text-dark" id="filtroPend"
+                                        onclick="aplicarFiltro('PENDIENTE_PAGO')">Pend. Pago</button>
+                                    <button type="button" class="btn btn-outline-info text-dark" id="filtroEsp"
+                                        onclick="aplicarFiltro('EN_ESPERA')">Lobby Espera</button>
+                                    <button type="button" class="btn btn-outline-primary" id="filtroAnul"
+                                        onclick="aplicarFiltro('ANULADA')">Anuladas</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Recargar tabla"
+                                        onclick="cargarMatriculas()">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card-body p-3">
+
+                                <div class="row mb-3 g-2">
+                                    <div class="col-md-8">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                            <input type="text" class="form-control" id="txtBuscar"
+                                                placeholder="Buscar por UUID de matrícula o estudiante..."
+                                                onkeyup="filtrarTabla(this.value)">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="text-muted small" id="lblContadorFiltrados">Mostrando todos los
+                                            registros</span>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 50px;" class="text-center">#</th>
+                                                <th>ID Matrícula (UUID)</th>
+                                                <th>ID Estudiante</th>
+                                                <th style="width: 105px;">Fecha</th>
+                                                <th style="width: 110px;" class="text-center">Estado</th>
+                                                <th style="width: 100px;" class="text-center">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablaBody">
+                                            <tr>
+                                                <td colspan="6" class="text-center py-4 text-muted">
+                                                    <div class="spinner-border spinner-border-sm text-primary me-2"
+                                                        role="status"></div>
+                                                    Cargando información...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <div
+                                class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-database-check text-success"></i> Conexión activa:
+                                    <code>colegio_matricula_db</code> (MySQL XAMPP)</span>
+                                <span id="lblUltimaActualizacion">Actualizado: --:--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════
+         MÓDULO REPORTES — consume reporte-service (puerto 8084)
+         ══════════════════════════════════════════════════════════ -->
+        <div id="moduloReportes" class="d-none">
+            <div class="container-fluid px-4 py-4">
+
+                <!-- ALERTA SOA -->
+                <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small"
+                    role="alert">
+                    <div>
+                        <i class="bi bi-bar-chart-line-fill text-info me-1"></i>
+                        <strong>Reporte-Service (8084):</strong>
+                        <span class="text-muted ms-1">Datos consultados vía SOA al microservice-colegio (8080). Sin BD
+                            propia.</span>
+                    </div>
+                    <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                        <span class="badge bg-info text-dark"><i class="bi bi-plug-fill"></i> GET
+                            /api/v1/reportes</span>
+                        <span class="badge bg-dark font-monospace" id="txtCorrReporte">X-Correlation-ID: —</span>
+                    </div>
+                </div>
+
+                <!-- TARJETAS DE ESTADÍSTICAS -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card stat-reporte azul p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Total Matrículas</div>
+                            <h2 class="fw-bold mb-0 text-primary" id="rptTotal">—</h2>
+                            <small class="text-muted">Registros en el sistema</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-reporte verde p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Registradas</div>
+                            <h2 class="fw-bold mb-0 text-success" id="rptRegistradas">—</h2>
+                            <small class="text-muted">Estado REGISTRADA</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-reporte rojo p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Anuladas</div>
+                            <h2 class="fw-bold mb-0 text-danger" id="rptAnuladas">—</h2>
+                            <small class="text-muted">Estado ANULADA</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILA: DESGLOSE POR MES + LISTADO DETALLE -->
+                <div class="row g-4">
+
+                    <!-- DESGLOSE POR MES -->
+                    <div class="col-lg-4">
+                        <div class="card h-100">
+                            <div
+                                class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-calendar2-week text-info me-1"></i>Matrículas por Mes</span>
+                                <button class="btn btn-sm btn-outline-info py-0" onclick="cargarReporteResumen()">
+                                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                                </button>
+                            </div>
+                            <div class="card-body" id="rptPorMesContainer">
+                                <div class="text-center text-muted small py-3">
+                                    <i class="bi bi-info-circle me-1"></i>Haz clic en «Actualizar» para cargar
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top py-2 small text-muted">
+                                <span id="rptGeneradoEn">Generado: —</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LISTADO DETALLADO -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-table text-info me-1"></i>Listado de Matrículas (desde
+                                    reporte-service)</span>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <!-- Filtros de estado -->
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary active" id="rptFiltroTodas"
+                                            onclick="filtroReporte('TODAS')">Todas</button>
+                                        <button class="btn btn-outline-secondary" id="rptFiltroReg"
+                                            onclick="filtroReporte('REGISTRADA')">Registradas</button>
+                                        <button class="btn btn-outline-secondary" id="rptFiltroAnul"
+                                            onclick="filtroReporte('ANULADA')">Anuladas</button>
+                                    </div>
+                                    <!-- Botón descargar CSV -->
+                                    <button class="btn btn-sm btn-success d-flex align-items-center gap-1"
+                                        title="Descargar CSV con el filtro actual" onclick="descargarCsv()">
+                                        <i class="bi bi-file-earmark-spreadsheet"></i>
+                                        <span>Descargar CSV</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" style="width:40px">#</th>
+                                                <th>ID Matrícula</th>
+                                                <th>ID Estudiante</th>
+                                                <th style="width:105px">Fecha</th>
+                                                <th class="text-center" style="width:120px">Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="rptTablaBody">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted small py-4">
+                                                    Selecciona un filtro para cargar datos del reporte-service
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div
+                                class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between">
+                                <span><i class="bi bi-cloud-arrow-down text-info"></i> Fuente:
+                                    <code>reporte-service:8084 → microservice-colegio:8080</code></span>
+                                <span id="rptContador">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════
+         MÓDULO ESTUDIANTES — consume alumnos-service (puerto 8082)
+         ══════════════════════════════════════════════════════════ -->
+        <div id="moduloEstudiantes" class="d-none">
+            <div class="container-fluid px-4 py-4">
+
+                <!-- ALERTA SOA -->
+                <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small"
+                    role="alert">
+                    <div>
+                        <i class="bi bi-people-fill text-success me-1"></i>
+                        <strong>Alumnos-Service (8082):</strong>
+                        <span class="text-muted ms-1">Gestión de estudiantes reales y apoderados en
+                            <code>colegio_estudiante_db</code> (sin duplicidad de DNI ni código).</span>
+                    </div>
+                    <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                        <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
+                        <span class="badge bg-dark font-monospace" id="txtCorrAlumnos">X-Correlation-ID: —</span>
+                    </div>
+                </div>
+
+                <!-- TARJETAS DE RESUMEN -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Estudiantes Registrados
+                                    </div>
+                                    <h3 class="fw-bold mb-0 text-dark" id="estTotal">0</h3>
+                                    <small class="text-muted">En <code>colegio_estudiante_db</code></small>
+                                </div>
+                                <div class="p-3 bg-success bg-opacity-10 text-success rounded">
+                                    <i class="bi bi-person-badge fs-2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Apoderados Registrados
+                                    </div>
+                                    <h3 class="fw-bold mb-0 text-primary" id="estTotalApoderados">0</h3>
+                                    <small class="text-muted">Padres / tutores únicos por DNI</small>
+                                </div>
+                                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded">
+                                    <i class="bi bi-people fs-2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="text-muted small text-uppercase fw-semibold">Último Código Asignado
+                                    </div>
+                                    <h3 class="fw-bold mb-0 text-info" id="estUltimoCodigo">—</h3>
+                                    <small class="text-muted">Se autogenera si se deja vacío</small>
+                                </div>
+                                <div class="p-3 bg-info bg-opacity-10 text-info rounded">
+                                    <i class="bi bi-upc-scan fs-2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILA DE TRABAJO: FORMULARIO Y LISTADO -->
+                <div class="row g-4">
+
+                    <!-- PANEL IZQUIERDO: FORMULARIO DE ESTUDIANTE + APODERADO -->
+                    <div class="col-lg-5">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                                <span id="estFormTitulo"><i class="bi bi-person-plus-fill text-success me-1"></i>
+                                    Registrar Estudiante</span>
+                                <span class="badge bg-light text-dark border" id="estFormBadge">POST
+                                    /api/v1/estudiantes</span>
+                            </div>
+                            <div class="card-body">
+                                <form id="formEstudiante" onsubmit="guardarEstudiante(event)">
+                                    <input type="hidden" id="estEditId" value="">
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">DNI (8 dígitos) <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" id="estDni" class="form-control form-control-sm"
+                                                maxlength="8" pattern="\d{8}" placeholder="Ej: 75123456" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Código Estudiante</label>
+                                            <input type="text" id="estCodigo" class="form-control form-control-sm"
+                                                maxlength="20" placeholder="Auto (Ej: 2026-0004)">
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Nombres <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" id="estNombres" class="form-control form-control-sm"
+                                                maxlength="100" placeholder="Ej: Sofía Valentina" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Apellidos <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" id="estApellidos" class="form-control form-control-sm"
+                                                maxlength="100" placeholder="Ej: Mendoza Cruz" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Fecha de Nacimiento <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="date" id="estFechaNac" class="form-control form-control-sm"
+                                                required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Sexo <span
+                                                    class="text-danger">*</span></label>
+                                            <select id="estSexo" class="form-select form-select-sm" required>
+                                                <option value="F">Femenino (F)</option>
+                                                <option value="M">Masculino (M)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-md-8">
+                                            <label class="form-label small fw-bold">Dirección</label>
+                                            <input type="text" id="estDireccion" class="form-control form-control-sm"
+                                                maxlength="200" placeholder="Av. / Jr. / Calle...">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label small fw-bold">Parentesco <span
+                                                    class="text-danger">*</span></label>
+                                            <select id="estParentesco" class="form-select form-select-sm" required>
+                                                <option value="Padre">Padre</option>
+                                                <option value="Madre">Madre</option>
+                                                <option value="Tutor">Tutor</option>
+                                                <option value="Tío/a">Tío/a</option>
+                                                <option value="Abuelo/a">Abuelo/a</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- SECCIÓN APODERADO -->
+                                    <div class="border-top pt-2 mb-3">
+                                        <label class="form-label small fw-bold mb-1">
+                                            <i class="bi bi-person-hearts text-primary"></i> Apoderado <span
+                                                class="text-danger">*</span>
+                                        </label>
+                                        <select id="estSelectApoderado" class="form-select form-select-sm mb-2"
+                                            onchange="toggleApoderadoForm(this.value)">
+                                            <option value="NUEVO">-- Registrar nuevo apoderado --</option>
+                                        </select>
+
+                                        <div id="estNuevoApoderadoBox" class="p-2 bg-light border rounded">
+                                            <div class="small text-muted mb-2">Datos del apoderado (si el DNI ya existe,
+                                                se reutiliza sin duplicar):</div>
+                                            <div class="row g-2 mb-2">
+                                                <div class="col-md-5">
+                                                    <input type="text" id="apodDni" class="form-control form-control-sm"
+                                                        maxlength="8" pattern="\d{8}"
+                                                        placeholder="DNI Apoderado (8 díg.)">
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="text" id="apodCelular"
+                                                        class="form-control form-control-sm" maxlength="15"
+                                                        placeholder="Celular (Ej: 987654321)">
+                                                </div>
+                                            </div>
+                                            <div class="row g-2 mb-2">
+                                                <div class="col-md-6">
+                                                    <input type="text" id="apodNombres"
+                                                        class="form-control form-control-sm" maxlength="100"
+                                                        placeholder="Nombres del apoderado">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <input type="text" id="apodApellidos"
+                                                        class="form-control form-control-sm" maxlength="100"
+                                                        placeholder="Apellidos del apoderado">
+                                                </div>
+                                            </div>
+                                            <input type="email" id="apodCorreo" class="form-control form-control-sm"
+                                                maxlength="120" placeholder="Correo electrónico (Ej: padre@gmail.com)">
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-success btn-sm py-2 fw-semibold"
+                                            id="btnGuardarEstudiante">
+                                            <i class="bi bi-person-check"></i> Registrar Estudiante
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm d-none"
+                                            id="btnCancelarEditEst" onclick="cancelarEdicionEstudiante()">
+                                            <i class="bi bi-x-circle"></i> Cancelar Edición
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div id="estMsgAlerta" class="mt-3 d-none"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL DERECHO: LISTADO DE ESTUDIANTES -->
+                    <div class="col-lg-7">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-table text-success"></i>
+                                    <span>Padrón de Estudiantes Reales</span>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-success py-0"
+                                    onclick="cargarEstudiantes()">
+                                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                                </button>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="row mb-3 g-2">
+                                    <div class="col-md-8">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                            <input type="text" class="form-control" id="txtBuscarEstudiante"
+                                                placeholder="Buscar por DNI, código, nombres o apellidos..."
+                                                onkeyup="filtrarTablaEstudiantes(this.value)">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="text-muted small" id="estContador">0 registro(s)</span>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" style="width:40px">#</th>
+                                                <th style="width:95px">Código</th>
+                                                <th style="width:85px">DNI</th>
+                                                <th>Estudiante</th>
+                                                <th>Apoderado</th>
+                                                <th class="text-center" style="width:125px">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="estTablaBody">
+                                            <tr>
+                                                <td colspan="6" class="text-center py-4 text-muted small">
+                                                    <div class="spinner-border spinner-border-sm text-success me-2"
+                                                        role="status"></div>
+                                                    Cargando estudiantes desde alumnos-service (8082)...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div
+                                class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-database-check text-success"></i> Conexión activa:
+                                    <code>colegio_estudiante_db</code> (Puerto 8082)</span>
+                                <span id="estUltimaActualizacion">Actualizado: --:--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════
+         MÓDULO TESORERÍA — consume tesoreria-service (puerto 8081)
+         ══════════════════════════════════════════════════════════ -->
+        <div id="moduloTesoreria" class="d-none">
+            <div class="container-fluid px-4 py-4">
+
+                <!-- ALERTA SOA -->
+                <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small"
+                    role="alert">
+                    <div>
+                        <i class="bi bi-cash-coin text-warning me-1"></i>
+                        <strong>Tesoreria-Service (8081):</strong>
+                        <span class="text-muted ms-1">Control de cargos de matrícula, cobros en caja (confirma
+                            <code>PENDIENTE_PAGO → REGISTRADA</code>) y regularización de deudas (RN-01).</span>
+                    </div>
+                    <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                        <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
+                        <span class="badge bg-dark font-monospace" id="txtCorrTesoreria">X-Correlation-ID: —</span>
+                    </div>
+                </div>
+
+                <!-- TARJETAS DE RESUMEN TESORERÍA -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Total Cargos</div>
+                                <h3 class="fw-bold mb-0 text-dark" id="tesTotalCargos">0</h3>
+                                <small class="text-muted">Emitidos por matrícula</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Pendientes por Cobrar</div>
+                                <h3 class="fw-bold mb-0 text-warning" id="tesPendientesMonto">S/. 0.00</h3>
+                                <small class="text-muted"><span id="tesPendientesCount">0</span> cargo(s)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Recaudado (Pagado)</div>
+                                <h3 class="fw-bold mb-0 text-success" id="tesPagadosMonto">S/. 0.00</h3>
+                                <small class="text-muted"><span id="tesPagadosCount">0</span> cargo(s)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase fw-semibold">Deudas Vencidas (RN-01)</div>
+                                <h3 class="fw-bold mb-0 text-danger" id="tesDeudasCount">0</h3>
+                                <small class="text-muted">Bloquean matrícula</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- TABLA DE CARGOS -->
+                    <div class="col-lg-7">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <span><i class="bi bi-receipt text-warning me-1"></i>Cargos de Matrícula</span>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-secondary active" id="tesFiltroTodos"
+                                        onclick="filtrarCargos('TODOS')">Todos</button>
+                                    <button class="btn btn-outline-warning text-dark" id="tesFiltroPend"
+                                        onclick="filtrarCargos('PENDIENTE')">Pendientes</button>
+                                    <button class="btn btn-outline-success" id="tesFiltroPag"
+                                        onclick="filtrarCargos('PAGADO')">Pagados</button>
+                                    <button class="btn btn-outline-secondary" onclick="cargarTesoreria()"><i
+                                            class="bi bi-arrow-clockwise"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <div id="tesMsgAlerta" class="d-none"></div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Estudiante</th>
+                                                <th>Concepto</th>
+                                                <th style="width:90px">Monto</th>
+                                                <th class="text-center" style="width:120px">Estado</th>
+                                                <th class="text-center" style="width:90px">Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tesCargosBody">
+                                            <tr>
+                                                <td colspan="5" class="text-center py-4 text-muted small">Cargando
+                                                    cargos...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLA DE DEUDAS VENCIDAS (RN-01) -->
+                    <div class="col-lg-5">
+                        <div class="card">
+                            <div
+                                class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-exclamation-triangle text-danger me-1"></i>Control de Deudas
+                                    (RN-01)</span>
+                                <button class="btn btn-sm btn-outline-secondary py-0" onclick="cargarTesoreria()"><i
+                                        class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Estudiante</th>
+                                                <th>Concepto / Monto</th>
+                                                <th class="text-center" style="width:95px">Estado</th>
+                                                <th class="text-center" style="width:85px">Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tesDeudasBody">
+                                            <tr>
+                                                <td colspan="4" class="text-center py-4 text-muted small">Cargando
+                                                    deudas...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top py-2 small text-muted">
+                                <i class="bi bi-database-check text-success"></i> Conexión activa:
+                                <code>colegio_tesoreria_db</code> (Puerto 8081)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /vistaDashboard -->
+
+    <!-- ══════════════════════════════════════════════════════════
+         VISTA 3: PORTAL EXCLUSIVO DEL ESTUDIANTE (ROL: ESTUDIANTE)
+         ══════════════════════════════════════════════════════════ -->
+    <div id="vistaEstudiantePortal" class="d-none">
+        <div class="container-fluid px-4 py-4">
+
+            <!-- BARRA DE TRAZABILIDAD SOA DEL ESTUDIANTE -->
+            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="/img/escudo.jpeg" alt="Escudo" class="rounded-circle bg-white" style="width:24px;height:24px;object-fit:cover;">
+                    <strong>Mi Portal del Estudiante · Año Lectivo 2026:</strong>
+                    <span class="text-muted">Autogestión de matrícula, pagos por QR bancario y estado financiero.</span>
+                </div>
+                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
+                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
+                    <span class="badge bg-dark font-monospace" id="txtCorrEstudiante">X-Correlation-ID: —</span>
+                </div>
+            </div>
+
+            <!-- ALERTA DE DEUDA VENCIDA (SI APLICA RN-01) -->
+            <div id="estPortalDeudaAlert" class="alert alert-danger d-none mb-4">
+                <div class="d-flex align-items-start gap-2">
+                    <i class="bi bi-exclamation-octagon-fill fs-5"></i>
+                    <div>
+                        <div class="fw-bold">Atención: Tienes una deuda vencida pendiente (Regla RN-01)</div>
+                        <div class="small" id="estPortalDeudaDetalle">Regulariza tu deuda en Tesorería para habilitar nuevas matrículas.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FICHA DE DATOS PERSONALES Y ESTADO -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-primary">
+                        <div class="card-body">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Estudiante</div>
+                            <h5 class="fw-bold mb-1 text-dark" id="estPortalNombre">—</h5>
+                            <div class="small text-muted">
+                                DNI: <span class="font-monospace fw-semibold" id="estPortalDni">—</span> ·
+                                Código: <span class="font-monospace fw-semibold" id="estPortalCodigo">—</span>
+                            </div>
+                            <div class="small text-muted mt-1" id="estPortalApoderado">Apoderado: —</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-success">
+                        <div class="card-body">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Estado Académico</div>
+                            <h5 class="fw-bold mb-1" id="estPortalEstadoAcad">Sin matrícula registrada</h5>
+                            <div class="small text-muted" id="estPortalDetalleAcad">Solicita tu matrícula 2026 desde el formulario.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-start border-4 border-warning">
+                        <div class="card-body">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Estado Financiero</div>
+                            <h5 class="fw-bold mb-1" id="estPortalEstadoFin">Al día</h5>
+                            <div class="small text-muted" id="estPortalDetalleFin">Sin pagos pendientes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- FORMULARIO DE AUTOGESTIÓN DE MATRÍCULA -->
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center" style="background-color:#1a365d; color:#fff;">
+                            <span><i class="bi bi-qr-code-scan me-1"></i> Solicitar Matrícula 2026</span>
+                            <span class="badge bg-light text-dark">Pago QR</span>
+                        </div>
+                        <div class="card-body">
+                            <form id="formMatriculaEstudiante" onsubmit="solicitarMatriculaEstudiante(event)">
                                 <div class="mb-3">
-                                    <label class="form-label small fw-bold">Aula / Grado y Sección <span class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm mb-1" id="selectAulaPreset" onchange="seleccionarAula(this.value)">
-                                        <option value="550e8400-e29b-41d4-a716-446655440013">5to Primaria - Sección "A" (10 vacantes)</option>
-                                        <option value="550e8400-e29b-41d4-a716-446655440011">3ro Primaria - Sección "A" (1 vacante - Concurrencia)</option>
-                                        <option value="550e8400-e29b-41d4-a716-446655440012">4to Primaria - Sección "B" (0 vacantes - RN-02)</option>
-                                    </select>
-                                    <input type="text" class="form-control form-control-sm font-monospace text-muted" id="txtIdAula" 
-                                           value="550e8400-e29b-41d4-a716-446655440013" required>
-                                    <div id="boxColaEspera" class="alert alert-info py-2 px-2 mt-2 mb-0 small d-none">
-                                        <div class="fw-semibold mb-1"><i class="bi bi-hourglass"></i> Aula sin vacantes disponibles</div>
+                                    <label class="form-label small fw-bold">Grado y Sección <span class="text-danger">*</span></label>
+                                    <select id="estPortalAula" class="form-select form-select-sm" onchange="onCambioAulaEstudiante(this.value)" required></select>
+                                    <div id="estPortalEsperaBox" class="alert alert-info py-2 px-2 mt-2 mb-0 small d-none">
+                                        <div class="fw-semibold mb-1"><i class="bi bi-hourglass"></i> Este salón no tiene vacantes disponibles</div>
                                         <div class="form-check mb-0">
-                                            <input class="form-check-input" type="checkbox" id="chkColaEspera">
-                                            <label class="form-check-label" for="chkColaEspera">
-                                                Enviar a <strong>Lobby / Cola de Espera</strong> (<code>EN_ESPERA</code>, sin generar cargo)
+                                            <input class="form-check-input" type="checkbox" id="estPortalChkEspera">
+                                            <label class="form-check-label" for="estPortalChkEspera">
+                                                Anotarme en <strong>Lista de Espera</strong> (sin cobro hasta tener cupo)
                                             </label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- FECHA -->
                                 <div class="mb-3">
-                                    <label class="form-label small fw-bold">Fecha de Matrícula <span class="text-danger">*</span></label>
-                                    <input type="date" class="form-control form-control-sm" id="txtFechaMatricula" required>
+                                    <label class="form-label small fw-bold">Concepto de Pago <span class="text-danger">*</span></label>
+                                    <select id="estPortalTarifa" class="form-select form-select-sm" required></select>
+                                    <div class="form-text small">Al confirmar se generará tu código QR bancario por el monto exacto.</div>
                                 </div>
 
-                                <div class="d-grid gap-2 pt-2">
-                                    <button type="submit" class="btn btn-primary btn-sm py-2 fw-semibold" id="btnGuardar">
-                                        <i class="bi bi-save2"></i> Guardar Matrícula
-                                    </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="generarAleatorios()">
-                                        <i class="bi bi-shuffle"></i> Generar nuevos UUIDs aleatorios
+                                <div class="d-grid">
+                                    <button type="submit" id="btnSolicitarMatEst" class="btn btn-primary py-2 fw-semibold">
+                                        <i class="bi bi-qr-code"></i> Solicitar Matrícula y Generar QR
                                     </button>
                                 </div>
                             </form>
 
-                            <div id="msgAlerta" class="mt-3 d-none"></div>
+                            <div id="estPortalMsgAlerta" class="mt-3 d-none"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- PANEL DERECHO: LISTADO Y CONSULTAS -->
-                <div class="col-lg-8">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bi bi-table text-primary"></i>
-                                <span>Registro Consolidado de Matrículas</span>
-                            </div>
-                            
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="btn btn-outline-primary active" id="filtroTodas" onclick="aplicarFiltro('TODAS')">Todas</button>
-                                <button type="button" class="btn btn-outline-primary" id="filtroReg" onclick="aplicarFiltro('REGISTRADA')">Registradas</button>
-                                <button type="button" class="btn btn-outline-warning text-dark" id="filtroPend" onclick="aplicarFiltro('PENDIENTE_PAGO')">Pend. Pago</button>
-                                <button type="button" class="btn btn-outline-info text-dark" id="filtroEsp" onclick="aplicarFiltro('EN_ESPERA')">Lobby Espera</button>
-                                <button type="button" class="btn btn-outline-primary" id="filtroAnul" onclick="aplicarFiltro('ANULADA')">Anuladas</button>
-                                <button type="button" class="btn btn-outline-secondary" title="Recargar tabla" onclick="cargarMatriculas()">
-                                    <i class="bi bi-arrow-clockwise"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="card-body p-3">
-                            
-                            <div class="row mb-3 g-2">
-                                <div class="col-md-8">
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                                        <input type="text" class="form-control" id="txtBuscar" 
-                                               placeholder="Buscar por UUID de matrícula o estudiante..." 
-                                               onkeyup="filtrarTabla(this.value)">
-                                    </div>
-                                </div>
-                                <div class="col-md-4 text-end">
-                                    <span class="text-muted small" id="lblContadorFiltrados">Mostrando todos los registros</span>
-                                </div>
-                            </div>
-
-                            <div class="table-responsive">
-                                <table class="table table-hover table-bordered table-sm mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th style="width: 50px;" class="text-center">#</th>
-                                            <th>ID Matrícula (UUID)</th>
-                                            <th>ID Estudiante</th>
-                                            <th style="width: 105px;">Fecha</th>
-                                            <th style="width: 110px;" class="text-center">Estado</th>
-                                            <th style="width: 100px;" class="text-center">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tablaBody">
-                                        <tr>
-                                            <td colspan="6" class="text-center py-4 text-muted">
-                                                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
-                                                Cargando información...
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                        </div>
-                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-database-check text-success"></i> Conexión activa: <code>colegio_matricula_db</code> (MySQL XAMPP)</span>
-                            <span id="lblUltimaActualizacion">Actualizado: --:--:--</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-         MÓDULO REPORTES — consume reporte-service (puerto 8084)
-         ══════════════════════════════════════════════════════════ -->
-    <div id="moduloReportes" class="d-none">
-        <div class="container-fluid px-4 py-4">
-
-            <!-- ALERTA SOA -->
-            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
-                <div>
-                    <i class="bi bi-bar-chart-line-fill text-info me-1"></i>
-                    <strong>Reporte-Service (8084):</strong>
-                    <span class="text-muted ms-1">Datos consultados vía SOA al microservice-colegio (8080). Sin BD propia.</span>
-                </div>
-                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
-                    <span class="badge bg-info text-dark"><i class="bi bi-plug-fill"></i> GET /api/v1/reportes</span>
-                    <span class="badge bg-dark font-monospace" id="txtCorrReporte">X-Correlation-ID: —</span>
-                </div>
-            </div>
-
-            <!-- TARJETAS DE ESTADÍSTICAS -->
-            <div class="row g-3 mb-4">
-                <div class="col-md-4">
-                    <div class="card stat-reporte azul p-3 h-100">
-                        <div class="text-muted small text-uppercase fw-semibold mb-1">Total Matrículas</div>
-                        <h2 class="fw-bold mb-0 text-primary" id="rptTotal">—</h2>
-                        <small class="text-muted">Registros en el sistema</small>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card stat-reporte verde p-3 h-100">
-                        <div class="text-muted small text-uppercase fw-semibold mb-1">Registradas</div>
-                        <h2 class="fw-bold mb-0 text-success" id="rptRegistradas">—</h2>
-                        <small class="text-muted">Estado REGISTRADA</small>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card stat-reporte rojo p-3 h-100">
-                        <div class="text-muted small text-uppercase fw-semibold mb-1">Anuladas</div>
-                        <h2 class="fw-bold mb-0 text-danger" id="rptAnuladas">—</h2>
-                        <small class="text-muted">Estado ANULADA</small>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FILA: DESGLOSE POR MES + LISTADO DETALLE -->
-            <div class="row g-4">
-
-                <!-- DESGLOSE POR MES -->
-                <div class="col-lg-4">
-                    <div class="card h-100">
+                <!-- MIS MATRÍCULAS + HISTORIAL DE PAGOS Y CARGOS -->
+                <div class="col-lg-7">
+                    <!-- MIS MATRÍCULAS -->
+                    <div class="card mb-4">
                         <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-calendar2-week text-info me-1"></i>Matrículas por Mes</span>
-                            <button class="btn btn-sm btn-outline-info py-0" onclick="cargarReporteResumen()">
+                            <span><i class="bi bi-journal-check text-primary me-1"></i> Mis Solicitudes y Matrículas</span>
+                            <button class="btn btn-sm btn-outline-secondary py-0" onclick="cargarPortalEstudiante()">
                                 <i class="bi bi-arrow-clockwise"></i> Actualizar
                             </button>
                         </div>
-                        <div class="card-body" id="rptPorMesContainer">
-                            <div class="text-center text-muted small py-3">
-                                <i class="bi bi-info-circle me-1"></i>Haz clic en «Actualizar» para cargar
-                            </div>
-                        </div>
-                        <div class="card-footer bg-white border-top py-2 small text-muted">
-                            <span id="rptGeneradoEn">Generado: —</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- LISTADO DETALLADO -->
-                <div class="col-lg-8">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-table text-info me-1"></i>Listado de Matrículas (desde reporte-service)</span>
-                            <div class="d-flex gap-2 align-items-center">
-                                <!-- Filtros de estado -->
-                                <div class="btn-group btn-group-sm">
-                                    <button class="btn btn-outline-secondary active" id="rptFiltroTodas" onclick="filtroReporte('TODAS')">Todas</button>
-                                    <button class="btn btn-outline-secondary" id="rptFiltroReg" onclick="filtroReporte('REGISTRADA')">Registradas</button>
-                                    <button class="btn btn-outline-secondary" id="rptFiltroAnul" onclick="filtroReporte('ANULADA')">Anuladas</button>
-                                </div>
-                                <!-- Botón descargar CSV -->
-                                <button class="btn btn-sm btn-success d-flex align-items-center gap-1"
-                                        title="Descargar CSV con el filtro actual"
-                                        onclick="descargarCsv()">
-                                    <i class="bi bi-file-earmark-spreadsheet"></i>
-                                    <span>Descargar CSV</span>
-                                </button>
-                            </div>
-                        </div>
                         <div class="card-body p-3">
                             <div class="table-responsive">
                                 <table class="table table-hover table-bordered table-sm mb-0">
                                     <thead>
                                         <tr>
-                                            <th class="text-center" style="width:40px">#</th>
-                                            <th>ID Matrícula</th>
-                                            <th>ID Estudiante</th>
+                                            <th>Grado / Sección</th>
                                             <th style="width:105px">Fecha</th>
-                                            <th class="text-center" style="width:120px">Estado</th>
+                                            <th class="text-center" style="width:130px">Estado</th>
+                                            <th class="text-center" style="width:130px">Acción</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="rptTablaBody">
-                                        <tr><td colspan="5" class="text-center text-muted small py-4">
-                                            Selecciona un filtro para cargar datos del reporte-service
-                                        </td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between">
-                            <span><i class="bi bi-cloud-arrow-down text-info"></i> Fuente: <code>reporte-service:8084 → microservice-colegio:8080</code></span>
-                            <span id="rptContador">—</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-         MÓDULO ESTUDIANTES — consume alumnos-service (puerto 8082)
-         ══════════════════════════════════════════════════════════ -->
-    <div id="moduloEstudiantes" class="d-none">
-        <div class="container-fluid px-4 py-4">
-
-            <!-- ALERTA SOA -->
-            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
-                <div>
-                    <i class="bi bi-people-fill text-success me-1"></i>
-                    <strong>Alumnos-Service (8082):</strong>
-                    <span class="text-muted ms-1">Gestión de estudiantes reales y apoderados en <code>colegio_estudiante_db</code> (sin duplicidad de DNI ni código).</span>
-                </div>
-                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
-                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
-                    <span class="badge bg-dark font-monospace" id="txtCorrAlumnos">X-Correlation-ID: —</span>
-                </div>
-            </div>
-
-            <!-- TARJETAS DE RESUMEN -->
-            <div class="row g-3 mb-4">
-                <div class="col-md-4">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Estudiantes Registrados</div>
-                                <h3 class="fw-bold mb-0 text-dark" id="estTotal">0</h3>
-                                <small class="text-muted">En <code>colegio_estudiante_db</code></small>
-                            </div>
-                            <div class="p-3 bg-success bg-opacity-10 text-success rounded">
-                                <i class="bi bi-person-badge fs-2"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Apoderados Registrados</div>
-                                <h3 class="fw-bold mb-0 text-primary" id="estTotalApoderados">0</h3>
-                                <small class="text-muted">Padres / tutores únicos por DNI</small>
-                            </div>
-                            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded">
-                                <i class="bi bi-people fs-2"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="text-muted small text-uppercase fw-semibold">Último Código Asignado</div>
-                                <h3 class="fw-bold mb-0 text-info" id="estUltimoCodigo">—</h3>
-                                <small class="text-muted">Se autogenera si se deja vacío</small>
-                            </div>
-                            <div class="p-3 bg-info bg-opacity-10 text-info rounded">
-                                <i class="bi bi-upc-scan fs-2"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FILA DE TRABAJO: FORMULARIO Y LISTADO -->
-            <div class="row g-4">
-
-                <!-- PANEL IZQUIERDO: FORMULARIO DE ESTUDIANTE + APODERADO -->
-                <div class="col-lg-5">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-                            <span id="estFormTitulo"><i class="bi bi-person-plus-fill text-success me-1"></i> Registrar Estudiante</span>
-                            <span class="badge bg-light text-dark border" id="estFormBadge">POST /api/v1/estudiantes</span>
-                        </div>
-                        <div class="card-body">
-                            <form id="formEstudiante" onsubmit="guardarEstudiante(event)">
-                                <input type="hidden" id="estEditId" value="">
-
-                                <div class="row g-2 mb-2">
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">DNI (8 dígitos) <span class="text-danger">*</span></label>
-                                        <input type="text" id="estDni" class="form-control form-control-sm" maxlength="8" pattern="\d{8}" placeholder="Ej: 75123456" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Código Estudiante</label>
-                                        <input type="text" id="estCodigo" class="form-control form-control-sm" maxlength="20" placeholder="Auto (Ej: 2026-0004)">
-                                    </div>
-                                </div>
-
-                                <div class="row g-2 mb-2">
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Nombres <span class="text-danger">*</span></label>
-                                        <input type="text" id="estNombres" class="form-control form-control-sm" maxlength="100" placeholder="Ej: Sofía Valentina" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Apellidos <span class="text-danger">*</span></label>
-                                        <input type="text" id="estApellidos" class="form-control form-control-sm" maxlength="100" placeholder="Ej: Mendoza Cruz" required>
-                                    </div>
-                                </div>
-
-                                <div class="row g-2 mb-2">
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Fecha de Nacimiento <span class="text-danger">*</span></label>
-                                        <input type="date" id="estFechaNac" class="form-control form-control-sm" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Sexo <span class="text-danger">*</span></label>
-                                        <select id="estSexo" class="form-select form-select-sm" required>
-                                            <option value="F">Femenino (F)</option>
-                                            <option value="M">Masculino (M)</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="row g-2 mb-3">
-                                    <div class="col-md-8">
-                                        <label class="form-label small fw-bold">Dirección</label>
-                                        <input type="text" id="estDireccion" class="form-control form-control-sm" maxlength="200" placeholder="Av. / Jr. / Calle...">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-bold">Parentesco <span class="text-danger">*</span></label>
-                                        <select id="estParentesco" class="form-select form-select-sm" required>
-                                            <option value="Padre">Padre</option>
-                                            <option value="Madre">Madre</option>
-                                            <option value="Tutor">Tutor</option>
-                                            <option value="Tío/a">Tío/a</option>
-                                            <option value="Abuelo/a">Abuelo/a</option>
-                                            <option value="Otro">Otro</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <!-- SECCIÓN APODERADO -->
-                                <div class="border-top pt-2 mb-3">
-                                    <label class="form-label small fw-bold mb-1">
-                                        <i class="bi bi-person-hearts text-primary"></i> Apoderado <span class="text-danger">*</span>
-                                    </label>
-                                    <select id="estSelectApoderado" class="form-select form-select-sm mb-2" onchange="toggleApoderadoForm(this.value)">
-                                        <option value="NUEVO">-- Registrar nuevo apoderado --</option>
-                                    </select>
-
-                                    <div id="estNuevoApoderadoBox" class="p-2 bg-light border rounded">
-                                        <div class="small text-muted mb-2">Datos del apoderado (si el DNI ya existe, se reutiliza sin duplicar):</div>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-md-5">
-                                                <input type="text" id="apodDni" class="form-control form-control-sm" maxlength="8" pattern="\d{8}" placeholder="DNI Apoderado (8 díg.)">
-                                            </div>
-                                            <div class="col-md-7">
-                                                <input type="text" id="apodCelular" class="form-control form-control-sm" maxlength="15" placeholder="Celular (Ej: 987654321)">
-                                            </div>
-                                        </div>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-md-6">
-                                                <input type="text" id="apodNombres" class="form-control form-control-sm" maxlength="100" placeholder="Nombres del apoderado">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="text" id="apodApellidos" class="form-control form-control-sm" maxlength="100" placeholder="Apellidos del apoderado">
-                                            </div>
-                                        </div>
-                                        <input type="email" id="apodCorreo" class="form-control form-control-sm" maxlength="120" placeholder="Correo electrónico (Ej: padre@gmail.com)">
-                                    </div>
-                                </div>
-
-                                <div class="d-grid gap-2">
-                                    <button type="submit" class="btn btn-success btn-sm py-2 fw-semibold" id="btnGuardarEstudiante">
-                                        <i class="bi bi-person-check"></i> Registrar Estudiante
-                                    </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="btnCancelarEditEst" onclick="cancelarEdicionEstudiante()">
-                                        <i class="bi bi-x-circle"></i> Cancelar Edición
-                                    </button>
-                                </div>
-                            </form>
-
-                            <div id="estMsgAlerta" class="mt-3 d-none"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANEL DERECHO: LISTADO DE ESTUDIANTES -->
-                <div class="col-lg-7">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bi bi-table text-success"></i>
-                                <span>Padrón de Estudiantes Reales</span>
-                            </div>
-                            <button type="button" class="btn btn-sm btn-outline-success py-0" onclick="cargarEstudiantes()">
-                                <i class="bi bi-arrow-clockwise"></i> Actualizar
-                            </button>
-                        </div>
-                        <div class="card-body p-3">
-                            <div class="row mb-3 g-2">
-                                <div class="col-md-8">
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                                        <input type="text" class="form-control" id="txtBuscarEstudiante"
-                                               placeholder="Buscar por DNI, código, nombres o apellidos..."
-                                               onkeyup="filtrarTablaEstudiantes(this.value)">
-                                    </div>
-                                </div>
-                                <div class="col-md-4 text-end">
-                                    <span class="text-muted small" id="estContador">0 registro(s)</span>
-                                </div>
-                            </div>
-
-                            <div class="table-responsive">
-                                <table class="table table-hover table-bordered table-sm mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center" style="width:40px">#</th>
-                                            <th style="width:95px">Código</th>
-                                            <th style="width:85px">DNI</th>
-                                            <th>Estudiante</th>
-                                            <th>Apoderado</th>
-                                            <th class="text-center" style="width:125px">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="estTablaBody">
-                                        <tr>
-                                            <td colspan="6" class="text-center py-4 text-muted small">
-                                                <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
-                                                Cargando estudiantes desde alumnos-service (8082)...
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div class="card-footer bg-white border-top py-2 small text-muted d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-database-check text-success"></i> Conexión activa: <code>colegio_estudiante_db</code> (Puerto 8082)</span>
-                            <span id="estUltimaActualizacion">Actualizado: --:--:--</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-         MÓDULO TESORERÍA — consume tesoreria-service (puerto 8081)
-         ══════════════════════════════════════════════════════════ -->
-    <div id="moduloTesoreria" class="d-none">
-        <div class="container-fluid px-4 py-4">
-
-            <!-- ALERTA SOA -->
-            <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
-                <div>
-                    <i class="bi bi-cash-coin text-warning me-1"></i>
-                    <strong>Tesoreria-Service (8081):</strong>
-                    <span class="text-muted ms-1">Control de cargos de matrícula, cobros en caja (confirma <code>PENDIENTE_PAGO → REGISTRADA</code>) y regularización de deudas (RN-01).</span>
-                </div>
-                <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
-                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
-                    <span class="badge bg-dark font-monospace" id="txtCorrTesoreria">X-Correlation-ID: —</span>
-                </div>
-            </div>
-
-            <!-- TARJETAS DE RESUMEN TESORERÍA -->
-            <div class="row g-3 mb-4">
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <div class="text-muted small text-uppercase fw-semibold">Total Cargos</div>
-                            <h3 class="fw-bold mb-0 text-dark" id="tesTotalCargos">0</h3>
-                            <small class="text-muted">Emitidos por matrícula</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <div class="text-muted small text-uppercase fw-semibold">Pendientes por Cobrar</div>
-                            <h3 class="fw-bold mb-0 text-warning" id="tesPendientesMonto">S/. 0.00</h3>
-                            <small class="text-muted"><span id="tesPendientesCount">0</span> cargo(s)</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <div class="text-muted small text-uppercase fw-semibold">Recaudado (Pagado)</div>
-                            <h3 class="fw-bold mb-0 text-success" id="tesPagadosMonto">S/. 0.00</h3>
-                            <small class="text-muted"><span id="tesPagadosCount">0</span> cargo(s)</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <div class="text-muted small text-uppercase fw-semibold">Deudas Vencidas (RN-01)</div>
-                            <h3 class="fw-bold mb-0 text-danger" id="tesDeudasCount">0</h3>
-                            <small class="text-muted">Bloquean matrícula</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                <!-- TABLA DE CARGOS -->
-                <div class="col-lg-7">
-                    <div class="card">
-                        <div class="card-header card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <span><i class="bi bi-receipt text-warning me-1"></i>Cargos de Matrícula</span>
-                            <div class="btn-group btn-group-sm">
-                                <button class="btn btn-outline-secondary active" id="tesFiltroTodos" onclick="filtrarCargos('TODOS')">Todos</button>
-                                <button class="btn btn-outline-warning text-dark" id="tesFiltroPend" onclick="filtrarCargos('PENDIENTE')">Pendientes</button>
-                                <button class="btn btn-outline-success" id="tesFiltroPag" onclick="filtrarCargos('PAGADO')">Pagados</button>
-                                <button class="btn btn-outline-secondary" onclick="cargarTesoreria()"><i class="bi bi-arrow-clockwise"></i></button>
-                            </div>
-                        </div>
-                        <div class="card-body p-3">
-                            <div id="tesMsgAlerta" class="d-none"></div>
-                            <div class="table-responsive">
-                                <table class="table table-hover table-bordered table-sm mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>Estudiante</th>
-                                            <th>Concepto</th>
-                                            <th style="width:90px">Monto</th>
-                                            <th class="text-center" style="width:120px">Estado</th>
-                                            <th class="text-center" style="width:90px">Acción</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tesCargosBody">
-                                        <tr><td colspan="5" class="text-center py-4 text-muted small">Cargando cargos...</td></tr>
+                                    <tbody id="estPortalMatriculasBody">
+                                        <tr><td colspan="4" class="text-center py-3 text-muted small">Cargando...</td></tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- TABLA DE DEUDAS VENCIDAS (RN-01) -->
-                <div class="col-lg-5">
+                    <!-- HISTORIAL DE PAGOS Y DEUDAS -->
                     <div class="card">
-                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-exclamation-triangle text-danger me-1"></i>Control de Deudas (RN-01)</span>
-                            <button class="btn btn-sm btn-outline-secondary py-0" onclick="cargarTesoreria()"><i class="bi bi-arrow-clockwise"></i></button>
+                        <div class="card-header card-header-custom">
+                            <i class="bi bi-wallet2 text-success me-1"></i> Historial de Pagos, Cargos y Deudas
                         </div>
                         <div class="card-body p-3">
                             <div class="table-responsive">
                                 <table class="table table-hover table-bordered table-sm mb-0">
                                     <thead>
                                         <tr>
-                                            <th>Estudiante</th>
-                                            <th>Concepto / Monto</th>
-                                            <th class="text-center" style="width:95px">Estado</th>
-                                            <th class="text-center" style="width:85px">Acción</th>
+                                            <th>Concepto / Tipo</th>
+                                            <th style="width:95px">Monto</th>
+                                            <th style="width:105px">Vencimiento</th>
+                                            <th class="text-center" style="width:115px">Estado</th>
+                                            <th class="text-center" style="width:115px">Pago QR</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="tesDeudasBody">
-                                        <tr><td colspan="4" class="text-center py-4 text-muted small">Cargando deudas...</td></tr>
+                                    <tbody id="estPortalPagosBody">
+                                        <tr><td colspan="5" class="text-center py-3 text-muted small">Cargando...</td></tr>
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
-                        <div class="card-footer bg-white border-top py-2 small text-muted">
-                            <i class="bi bi-database-check text-success"></i> Conexión activa: <code>colegio_tesoreria_db</code> (Puerto 8081)
                         </div>
                     </div>
                 </div>
@@ -1067,16 +1421,64 @@
         </div>
     </div>
 
-    </div><!-- /vistaDashboard -->
+    <!-- MODAL DE PAGO POR QR BANCARIO (YAPE / PLIN / TRANSFERENCIA) -->
+    <div class="modal fade" id="modalPagoQR" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: #1a365d; border-bottom: 3px solid #c53030;">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/img/escudo.jpeg" alt="Escudo" class="rounded-circle bg-white p-1" style="width:32px;height:32px;object-fit:cover;">
+                        <div>
+                            <h6 class="modal-title fw-bold mb-0">Pago con QR Bancario</h6>
+                            <small class="text-white-50">I.E.P. Señor de los Milagros · Tesorería en Línea</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="background:#742284;">Yape</span>
+                        <span class="badge rounded-pill px-3 py-1" style="background:#00b1ea;">Plin</span>
+                        <span class="badge rounded-pill px-3 py-1 bg-dark">Transferencia Interbancaria</span>
+                    </div>
+
+                    <div class="p-3 bg-light border rounded-3 d-inline-block mb-3 shadow-sm">
+                        <div id="qrSvgContainer"></div>
+                    </div>
+
+                    <h3 class="fw-bold text-primary mb-1" id="qrMontoTexto">S/. 0.00</h3>
+                    <div class="fw-semibold small text-dark" id="qrConceptoTexto">Matrícula 2026</div>
+                    <div class="small text-muted mb-2" id="qrEstudianteTexto">—</div>
+                    <div class="small text-muted mb-3">
+                        Operación / Cargo: <code id="qrCargoIdTexto">—</code>
+                    </div>
+
+                    <div class="alert alert-warning small py-2 text-start mb-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Si cierras esta ventana sin confirmar, tu matrícula quedará en estado <strong>PENDIENTE_PAGO</strong> para pagarla más tarde.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="button" id="btnConfirmarPagoQR" class="btn btn-success py-2 fw-semibold" onclick="confirmarPagoQR()">
+                            <i class="bi bi-qr-code-scan"></i> Simular Escaneo y Confirmar Pago Bancario
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
+                            Cerrar y pagar después
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- PIE DE PÁGINA UNIVERSITARIO -->
-    <footer class="footer-utp py-3 mt-0">
+    <footer class="footer-utp py-3 mt-5">
         <div class="container-fluid px-4 text-center">
             <p class="mb-1 fw-semibold text-secondary">
                 IEP SEÑOR DE LOS MILAGROS PIURA
             </p>
             <p class="mb-0 text-muted" style="font-size: 0.8rem;">
-                I.E.P. Señor de los Milagros · Proyecto Integrador SOA - UTP (2026)
+                Propietario:Anderson Oliva Seminario
             </p>
         </div>
     </footer>
@@ -1086,25 +1488,26 @@
 
     <!-- LÓGICA JAVASCRIPT CONECTADA A AUTH-SERVICE (8085) + MATRICULA-SERVICE (8080) -->
     <script>
-        const AUTH_URL            = 'http://localhost:8085/api/v1/auth/login';
+        const AUTH_URL = 'http://localhost:8085/api/v1/auth/login';
+        const AUTH_REGISTRO_URL   = 'http://localhost:8085/api/v1/auth/registro-estudiante';
         const ENDPOINT_MATRICULAS = '/api/v1/matriculas';
-        const ENDPOINT_AULAS      = '/api/v1/aulas';
-        const TESORERIA_URL       = 'http://localhost:8081/api/v1';
-        const ALUMNOS_URL         = 'http://localhost:8082/api/v1/estudiantes';
-        const APODERADOS_URL      = 'http://localhost:8082/api/v1/apoderados';
-        const REPORTE_URL         = 'http://localhost:8084/api/v1/reportes';
+        const ENDPOINT_AULAS = '/api/v1/aulas';
+        const TESORERIA_URL = 'http://localhost:8081/api/v1';
+        const ALUMNOS_URL = 'http://localhost:8082/api/v1/estudiantes';
+        const APODERADOS_URL = 'http://localhost:8082/api/v1/apoderados';
+        const REPORTE_URL = 'http://localhost:8084/api/v1/reportes';
 
-        let registrosGlobales   = [];
-        let estadoFiltroActual  = 'TODAS';
-        let aulasGlobales       = [];
-        let cargosGlobales      = [];
-        let deudasGlobales      = [];
-        let cargoFiltroActual   = 'TODOS';
-        let rptDatosGlobales    = [];   // caché del listado del reporte-service
-        let rptFiltroActual     = 'TODAS';
+        let registrosGlobales = [];
+        let estadoFiltroActual = 'TODAS';
+        let aulasGlobales = [];
+        let cargosGlobales = [];
+        let deudasGlobales = [];
+        let cargoFiltroActual = 'TODOS';
+        let rptDatosGlobales = [];   // caché del listado del reporte-service
+        let rptFiltroActual = 'TODAS';
         let estudiantesGlobales = [];   // caché de estudiantes reales (8082)
-        let estudiantesMap      = {};   // idEstudiante -> objeto estudiante
-        let apoderadosGlobales  = [];   // caché de apoderados (8082)
+        let estudiantesMap = {};   // idEstudiante -> objeto estudiante
+        let apoderadosGlobales = [];   // caché de apoderados (8082)
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
@@ -1112,8 +1515,15 @@
         });
 
         function llenarLogin(usuario) {
+            toggleRegistroEstudiante(false);
             document.getElementById('loginUser').value = usuario;
             document.getElementById('loginPass').value = '123456';
+        }
+
+        function toggleRegistroEstudiante(mostrar) {
+            document.getElementById('formLogin').classList.toggle('d-none', mostrar);
+            document.getElementById('formRegistroEstudiante').classList.toggle('d-none', !mostrar);
+            document.getElementById('loginAlerta').classList.add('d-none');
         }
 
         function verificarSesion() {
@@ -1123,18 +1533,33 @@
 
             if (token) {
                 document.getElementById('vistaLogin').classList.add('d-none');
-                document.getElementById('vistaDashboard').classList.remove('d-none');
                 document.getElementById('userHeaderInfo').classList.remove('d-none');
                 document.getElementById('lblNombreUsuario').innerText = nombre || 'Usuario';
                 document.getElementById('lblRolUsuario').innerText = rol || 'ROL';
-                cargarEstudiantes(true)
-                    .then(() => cargarAulas(true))
-                    .then(() => cargarTarifas(true))
-                    .then(() => cargarMatriculas());
+
+                if (rol === 'ESTUDIANTE') {
+                    document.getElementById('vistaDashboard').classList.add('d-none');
+                    document.getElementById('vistaEstudiantePortal').classList.remove('d-none');
+                    document.getElementById('swaggerNavButtons').classList.add('d-none');
+                    document.getElementById('badgePortalEstudianteNav').classList.remove('d-none');
+                    cargarPortalEstudiante();
+                } else {
+                    document.getElementById('vistaEstudiantePortal').classList.add('d-none');
+                    document.getElementById('vistaDashboard').classList.remove('d-none');
+                    document.getElementById('swaggerNavButtons').classList.remove('d-none');
+                    document.getElementById('badgePortalEstudianteNav').classList.add('d-none');
+                    cargarEstudiantes(true)
+                        .then(() => cargarAulas(true))
+                        .then(() => cargarTarifas(true))
+                        .then(() => cargarMatriculas());
+                }
             } else {
                 document.getElementById('vistaLogin').classList.remove('d-none');
                 document.getElementById('vistaDashboard').classList.add('d-none');
+                document.getElementById('vistaEstudiantePortal').classList.add('d-none');
                 document.getElementById('userHeaderInfo').classList.add('d-none');
+                document.getElementById('swaggerNavButtons').classList.remove('d-none');
+                document.getElementById('badgePortalEstudianteNav').classList.add('d-none');
             }
         }
 
@@ -1164,7 +1589,9 @@
                     sessionStorage.setItem('jwt_token', data.token);
                     sessionStorage.setItem('jwt_rol', data.rol);
                     sessionStorage.setItem('jwt_nombre', data.nombre);
-                    mostrarPantallaCargaYEntrar();
+                    if (data.idEstudiante) sessionStorage.setItem('jwt_id_estudiante', data.idEstudiante);
+                    else sessionStorage.removeItem('jwt_id_estudiante');
+                    verificarSesion();
                 } else {
                     alerta.innerText = data.mensaje || 'Credenciales incorrectas.';
                     alerta.classList.remove('d-none');
@@ -1178,34 +1605,72 @@
             }
         }
 
+        async function registrarEstudianteRapido(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnRegEst');
+            const alerta = document.getElementById('loginAlerta');
+            alerta.classList.add('d-none');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Creando cuenta...';
+
+            const payload = {
+                username: document.getElementById('regUser').value.trim(),
+                password: document.getElementById('regPass').value,
+                dni: document.getElementById('regDni').value.trim(),
+                nombres: document.getElementById('regNombres').value.trim(),
+                apellidos: document.getElementById('regApellidos').value.trim(),
+                fechaNacimiento: document.getElementById('regFechaNac').value || '2012-05-10',
+                sexo: document.getElementById('regSexo').value
+            };
+
+            try {
+                const res = await fetch(AUTH_REGISTRO_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.token) {
+                    sessionStorage.setItem('jwt_token', data.token);
+                    sessionStorage.setItem('jwt_rol', data.rol);
+                    sessionStorage.setItem('jwt_nombre', data.nombre);
+                    if (data.idEstudiante) sessionStorage.setItem('jwt_id_estudiante', data.idEstudiante);
+                    mostrarPantallaCargaYEntrar();
+                } else {
+                    alerta.innerText = data.mensaje || 'No se pudo completar el registro.';
+                    alerta.classList.remove('d-none');
+                }
+            } catch (err) {
+                alerta.innerText = 'No se pudo conectar con auth-service (8085): ' + err.message;
+                alerta.classList.remove('d-none');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Crear Cuenta e Ingresar al Portal';
+            }
+        }
+
         function mostrarPantallaCargaYEntrar() {
             const overlay = document.getElementById('loginLoaderOverlay');
             const bar = document.getElementById('loaderProgressBar');
             const statusText = document.getElementById('loaderStatusText');
+            const rol = sessionStorage.getItem('jwt_rol') || '';
 
-            overlay.classList.remove('d-none', 'fade-out');
+            if (!overlay || !bar) {
+                verificarSesion();
+                return;
+            }
+            if (statusText) {
+                statusText.innerText = rol === 'ESTUDIANTE'
+                    ? 'Cargando tu Portal del Estudiante...'
+                    : 'Cargando Sistema SIGA...';
+            }
             bar.style.width = '0%';
-            statusText.innerText = 'Validando credenciales y cargando módulos SOA...';
-
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    bar.style.width = '100%';
-                });
-            });
-
-            verificarSesion();
-
+            overlay.classList.remove('d-none');
+            requestAnimationFrame(() => { bar.style.width = '100%'; });
             setTimeout(() => {
-                statusText.innerText = '¡Bienvenido al Sistema SIGA!';
-            }, 1100);
-
-            setTimeout(() => {
-                overlay.classList.add('fade-out');
-                setTimeout(() => {
-                    overlay.classList.add('d-none');
-                    bar.style.width = '0%';
-                }, 350);
-            }, 2000);
+                overlay.classList.add('d-none');
+                verificarSesion();
+            }, 900);
         }
 
         function cerrarSesion() {
@@ -1235,7 +1700,7 @@
                 }
                 if (!res.ok) throw new Error('Error HTTP ' + res.status);
                 registrosGlobales = await res.json();
-                
+
                 actualizarMetricas();
                 renderizarTabla();
                 document.getElementById('lblUltimaActualizacion').innerText = 'Actualizado: ' + new Date().toLocaleTimeString();
@@ -1381,9 +1846,9 @@
             }
 
             tbody.innerHTML = datos.map((m, idx) => {
-                const esReg  = m.estado === 'REGISTRADA';
+                const esReg = m.estado === 'REGISTRADA';
                 const esPend = m.estado === 'PENDIENTE_PAGO';
-                const esEsp  = m.estado === 'EN_ESPERA';
+                const esEsp = m.estado === 'EN_ESPERA';
                 const badge = esReg
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-lg"></i> REGISTRADA</span>'
                     : esPend
@@ -1437,7 +1902,7 @@
                 renderizarTabla();
                 return;
             }
-            const filtrados = registrosGlobales.filter(r => 
+            const filtrados = registrosGlobales.filter(r =>
                 (r.idMatricula && r.idMatricula.toLowerCase().includes(texto)) ||
                 (r.idEstudiante && r.idEstudiante.toLowerCase().includes(texto))
             );
@@ -1614,15 +2079,15 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
 
-                document.getElementById('rptTotal').innerText       = data.totalMatriculas ?? '—';
+                document.getElementById('rptTotal').innerText = data.totalMatriculas ?? '—';
                 document.getElementById('rptRegistradas').innerText = data.matriculasRegistradas ?? '—';
-                document.getElementById('rptAnuladas').innerText    = data.matriculasAnuladas ?? '—';
-                document.getElementById('rptGeneradoEn').innerText  = 'Generado: ' + (data.generadoEn ? data.generadoEn.substring(0,19).replace('T',' ') : '—');
+                document.getElementById('rptAnuladas').innerText = data.matriculasAnuladas ?? '—';
+                document.getElementById('rptGeneradoEn').innerText = 'Generado: ' + (data.generadoEn ? data.generadoEn.substring(0, 19).replace('T', ' ') : '—');
 
                 // Desglose por mes
                 const container = document.getElementById('rptPorMesContainer');
                 const porMes = data.matriculasPorMes || {};
-                const meses  = Object.keys(porMes).sort().reverse();
+                const meses = Object.keys(porMes).sort().reverse();
 
                 if (meses.length === 0) {
                     container.innerHTML = '<p class="text-muted small text-center py-3">Sin datos disponibles</p>';
@@ -1635,7 +2100,7 @@
                                 <strong>${porMes[mes]}</strong>
                             </div>
                             <div class="progress" style="height:8px">
-                                <div class="progress-bar bg-info" style="width:${Math.round(porMes[mes]/max*100)}%"></div>
+                                <div class="progress-bar bg-info" style="width:${Math.round(porMes[mes] / max * 100)}%"></div>
                             </div>
                         </div>
                     `).join('');
@@ -1649,7 +2114,7 @@
         // Carga el listado desde GET /api/v1/reportes/matriculas o /matriculas/estado/{estado}
         async function filtroReporte(estado) {
             rptFiltroActual = estado;
-            ['TODAS','REGISTRADA','ANULADA'].forEach(e => {
+            ['TODAS', 'REGISTRADA', 'ANULADA'].forEach(e => {
                 const btn = document.getElementById('rptFiltro' + (e === 'TODAS' ? 'Todas' : e === 'REGISTRADA' ? 'Reg' : 'Anul'));
                 btn.classList.toggle('active', e === estado);
             });
@@ -1691,8 +2156,8 @@
                 const est = estudiantesMap[m.idEstudiante];
                 const colEst = est
                     ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div>
-                       <small class="font-monospace text-secondary">DNI: ${est.dni} · ${(m.idEstudiante||'').substring(0,12)}…</small>`
-                    : `<small class="font-monospace text-secondary">${(m.idEstudiante||'').substring(0,18)}…</small>`;
+                       <small class="font-monospace text-secondary">DNI: ${est.dni} · ${(m.idEstudiante || '').substring(0, 12)}…</small>`
+                    : `<small class="font-monospace text-secondary">${(m.idEstudiante || '').substring(0, 18)}…</small>`;
                 return `
                     <tr>
                         <td class="text-center text-muted small">${i + 1}</td>
@@ -1712,7 +2177,7 @@
         async function descargarCsv() {
             const estado = rptFiltroActual === 'TODAS' ? '' : rptFiltroActual;
             const params = estado ? `?estado=${estado}` : '';
-            const url    = `${REPORTE_URL}/matriculas/csv${params}`;
+            const url = `${REPORTE_URL}/matriculas/csv${params}`;
 
             try {
                 const res = await fetch(url, { headers: authHeaders() });
@@ -1724,14 +2189,14 @@
 
                 // Obtener el nombre del archivo desde Content-Disposition o usar uno por defecto
                 const disposition = res.headers.get('Content-Disposition') || '';
-                const matchName   = disposition.match(/filename="?([^"]+)"?/);
-                const fileName    = matchName ? matchName[1] : `matriculas_${Date.now()}.csv`;
+                const matchName = disposition.match(/filename="?([^"]+)"?/);
+                const fileName = matchName ? matchName[1] : `matriculas_${Date.now()}.csv`;
 
                 // Crear blob y dispararla como descarga
                 const blob = await res.blob();
                 const blobUrl = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href     = blobUrl;
+                a.href = blobUrl;
                 a.download = fileName;
                 document.body.appendChild(a);
                 a.click();
@@ -1740,7 +2205,7 @@
 
             } catch (err) {
                 alert('No se pudo descargar el CSV: ' + err.message +
-                      '\n\nAsegúrate de que reporte-service (8084) está levantado.');
+                    '\n\nAsegúrate de que reporte-service (8084) está levantado.');
             }
         }
 
@@ -1863,7 +2328,7 @@
                 } : null
             };
 
-            const url    = editId ? `${ALUMNOS_URL}/${editId}` : ALUMNOS_URL;
+            const url = editId ? `${ALUMNOS_URL}/${editId}` : ALUMNOS_URL;
             const method = editId ? 'PUT' : 'POST';
 
             try {
@@ -2068,7 +2533,7 @@
 
         function actualizarMetricasTesoreria() {
             const pend = cargosGlobales.filter(c => c.estado === 'PENDIENTE');
-            const pag  = cargosGlobales.filter(c => c.estado === 'PAGADO');
+            const pag = cargosGlobales.filter(c => c.estado === 'PAGADO');
             const venc = deudasGlobales.filter(d => d.deudaVencida && !d.pagada);
 
             const suma = arr => arr.reduce((acc, x) => acc + Number(x.monto || 0), 0).toFixed(2);
@@ -2104,7 +2569,7 @@
             tbody.innerHTML = lista.map(c => {
                 const est = estudiantesMap[c.idEstudiante];
                 const nom = est ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div><small class="text-muted">DNI: ${est.dni}</small>`
-                                : `<small class="font-monospace text-muted">${(c.idEstudiante||'').substring(0, 14)}...</small>`;
+                    : `<small class="font-monospace text-muted">${(c.idEstudiante || '').substring(0, 14)}...</small>`;
                 const badge = c.estado === 'PAGADO'
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle">PAGADO</span>'
                     : c.estado === 'PENDIENTE'
@@ -2138,7 +2603,7 @@
             tbody.innerHTML = deudasGlobales.map(d => {
                 const est = estudiantesMap[d.idEstudiante];
                 const nom = est ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div>`
-                                : `<small class="font-monospace text-muted">${(d.idEstudiante||'').substring(0, 14)}...</small>`;
+                    : `<small class="font-monospace text-muted">${(d.idEstudiante || '').substring(0, 14)}...</small>`;
                 const bloquea = d.deudaVencida && !d.pagada;
                 const badge = d.pagada
                     ? '<span class="badge bg-success-subtle text-success border">PAGADA</span>'
@@ -2207,6 +2672,361 @@
             div.innerHTML = `${html}<button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>`;
             div.classList.remove('d-none');
         }
+
+        // ══════════════════════════════════════════════════════════
+        // PORTAL DEL ESTUDIANTE + PAGO CON QR BANCARIO
+        // ══════════════════════════════════════════════════════════
+        let qrCargoActualId = null;
+        let qrModalInstance = null;
+        let estPortalAulas = [];
+        let estPortalCargos = [];
+
+        async function cargarPortalEstudiante() {
+            const idEst = sessionStorage.getItem('jwt_id_estudiante');
+            const nombreJwt = sessionStorage.getItem('jwt_nombre') || 'Estudiante';
+            document.getElementById('estPortalNombre').innerText = nombreJwt;
+
+            if (!idEst) {
+                mostrarAlertaPortalEstudiante('Tu cuenta no tiene un ID de estudiante vinculado.', 'warning');
+                return;
+            }
+
+            // 1. Cargar aulas y tarifas para el formulario de autogestión
+            try {
+                const [resAulas, resTarifas] = await Promise.all([
+                    fetch(ENDPOINT_AULAS, { headers: authHeaders() }),
+                    fetch(`${TESORERIA_URL}/tarifas`, { headers: authHeaders() })
+                ]);
+                if (resAulas.ok) {
+                    estPortalAulas = await resAulas.json();
+                    const selAula = document.getElementById('estPortalAula');
+                    selAula.innerHTML = estPortalAulas.map(a =>
+                        `<option value="${a.idAula}">${a.grado} - Sección "${a.seccion}" (${a.vacantes} vacante${a.vacantes === 1 ? '' : 's'})</option>`
+                    ).join('');
+                    onCambioAulaEstudiante(selAula.value);
+                }
+                if (resTarifas.ok) {
+                    const tarifas = await resTarifas.json();
+                    document.getElementById('estPortalTarifa').innerHTML = tarifas.map(t =>
+                        `<option value="${t.concepto}|${Number(t.monto).toFixed(2)}">${t.concepto} — S/. ${Number(t.monto).toFixed(2)}</option>`
+                    ).join('');
+                }
+            } catch (e) { /* fallback silencioso */ }
+
+            // 2. Cargar datos personales desde alumnos-service (8082)
+            try {
+                const resEst = await fetch(`${ALUMNOS_URL}/${idEst}`, { headers: authHeaders() });
+                if (resEst.ok) {
+                    const est = await resEst.json();
+                    document.getElementById('estPortalNombre').innerText = `${est.apellidos}, ${est.nombres}`;
+                    document.getElementById('estPortalDni').innerText = est.dni || '—';
+                    document.getElementById('estPortalCodigo').innerText = est.codigoEstudiante || '—';
+                    document.getElementById('estPortalApoderado').innerText = est.apoderado
+                        ? `Apoderado: ${est.apoderado.apellidos}, ${est.apoderado.nombres} (${est.parentesco})`
+                        : `Parentesco: ${est.parentesco || '—'}`;
+                }
+            } catch (e) { /* alumnos-service opcional */ }
+
+            // 3. Cargar matrículas, cargos y deudas del estudiante
+            try {
+                const [resMat, resCargos, resDeudas] = await Promise.all([
+                    fetch(`${ENDPOINT_MATRICULAS}/estudiante/${idEst}`, { headers: authHeaders() }),
+                    fetch(`${TESORERIA_URL}/cargos?idEstudiante=${idEst}`, { headers: authHeaders() }),
+                    fetch(`${TESORERIA_URL}/deudas?idEstudiante=${idEst}`, { headers: authHeaders() })
+                ]);
+                const corr = resMat.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrEstudiante').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (resMat.status === 401) { cerrarSesion(); return; }
+
+                const misMats = resMat.ok ? await resMat.json() : [];
+                estPortalCargos = resCargos.ok ? await resCargos.json() : [];
+                const misDeudas = resDeudas.ok ? await resDeudas.json() : [];
+
+                renderizarPortalEstado(misMats, estPortalCargos, misDeudas);
+                renderizarPortalMatriculas(misMats);
+                renderizarPortalPagos(estPortalCargos, misDeudas);
+            } catch (err) {
+                mostrarAlertaPortalEstudiante('Error cargando tu información: ' + err.message, 'danger');
+            }
+        }
+
+        function onCambioAulaEstudiante(idAula) {
+            const aula = estPortalAulas.find(a => a.idAula === idAula);
+            const sinVac = aula ? aula.vacantes <= 0 : false;
+            document.getElementById('estPortalEsperaBox').classList.toggle('d-none', !sinVac);
+            if (!sinVac) document.getElementById('estPortalChkEspera').checked = false;
+        }
+
+        function renderizarPortalEstado(mats, cargos, deudas) {
+            const reg = mats.find(m => m.estado === 'REGISTRADA');
+            const pend = mats.find(m => m.estado === 'PENDIENTE_PAGO');
+            const esp = mats.find(m => m.estado === 'EN_ESPERA');
+
+            const elAcad = document.getElementById('estPortalEstadoAcad');
+            const detAcad = document.getElementById('estPortalDetalleAcad');
+            if (reg) {
+                elAcad.innerHTML = '<span class="text-success">Matriculado (2026)</span>';
+                const aula = estPortalAulas.find(a => a.idAula === reg.idAula);
+                detAcad.innerText = aula ? `${aula.grado} - Sección "${aula.seccion}"` : 'Matrícula confirmada';
+            } else if (pend) {
+                elAcad.innerHTML = '<span class="text-warning">Pendiente de Pago</span>';
+                detAcad.innerText = 'Tienes una vacante reservada esperando confirmación de pago QR.';
+            } else if (esp) {
+                elAcad.innerHTML = '<span class="text-info">En Lista de Espera</span>';
+                detAcad.innerText = 'En cola por disponibilidad de vacante.';
+            } else {
+                elAcad.innerHTML = '<span class="text-secondary">Sin matrícula activa</span>';
+                detAcad.innerText = 'Selecciona un grado y solicita tu matrícula 2026.';
+            }
+
+            const deudasVencidas = deudas.filter(d => d.deudaVencida && !d.pagada);
+            const cargosPendientes = cargos.filter(c => c.estado === 'PENDIENTE');
+
+            const alertDeuda = document.getElementById('estPortalDeudaAlert');
+            if (deudasVencidas.length > 0) {
+                const totalD = deudasVencidas.reduce((s, d) => s + Number(d.monto || 0), 0).toFixed(2);
+                alertDeuda.classList.remove('d-none');
+                document.getElementById('estPortalDeudaDetalle').innerText =
+                    `Registras ${deudasVencidas.length} deuda(s) vencida(s) por S/. ${totalD}. Regularízala en Tesorería para poder matricularte.`;
+            } else {
+                alertDeuda.classList.add('d-none');
+            }
+
+            const elFin = document.getElementById('estPortalEstadoFin');
+            const detFin = document.getElementById('estPortalDetalleFin');
+            if (deudasVencidas.length > 0) {
+                elFin.innerHTML = '<span class="text-danger">Deuda Vencida (RN-01)</span>';
+                detFin.innerText = 'Matrícula bloqueada hasta regularizar.';
+            } else if (cargosPendientes.length > 0) {
+                const totalC = cargosPendientes.reduce((s, c) => s + Number(c.monto || 0), 0).toFixed(2);
+                elFin.innerHTML = `<span class="text-warning">S/. ${totalC} por pagar</span>`;
+                detFin.innerText = `${cargosPendientes.length} cargo(s) pendiente(s) de pago QR.`;
+            } else {
+                elFin.innerHTML = '<span class="text-success">Al día</span>';
+                detFin.innerText = 'Sin deudas ni cargos pendientes.';
+            }
+        }
+
+        function renderizarPortalMatriculas(mats) {
+            const tbody = document.getElementById('estPortalMatriculasBody');
+            if (mats.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-3 text-muted small">Aún no tienes solicitudes de matrícula.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = mats.map(m => {
+                const aula = estPortalAulas.find(a => a.idAula === m.idAula);
+                const aulaNom = aula ? `${aula.grado} "${aula.seccion}"` : (m.idAula || '').substring(0, 14) + '...';
+                const badge = m.estado === 'REGISTRADA'
+                    ? '<span class="badge bg-success-subtle text-success border border-success-subtle">REGISTRADA</span>'
+                    : m.estado === 'PENDIENTE_PAGO'
+                        ? '<span class="badge bg-warning-subtle text-dark border border-warning">PENDIENTE_PAGO</span>'
+                        : m.estado === 'EN_ESPERA'
+                            ? '<span class="badge bg-info-subtle text-dark border border-info">EN_ESPERA</span>'
+                            : '<span class="badge bg-danger-subtle text-danger border">ANULADA</span>';
+
+                const cargo = estPortalCargos.find(c => c.idCargo === m.idCargo);
+                const btnPagar = m.estado === 'PENDIENTE_PAGO'
+                    ? `<button class="btn btn-sm btn-success py-0 px-2" onclick="abrirModalQR('${m.idCargo}', '${cargo ? cargo.concepto : 'Matrícula 2026'}', '${cargo ? cargo.monto : '300.00'}')">
+                           <i class="bi bi-qr-code"></i> Pagar QR
+                       </button>`
+                    : '<span class="text-muted small">—</span>';
+
+                return `
+                    <tr>
+                        <td class="small fw-semibold">${aulaNom}</td>
+                        <td class="small">${m.fechaMatricula || '—'}</td>
+                        <td class="text-center">${badge}</td>
+                        <td class="text-center">${btnPagar}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function renderizarPortalPagos(cargos, deudas) {
+            const tbody = document.getElementById('estPortalPagosBody');
+            if (cargos.length === 0 && deudas.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted small">No registras cargos ni deudas.</td></tr>';
+                return;
+            }
+
+            const filasCargos = cargos.map(c => {
+                const badge = c.estado === 'PAGADO'
+                    ? '<span class="badge bg-success-subtle text-success border">PAGADO</span>'
+                    : c.estado === 'PENDIENTE'
+                        ? '<span class="badge bg-warning-subtle text-dark border border-warning">PENDIENTE</span>'
+                        : '<span class="badge bg-secondary-subtle text-secondary border">ANULADO</span>';
+                return `
+                    <tr>
+                        <td><div class="small fw-semibold">${c.concepto}</div><small class="text-muted">Cargo de Matrícula</small></td>
+                        <td class="fw-semibold small">S/. ${Number(c.monto).toFixed(2)}</td>
+                        <td class="small">${c.fechaVencimiento || '—'}</td>
+                        <td class="text-center">${badge}</td>
+                        <td class="text-center">
+                            ${c.estado === 'PENDIENTE' ? `
+                                <button class="btn btn-sm btn-primary py-0 px-2" onclick="abrirModalQR('${c.idCargo}', '${c.concepto}', '${c.monto}')">
+                                    <i class="bi bi-qr-code"></i> Pagar QR
+                                </button>` : '<span class="text-muted small">—</span>'}
+                        </td>
+                    </tr>`;
+            }).join('');
+
+            const filasDeudas = deudas.map(d => {
+                const badge = d.pagada
+                    ? '<span class="badge bg-success-subtle text-success border">PAGADA</span>'
+                    : d.deudaVencida
+                        ? '<span class="badge bg-danger-subtle text-danger border">VENCIDA (RN-01)</span>'
+                        : '<span class="badge bg-warning-subtle text-dark border">VIGENTE</span>';
+                return `
+                    <tr>
+                        <td><div class="small fw-semibold">${d.concepto}</div><small class="text-muted">Pensión / Deuda previa</small></td>
+                        <td class="fw-semibold small">S/. ${Number(d.monto).toFixed(2)}</td>
+                        <td class="small">${d.fechaVencimiento || '—'}</td>
+                        <td class="text-center">${badge}</td>
+                        <td class="text-center"><small class="text-muted">Caja</small></td>
+                    </tr>`;
+            }).join('');
+
+            tbody.innerHTML = filasCargos + filasDeudas;
+        }
+
+        async function solicitarMatriculaEstudiante(e) {
+            e.preventDefault();
+            const idEst = sessionStorage.getItem('jwt_id_estudiante');
+            const idAula = document.getElementById('estPortalAula').value;
+            const [concepto, montoStr] = document.getElementById('estPortalTarifa').value.split('|');
+            const monto = parseFloat(montoStr || '300');
+            const enColaEspera = document.getElementById('estPortalChkEspera').checked;
+
+            const btn = document.getElementById('btnSolicitarMatEst');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Procesando solicitud...';
+
+            const payload = {
+                idEstudiante: idEst,
+                idCargo: 'c0000000-0000-0000-0000-000000000001',
+                idAula,
+                fechaMatricula: new Date().toISOString().split('T')[0],
+                concepto,
+                monto,
+                pagoInmediato: false,
+                enColaEspera
+            };
+
+            try {
+                const res = await fetch(ENDPOINT_MATRICULAS, {
+                    method: 'POST',
+                    headers: authHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(payload)
+                });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrEstudiante').innerText = 'X-Correlation-ID: ' + corr;
+
+                const data = await res.json();
+                if (res.status === 201) {
+                    await cargarPortalEstudiante();
+                    if (data.estado === 'PENDIENTE_PAGO') {
+                        mostrarAlertaPortalEstudiante('Solicitud registrada como <strong>PENDIENTE_PAGO</strong>. Completa el pago con tu QR bancario.', 'info');
+                        abrirModalQR(data.idCargo, concepto, monto);
+                    } else if (data.estado === 'EN_ESPERA') {
+                        mostrarAlertaPortalEstudiante('Te registraste en la <strong>Lista de Espera (EN_ESPERA)</strong> sin cobro hasta que se libere una vacante.', 'info');
+                    } else {
+                        mostrarAlertaPortalEstudiante('¡Matrícula confirmada en estado <strong>REGISTRADA</strong>!', 'success');
+                    }
+                } else {
+                    const cod = data.codigo ? `[${data.codigo}] ` : '';
+                    mostrarAlertaPortalEstudiante(`<strong>No se pudo procesar (${res.status}):</strong> ${cod}${data.mensaje || data.error}`, 'danger');
+                }
+            } catch (err) {
+                mostrarAlertaPortalEstudiante('Error de conexión con el sistema: ' + err.message, 'danger');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-qr-code"></i> Solicitar Matrícula y Generar QR';
+            }
+        }
+
+        function abrirModalQR(idCargo, concepto, monto) {
+            qrCargoActualId = idCargo;
+            document.getElementById('qrMontoTexto').innerText = 'S/. ' + Number(monto).toFixed(2);
+            document.getElementById('qrConceptoTexto').innerText = concepto || 'Matrícula 2026';
+            document.getElementById('qrEstudianteTexto').innerText = sessionStorage.getItem('jwt_nombre') || '';
+            document.getElementById('qrCargoIdTexto').innerText = idCargo;
+            dibujarQrSvg(idCargo + '|' + monto);
+
+            const modalEl = document.getElementById('modalPagoQR');
+            if (!qrModalInstance) qrModalInstance = new bootstrap.Modal(modalEl);
+            qrModalInstance.show();
+        }
+
+        function dibujarQrSvg(seedText) {
+            const size = 21;
+            let hash = 2166136261;
+            for (let i = 0; i < seedText.length; i++) {
+                hash ^= seedText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const isFinder = (r, c) =>
+                (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+            const finderCell = (r, c) => {
+                const lr = r >= size - 7 ? r - (size - 7) : r;
+                const lc = c >= size - 7 ? c - (size - 7) : c;
+                return lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+            };
+
+            let rects = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    let dark = false;
+                    if (isFinder(r, c)) {
+                        dark = finderCell(r, c);
+                    } else {
+                        hash = Math.imul(hash ^ (r * 31 + c), 16777619);
+                        dark = (hash & 1) === 1;
+                    }
+                    if (dark) {
+                        rects += `<rect x="${c * 8}" y="${r * 8}" width="8" height="8" fill="#1a365d"/>`;
+                    }
+                }
+            }
+            document.getElementById('qrSvgContainer').innerHTML =
+                `<svg width="168" height="168" viewBox="0 0 ${size * 8} ${size * 8}" xmlns="http://www.w3.org/2000/svg" style="background:#fff;padding:6px;">${rects}</svg>`;
+        }
+
+        async function confirmarPagoQR() {
+            if (!qrCargoActualId) return;
+            const btn = document.getElementById('btnConfirmarPagoQR');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Validando transferencia QR...';
+
+            try {
+                const res = await fetch(`${TESORERIA_URL}/cargos/${qrCargoActualId}/pagar`, {
+                    method: 'PATCH',
+                    headers: authHeaders()
+                });
+                const corr = res.headers.get('X-Correlation-ID');
+                if (corr) document.getElementById('txtCorrEstudiante').innerText = 'X-Correlation-ID: ' + corr;
+
+                if (res.ok) {
+                    if (qrModalInstance) qrModalInstance.hide();
+                    mostrarAlertaPortalEstudiante('<strong>¡Pago QR confirmado!</strong> Tu pago fue registrado en Tesorería y tu matrícula quedó <strong>REGISTRADA</strong>.', 'success');
+                    await cargarPortalEstudiante();
+                } else {
+                    alert('No se pudo confirmar el pago QR.');
+                }
+            } catch (err) {
+                alert('Error al conectar con tesoreria-service (8081): ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-qr-code-scan"></i> Simular Escaneo y Confirmar Pago Bancario';
+            }
+        }
+
+        function mostrarAlertaPortalEstudiante(html, tipo) {
+            const div = document.getElementById('estPortalMsgAlerta');
+            div.className = `alert alert-${tipo} alert-dismissible fade show small py-2 px-3 mt-3`;
+            div.innerHTML = `${html}<button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>`;
+            div.classList.remove('d-none');
+        }
     </script>
 </body>
+
 </html>
