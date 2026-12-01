@@ -24,23 +24,23 @@ import java.util.UUID;
 @Component
 public class ProcesoMatricula {
 
-    private static final Logger log = LoggerFactory.getLogger(ProcesoMatricula.class);
-    private static final UUID CARGO_VACIO = UUID.fromString("00000000-0000-0000-0000-000000000000");
+        private static final Logger log = LoggerFactory.getLogger(ProcesoMatricula.class);
+        private static final UUID CARGO_VACIO = UUID.fromString("00000000-0000-0000-0000-000000000000");
 
-        @A
-                private TesoreriaClient tesoreri
+    @Autowired
+    private TesoreriaClient tesoreriaClient;
 
-                @A
-                private AulaRepository aulaRep
+    @Autowired
+    private AulaRepository aulaRepository;
 
-                @A
-                private MatriRepository matriRep
+    @Autowired
+    private MatriRepository matriRepository;
 
-                @A
-                private MatriculaEventPublisher eventPu
+    @Autowired
+    private MatriculaEventPublisher eventPublisher;
 
-                @Trans
-                public MatriEntity ejecutar(MatriEntity matricula, String correlationId) {
+    @Transactional
+    public MatriEntity ejecutar(MatriEntity matricula, String correlationId) {
 
         log.info("🚀 [BPM] Iniciando ProcesoMatricula | CorrelationId: {}", correlationId);
 
@@ -55,10 +55,9 @@ public class ProcesoMatricula {
                     "El estudiante ya tiene una matrícula activa, pendiente de pago o en cola de espera en esta aula", 409);
         }
 
-                                // 2. Validar vacantes con bloqueo pesimista (SELECT
-                                Aula aula = aulaRepository.findByIdForUpdate(matric
-                                                                .orElseThrow(() -> new RecursoNoE
-                                                contradoExcepti
+        // 2. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
+        Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())
+                .orElseThrow(() -> new RecursoNoEncontradoException("Aula", "id", matricula.getIdAula()));
 
         // 3. Validar deudas reales en TesoreriaService (RN-01)
         DeudaResponse deuda = tesoreriaClient.consultarDeudas(matricula.getIdEstudiante());
@@ -144,46 +143,52 @@ public class ProcesoMatricula {
         return matriculaGuardada;
     }
 
-    @Transactional
-    public MatriEntity promoverDeEspera(UUID idMatricula, String concepto, BigDecimal monto, boolean pagoInmediato, String correlationId) {
-        MatriEntity matricula = matriRepository.findById(idMatricula)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Matrícula", "id", idMatricula));
+        @Transactional
+        public MatriEntity promoverDeEspera(UUID idMatricula, String concepto, BigDecimal monto, boolean pagoInmediato,
+                        String correlationId) {
+                MatriEntity matricula = matriRepository.findById(idMatricula)
+                                .orElseThrow(() -> new RecursoNoEncontradoException("Matrícula", "id", idMatricula));
 
-        if (matricula.getEstado() != EstadoMatricula.EN_ESPERA) {
-            throw new ReglaNegocioException("ERR-ESTADO", "Solo se pueden promover matrículas en estado EN_ESPERA", 409);
+                if (matricula.getEstado() != EstadoMatricula.EN_ESPERA) {
+                        throw new ReglaNegocioException("ERR-ESTADO",
+                                        "Solo se pueden promover matrículas en estado EN_ESPERA", 409);
+                }
+
+                Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())
+                                .orElseThrow(() -> new RecursoNoEncontradoException("Aula", "id",
+                                                matricula.getIdAula()));
+
+                if (aula.getVacantes() <= 0) {
+                        throw new ReglaNegocioException("ERR-RN02", "Aún no hay vacantes disponibles en el aula", 409);
+                }
+
+                DeudaResponse deuda = tesoreriaClient.consultarDeudas(matricula.getIdEstudiante());
+                if (deuda != null && deuda.isTieneDeuda()) {
+                        throw new ReglaNegocioException("ERR-RN01",
+                                        "El estudiante registra deuda vencida pendiente en Tesorería (S/. "
+                                                        + deuda.getMontoTotal() + ")",
+                                        422);
+                }
+
+                BigDecimal montoFinal = monto != null ? monto : new BigDecimal("300.00");
+                UUID idCargoGenerado = tesoreriaClient.generarCargo(
+                                matricula.getIdEstudiante(), null, concepto, montoFinal);
+                matricula.setIdCargo(idCargoGenerado);
+
+                boolean exonerado = montoFinal.compareTo(BigDecimal.ZERO) == 0;
+                matricula.setEstado((exonerado || pagoInmediato) ? EstadoMatricula.REGISTRADA
+                                : EstadoMatricula.PENDIENTE_PAGO);
+
+                MatriEntity guardada = matriRepository.save(matricula);
+                if (!exonerado && pagoInmediato) {
+                        tesoreriaClient.pagarCargo(idCargoGenerado);
+                }
+
+                aula.setVacantes(aula.getVacantes() - 1);
+                aulaRepository.save(aula);
+
+                log.info("🎉 [LOBBY -> MATRICULA] Estudiante {} promovido de EN_ESPERA a {} | Aula vacantes: {}",
+                                guardada.getIdEstudiante(), guardada.getEstado(), aula.getVacantes());
+                return guardada;
         }
-
-        Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())
-                .orElseThrow(() -> new RecursoNoEncontradoException("Aula", "id", matricula.getIdAula()));
-
-        if (aula.getVacantes() <= 0) {
-            throw new ReglaNegocioException("ERR-RN02", "Aún no hay vacantes disponibles en el aula", 409);
-        }
-
-        DeudaResponse deuda = tesoreriaClient.consultarDeudas(matricula.getIdEstudiante());
-        if (deuda != null && deuda.isTieneDeuda()) {
-            throw new ReglaNegocioException("ERR-RN01",
-                    "El estudiante registra deuda vencida pendiente en Tesorería (S/. " + deuda.getMontoTotal() + ")", 422);
-        }
-
-        BigDecimal montoFinal = monto != null ? monto : new BigDecimal("300.00");
-        UUID idCargoGenerado = tesoreriaClient.generarCargo(
-                matricula.getIdEstudiante(), null, concepto, montoFinal);
-        matricula.setIdCargo(idCargoGenerado);
-
-        boolean exonerado = montoFinal.compareTo(BigDecimal.ZERO) == 0;
-        matricula.setEstado((exonerado || pagoInmediato) ? EstadoMatricula.REGISTRADA : EstadoMatricula.PENDIENTE_PAGO);
-
-        MatriEntity guardada = matriRepository.save(matricula);
-        if (!exonerado && pagoInmediato) {
-            tesoreriaClient.pagarCargo(idCargoGenerado);
-        }
-
-        aula.setVacantes(aula.getVacantes() - 1);
-        aulaRepository.save(aula);
-
-        log.info("🎉 [LOBBY -> MATRICULA] Estudiante {} promovido de EN_ESPERA a {} | Aula vacantes: {}",
-                guardada.getIdEstudiante(), guardada.getEstado(), aula.getVacantes());
-        return guardada;
-    }
 }

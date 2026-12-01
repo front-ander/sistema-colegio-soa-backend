@@ -42,13 +42,16 @@ public class TesoreriaClient {
             headers.set("X-Correlation-ID", corrId);
         }
 
-        ServletRequestAttributes attrs = ServletRequest req = attrs.getRequest();
+        ServletRequestAttributes attrs =
+                (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attrs != null) {
+            HttpServletRequest req = attrs.getRequest();
             String auth = req.getHeader("Authorization");
             if (auth != null && !auth.isBlank()) {
                 headers.set("Authorization", auth);
             }
-        }return headers;
-
+        }
+        return headers;
     }
 
     public DeudaResponse consultarDeudas(UUID idEstudiante) {
@@ -84,9 +87,11 @@ public class TesoreriaClient {
                     "idEstudiante", idEstudiante.toString(),
                     "concepto", conceptoFinal,
                     "monto", montoFinal,
-                    "fechaVencimiento", LocalDate.now().plusDays(15).toString()ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
-                    url, HttpMethod.POST, entity, new ParameterizedTypeReference<>() {
-                    });
+                    "fechaVencimiento", LocalDate.now().plusDays(15).toString()
+            );
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, buildPropagatedHeaders());
+            ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                    url, HttpMethod.POST, entity, new ParameterizedTypeReference<>() {});
                     
                     
             Map<String, Object> respBody = response.getBody();
