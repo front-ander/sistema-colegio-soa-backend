@@ -90,9 +90,13 @@ public class TesoreriaController {
         ));
     }
 
-    @Operation(summary = "Listar todas las deudas")
+    @Operation(summary = "Listar todas las deudas o filtrar por estudiante")
     @GetMapping("/deudas")
-    public ResponseEntity<List<DeudaEntity>> listarTodasDeudas() {
+    public ResponseEntity<List<DeudaEntity>> listarTodasDeudas(
+            @RequestParam(required = false) String idEstudiante) {
+        if (idEstudiante != null && !idEstudiante.isBlank()) {
+            return ResponseEntity.ok(deudaRepository.findByIdEstudiante(idEstudiante));
+        }
         return ResponseEntity.ok(deudaRepository.findAllByOrderByFechaVencimientoDesc());
     }
 
@@ -111,9 +115,14 @@ public class TesoreriaController {
     }
 
     // ── 2. LISTAR CARGOS ──────────────────────────────────────────────
-    @Operation(summary = "Listar cargos", description = "Lista todos los cargos generados o filtra por ?estado=")
+    @Operation(summary = "Listar cargos", description = "Lista cargos filtrando opcionalmente por ?estado= o ?idEstudiante=")
     @GetMapping("/cargos")
-    public ResponseEntity<List<CargoEntity>> listarCargos(@RequestParam(required = false) EstadoCargo estado) {
+    public ResponseEntity<List<CargoEntity>> listarCargos(
+            @RequestParam(required = false) EstadoCargo estado,
+            @RequestParam(required = false) String idEstudiante) {
+        if (idEstudiante != null && !idEstudiante.isBlank()) {
+            return ResponseEntity.ok(cargoRepository.findByIdEstudiante(idEstudiante));
+        }
         if (estado != null) {
             return ResponseEntity.ok(cargoRepository.findByEstado(estado));
         }
