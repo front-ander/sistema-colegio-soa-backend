@@ -1,0 +1,268 @@
+package com.developerander.alumnos.service;
+
+import com.developerander.alumnos.dto.ApoderadoRequest;
+import com.developerander.alumnos.dto.EstudianteRequest;
+import com.developerander.alumnos.dto.EstudianteResponse;
+import com.developerander.alumnos.entity.ApoderadoEntity;
+import com.developerander.alumnos.entity.EstudianteEntity;
+import com.developerander.alumnos.exception.RecursoNoEncontradoException;
+import com.developerander.alumnos.exception.ReglaNegocioException;
+import com.developerander.alumnos.repository.ApoderadoRepository;
+import com.developerander.alumnos.repository.EstudianteRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Year;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@Service
+public class EstudianteService {
+
+    private static final Logger log = LoggerFactory.getLogger(EstudianteService.class);
+
+    @Autowired
+    private EstudianteRepository estudianteRepository;
+
+    @Autowired
+    private ApoderadoRepository apoderadoRepository;
+
+    // ── ESTUDIANTES ───────────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public List<EstudianteResponse> listarEstudiantes(String query) {
+        List<EstudianteEntity> lista = estudianteRepository.findAllByOrderByApellidosAscNombresAsc();
+
+        if (query != null && !query.isBlank()) {
+            String q = query.trim().toLowerCase();
+            lista = lista.stream()
+                    .filter(e -> (e.getDni() != null && e.getDni().toLowerCase().contains(q))
+                            || (e.getCodigoEstudiante() != null && e.getCodigoEstudiante().toLowerCase().contains(q))
+                            || (e.getNombres() != null && e.getNombres().toLowerCase().contains(q))
+                            || (e.getApellidos() != null && e.getApellidos().toLowerCase().contains(q)))
+                    .toList();
+        }
+
+        Map<String, ApoderadoEntity> apoderadosMap = apoderadoRepository.findAll().stream()
+                .collect(Collectors.toMap(ApoderadoEntity::getIdApoderado, Function.identity()));
+
+        return lista.stream()
+                .map(e -> toResponse(e, apoderadosMap.get(e.getIdApoderado())))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public EstudianteResponse obtenerPorId(String id) {
+        EstudianteEntity est = estudianteRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Estudiante", "id", id));
+        ApoderadoEntity apod = apoderadoRepository.findById(est.getIdApoderado()).orElse(null);
+        return toResponse(est, apod);
+    }
+
+    @Transactional(readOnly = true)
+    public EstudianteResponse obtenerPorDni(String dni) {
+        EstudianteEntity est = estudianteRepository.findByDni(dni)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Estudiante", "DNI", dni));
+        ApoderadoEntity apod = apoderadoRepository.findById(est.getIdApoderado()).orElse(null);
+        return toResponse(est, apod);
+    }
+
+    @Transactional
+    public EstudianteResponse crearEstudiante(EstudianteRequest req) {
+        String dniLimpio = req.getDni().trim();
+        if (estudianteRepository.existsByDni(dniLimpio)) {
+            throw new ReglaNegocioException("ERR-DUP-DNI",
+                    "Ya existe un estudiante registrado con el DNI " + dniLimpio, 409);
+        }
+
+        String codigo = (req.getCodigoEstudiante() != null && !req.getCodigoEstudiante().isBlank())
+                ? req.getCodigoEstudiante().trim()
+                : generarSiguienteCodigo();
+
+        if (estudianteRepository.existsByCodigoEstudiante(codigo)) {
+            throw new ReglaNegocioException("ERR-DUP-COD",
+                    "Ya existe un estudiante con el código " + codigo, 409);
+        }
+
+        ApoderadoEntity apoderado = resolverApoderado(req);
+
+        EstudianteEntity est = new EstudianteEntity();
+        est.setIdEstudiante(UUID.randomUUID().toString());
+        est.setCodigoEstudiante(codigo);
+        est.setDni(dniLimpio);
+        est.setNombres(req.getNombres().trim());
+        est.setApellidos(req.getApellidos().trim());
+        est.setFechaNacimiento(req.getFechaNacimiento());
+        est.setSexo(req.getSexo().trim().toUpperCase());
+        est.setDireccion(req.getDireccion() != null ? req.getDireccion().trim() : null);
+        est.setIdApoderado(apoderado.getIdApoderado());
+        est.setParentesco(req.getParentesco().trim());
+
+        EstudianteEntity guardado = estudianteRepository.save(est);
+        log.info("🎓 [ALUMNOS] Estudiante registrado: {} {} (DNI: {}, Código: {})",
+                guardado.getNombres(), guardado.getApellidos(), guardado.getDni(), guardado.getCodigoEstudiante());
+
+        return toResponse(guardado, apoderado);
+    }
+
+    @Transactional
+    public EstudianteResponse actualizarEstudiante(String id, EstudianteRequest req) {
+        EstudianteEntity est = estudianteRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Estudiante", "id", id));
+
+        String dniLimpio = req.getDni().trim();
+        if (estudianteRepository.existsByDniAndIdEstudianteNot(dniLimpio, id)) {
+            throw new ReglaNegocioException("ERR-DUP-DNI",
+                    "Otro estudiante ya utiliza el DNI " + dniLimpio, 409);
+        }
+
+        String codigo = (req.getCodigoEstudiante() != null && !req.getCodigoEstudiante().isBlank())
+                ? req.getCodigoEstudiante().trim()
+                : est.getCodigoEstudiante();
+
+        if (estudianteRepository.existsByCodigoEstudianteAndIdEstudianteNot(codigo, id)) {
+            throw new ReglaNegocioException("ERR-DUP-COD",
+                    "Otro estudiante ya utiliza el código " + codigo, 409);
+        }
+
+        ApoderadoEntity apoderado = resolverApoderado(req);
+
+        est.setCodigoEstudiante(codigo);
+        est.setDni(dniLimpio);
+        est.setNombres(req.getNombres().trim());
+        est.setApellidos(req.getApellidos().trim());
+        est.setFechaNacimiento(req.getFechaNacimiento());
+        est.setSexo(req.getSexo().trim().toUpperCase());
+        est.setDireccion(req.getDireccion() != null ? req.getDireccion().trim() : null);
+        est.setIdApoderado(apoderado.getIdApoderado());
+        est.setParentesco(req.getParentesco().trim());
+
+        EstudianteEntity actualizado = estudianteRepository.save(est);
+        log.info("✏️ [ALUMNOS] Estudiante actualizado: {} (DNI: {})",
+                actualizado.getIdEstudiante(), actualizado.getDni());
+
+        return toResponse(actualizado, apoderado);
+    }
+
+    @Transactional
+    public void eliminarEstudiante(String id) {
+        if (!estudianteRepository.existsById(id)) {
+            throw new RecursoNoEncontradoException("Estudiante", "id", id);
+        }
+        estudianteRepository.deleteById(id);
+        log.info("🗑️ [ALUMNOS] Estudiante eliminado: {}", id);
+    }
+
+    // ── APODERADOS ────────────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public List<ApoderadoEntity> listarApoderados() {
+        return apoderadoRepository.findAllByOrderByApellidosAscNombresAsc();
+    }
+
+    @Transactional(readOnly = true)
+    public ApoderadoEntity obtenerApoderado(String id) {
+        return apoderadoRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Apoderado", "id", id));
+    }
+
+    @Transactional
+    public ApoderadoEntity crearApoderado(ApoderadoRequest req) {
+        String dniLimpio = req.getDni().trim();
+        if (apoderadoRepository.existsByDni(dniLimpio)) {
+            throw new ReglaNegocioException("ERR-DUP-APOD-DNI",
+                    "Ya existe un apoderado registrado con el DNI " + dniLimpio, 409);
+        }
+
+        ApoderadoEntity apod = new ApoderadoEntity();
+        apod.setIdApoderado(UUID.randomUUID().toString());
+        apod.setDni(dniLimpio);
+        apod.setNombres(req.getNombres().trim());
+        apod.setApellidos(req.getApellidos().trim());
+        apod.setCelular(req.getCelular().trim());
+        apod.setCorreo(req.getCorreo().trim());
+
+        ApoderadoEntity guardado = apoderadoRepository.save(apod);
+        log.info("👨‍👩‍👧 [ALUMNOS] Apoderado registrado: {} {} (DNI: {})",
+                guardado.getNombres(), guardado.getApellidos(), guardado.getDni());
+        return guardado;
+    }
+
+    @Transactional
+    public ApoderadoEntity actualizarApoderado(String id, ApoderadoRequest req) {
+        ApoderadoEntity apod = obtenerApoderado(id);
+        String dniLimpio = req.getDni().trim();
+        if (apoderadoRepository.existsByDniAndIdApoderadoNot(dniLimpio, id)) {
+            throw new ReglaNegocioException("ERR-DUP-APOD-DNI",
+                    "Otro apoderado ya utiliza el DNI " + dniLimpio, 409);
+        }
+
+        apod.setDni(dniLimpio);
+        apod.setNombres(req.getNombres().trim());
+        apod.setApellidos(req.getApellidos().trim());
+        apod.setCelular(req.getCelular().trim());
+        apod.setCorreo(req.getCorreo().trim());
+        return apoderadoRepository.save(apod);
+    }
+
+    @Transactional
+    public void eliminarApoderado(String id) {
+        if (!apoderadoRepository.existsById(id)) {
+            throw new RecursoNoEncontradoException("Apoderado", "id", id);
+        }
+        if (estudianteRepository.existsByIdApoderado(id)) {
+            throw new ReglaNegocioException("ERR-APOD-EN-USO",
+                    "No se puede eliminar el apoderado porque tiene estudiantes asociados", 409);
+        }
+        apoderadoRepository.deleteById(id);
+    }
+
+    // ── HELPERS ───────────────────────────────────────────────────────
+
+    private ApoderadoEntity resolverApoderado(EstudianteRequest req) {
+        if (req.getIdApoderado() != null && !req.getIdApoderado().isBlank()) {
+            return apoderadoRepository.findById(req.getIdApoderado().trim())
+                    .orElseThrow(() -> new RecursoNoEncontradoException("Apoderado", "id", req.getIdApoderado()));
+        }
+        if (req.getApoderado() != null) {
+            String dniApod = req.getApoderado().getDni().trim();
+            // Si ya existe un apoderado con ese DNI, lo reutilizamos sin duplicar
+            return apoderadoRepository.findByDni(dniApod)
+                    .orElseGet(() -> crearApoderado(req.getApoderado()));
+        }
+        throw new ReglaNegocioException("ERR-APOD-REQ",
+                "Debe seleccionar un apoderado existente o ingresar los datos de un apoderado nuevo", 400);
+    }
+
+    private String generarSiguienteCodigo() {
+        int anio = Year.now().getValue();
+        long seq = estudianteRepository.count() + 1;
+        String candidato;
+        do {
+            candidato = String.format("%d-%04d", anio, seq++);
+        } while (estudianteRepository.existsByCodigoEstudiante(candidato));
+        return candidato;
+    }
+
+    private EstudianteResponse toResponse(EstudianteEntity e, ApoderadoEntity apod) {
+        return EstudianteResponse.builder()
+                .idEstudiante(e.getIdEstudiante())
+                .codigoEstudiante(e.getCodigoEstudiante())
+                .dni(e.getDni())
+                .nombres(e.getNombres())
+                .apellidos(e.getApellidos())
+                .fechaNacimiento(e.getFechaNacimiento())
+                .sexo(e.getSexo())
+                .direccion(e.getDireccion())
+                .idApoderado(e.getIdApoderado())
+                .parentesco(e.getParentesco())
+                .apoderado(apod)
+                .build();
+    }
+}
