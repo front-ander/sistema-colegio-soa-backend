@@ -3,6 +3,9 @@
    Motor: MySQL 8+ / MariaDB (XAMPP phpMyAdmin - localhost:3306, user: root)
    ============================================================================ */
 
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+
 /* 1. BASE DE DATOS: colegio_auth_db (Puerto 8085 - auth-service) */
 CREATE DATABASE IF NOT EXISTS colegio_auth_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
