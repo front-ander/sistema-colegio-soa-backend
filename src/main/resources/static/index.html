@@ -85,9 +85,88 @@
             font-size: 0.8rem;
             margin: 2px;
         }
+        /* ── Splash / Loader de Inicio de Sesión ── */
+        #loginLoaderOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 37, 68, 0.94);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: opacity 0.35s ease;
+        }
+        #loginLoaderOverlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-logo-ring {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-logo-ring::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #60a5fa;
+            border-right-color: #f87171;
+            animation: spinRing 1s linear infinite;
+        }
+        .loader-logo-ring img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #fff;
+            padding: 4px;
+            animation: pulseLogo 1.6s ease-in-out infinite;
+        }
+        .loader-progress-track {
+            width: 240px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+        .loader-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            border-radius: 999px;
+            transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseLogo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
     </style>
 </head>
 <body>
+
+    <!-- PANTALLA DE CARGA AL INICIAR SESIÓN -->
+    <div id="loginLoaderOverlay" class="d-none">
+        <div class="loader-logo-ring mb-3">
+            <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros">
+        </div>
+        <h5 class="fw-bold mb-1 tracking-wide">I.E.P. SEÑOR DE LOS MILAGROS</h5>
+        <div class="small text-white-50" id="loaderStatusText">Iniciando sesión en Sistema SIGA...</div>
+        <div class="loader-progress-track">
+            <div class="loader-progress-bar" id="loaderProgressBar"></div>
+        </div>
+    </div>
 
     <!-- NAVBAR INSTITUCIONAL -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
@@ -150,16 +229,16 @@
                     <div class="small fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.6px; font-size: 0.75rem;">
                         <i class="bi bi-images me-1"></i> Vida Escolar
                     </div>
-                    <div id="carruselVidaEscolar" class="carousel slide carousel-fade mb-4 rounded overflow-hidden border border-light border-opacity-25 shadow" style="background: rgba(0, 0, 0, 0.22);" data-bs-ride="carousel" data-bs-interval="10000" data-bs-pause="false">
+                    <div id="carruselVidaEscolar" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel" data-bs-interval="10000" data-bs-pause="false">
                         <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-100" style="height: 440px; object-fit: contain;">
+                            <div class="carousel-item active text-center">
+                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
                             </div>
-                            <div class="carousel-item">
-                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-100" style="height: 440px; object-fit: contain;">
+                            <div class="carousel-item text-center">
+                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
                             </div>
-                            <div class="carousel-item">
-                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-100" style="height: 440px; object-fit: contain;">
+                            <div class="carousel-item text-center">
+                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
                             </div>
                         </div>
                     </div>
@@ -1085,7 +1164,7 @@
                     sessionStorage.setItem('jwt_token', data.token);
                     sessionStorage.setItem('jwt_rol', data.rol);
                     sessionStorage.setItem('jwt_nombre', data.nombre);
-                    verificarSesion();
+                    mostrarPantallaCargaYEntrar();
                 } else {
                     alerta.innerText = data.mensaje || 'Credenciales incorrectas.';
                     alerta.classList.remove('d-none');
@@ -1097,6 +1176,36 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT';
             }
+        }
+
+        function mostrarPantallaCargaYEntrar() {
+            const overlay = document.getElementById('loginLoaderOverlay');
+            const bar = document.getElementById('loaderProgressBar');
+            const statusText = document.getElementById('loaderStatusText');
+
+            overlay.classList.remove('d-none', 'fade-out');
+            bar.style.width = '0%';
+            statusText.innerText = 'Validando credenciales y cargando módulos SOA...';
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    bar.style.width = '100%';
+                });
+            });
+
+            verificarSesion();
+
+            setTimeout(() => {
+                statusText.innerText = '¡Bienvenido al Sistema SIGA!';
+            }, 1100);
+
+            setTimeout(() => {
+                overlay.classList.add('fade-out');
+                setTimeout(() => {
+                    overlay.classList.add('d-none');
+                    bar.style.width = '0%';
+                }, 350);
+            }, 2000);
         }
 
         function cerrarSesion() {
