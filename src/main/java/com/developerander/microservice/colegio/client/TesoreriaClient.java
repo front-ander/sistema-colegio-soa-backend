@@ -92,8 +92,6 @@ public class TesoreriaClient {
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, buildPropagatedHeaders());
             ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
                     url, HttpMethod.POST, entity, new ParameterizedTypeReference<>() {});
-                    
-                    
             Map<String, Object> respBody = response.getBody();
             if (respBody != null && respBody.get("idCargo") != null) {
                 return UUID.fromString(respBody.get("idCargo").toString());

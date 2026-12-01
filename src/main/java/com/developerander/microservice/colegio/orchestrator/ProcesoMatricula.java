@@ -1,5 +1,6 @@
 package com.developerander.microservice.colegio.orchestrator;
 
+import com.developerander.microservice.colegio.client.EstudianteClient;
 import com.developerander.microservice.colegio.client.TesoreriaClient;
 import com.developerander.microservice.colegio.dto.DeudaResponse;
 import com.developerander.microservice.colegio.entity.Aula;
@@ -28,6 +29,9 @@ public class ProcesoMatricula {
         private static final UUID CARGO_VACIO = UUID.fromString("00000000-0000-0000-0000-000000000000");
 
     @Autowired
+    private EstudianteClient estudianteClient;
+
+    @Autowired
     private TesoreriaClient tesoreriaClient;
 
     @Autowired
@@ -44,7 +48,10 @@ public class ProcesoMatricula {
 
         log.info("🚀 [BPM] Iniciando ProcesoMatricula | CorrelationId: {}", correlationId);
 
-        // 1. Validar duplicados (REGISTRADA, PENDIENTE_PAGO o EN_ESPERA en la misma aula)
+        // 1. Validar existencia del estudiante en alumnos-service (http://localhost:8082)
+        estudianteClient.validarExistencia(matricula.getIdEstudiante());
+
+        // 2. Validar duplicados (REGISTRADA, PENDIENTE_PAGO o EN_ESPERA en la misma aula)
         if (matriRepository.existsByIdEstudianteAndIdAulaAndEstadoIn(
                 matricula.getIdEstudiante(),
                 matricula.getIdAula(),
@@ -55,11 +62,11 @@ public class ProcesoMatricula {
                     "El estudiante ya tiene una matrícula activa, pendiente de pago o en cola de espera en esta aula", 409);
         }
 
-        // 2. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
+        // 3. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
         Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())
                 .orElseThrow(() -> new RecursoNoEncontradoException("Aula", "id", matricula.getIdAula()));
 
-        // 3. Validar deudas reales en TesoreriaService (RN-01)
+        // 4. Validar deudas reales en TesoreriaService (RN-01)
         DeudaResponse deuda = tesoreriaClient.consultarDeudas(matricula.getIdEstudiante());
         if (deuda != null && deuda.isTieneDeuda()) {
             log.warn("❌ [ERR-RN01] Estudiante {} registra deuda pendiente en Tesorería",
@@ -68,7 +75,7 @@ public class ProcesoMatricula {
                     "El estudiante registra deuda vencida pendiente en Tesorería (S/. " + deuda.getMontoTotal() + ")", 422);
         }
 
-        // 4. Si no hay vacantes: rechazar (RN-02) o enviar a Lobby / Cola de Espera (sin generar cargo)
+        // 5. Si no hay vacantes: rechazar (RN-02) o enviar a Lobby / Cola de Espera (sin generar cargo)
         if (aula.getVacantes() <= 0) {
             if (matricula.isEnColaEspera()) {
                 matricula.setIdCargo(CARGO_VACIO);
@@ -84,7 +91,7 @@ public class ProcesoMatricula {
                     "No hay vacantes disponibles en esta aula. Puede registrarlo en Cola de Espera.", 409);
         }
 
-        // 5. Generar cargo real en TesoreriaService con concepto y monto variable
+        // 6. Generar cargo real en TesoreriaService con concepto y monto variable
         BigDecimal monto = matricula.getMonto() != null ? matricula.getMonto() : new BigDecimal("300.00");
         UUID idCargoGenerado = tesoreriaClient.generarCargo(
                 matricula.getIdEstudiante(),
@@ -101,7 +108,7 @@ public class ProcesoMatricula {
             matricula.setEstado(EstadoMatricula.PENDIENTE_PAGO);
         }
 
-        // 6. Persistir matrícula (con compensación Saga si falla o si simularFallo == true)
+        // 7. Persistir matrícula (con compensación Saga si falla o si simularFallo == true)
         MatriEntity matriculaGuardada;
         try {
             if (matricula.isSimularFallo()) {
@@ -121,13 +128,13 @@ public class ProcesoMatricula {
             tesoreriaClient.pagarCargo(idCargoGenerado);
         }
 
-        // 7. Descontar 1 vacante del aula y guardar en MySQL
+        // 8. Descontar 1 vacante del aula y guardar en MySQL
         aula.setVacantes(aula.getVacantes() - 1);
         aulaRepository.save(aula);
         log.info("🏫 [BD-AULAS] Vacante descontada. Aula {} ahora tiene {} vacante(s).",
                 aula.getIdAula(), aula.getVacantes());
 
-        // 8. Publicar evento asíncrono a RabbitMQ
+        // 9. Publicar evento asíncrono a RabbitMQ
         MatriculaRegistradaEvent evento = new MatriculaRegistradaEvent(
                 matriculaGuardada.getIdMatricula(),
                 matriculaGuardada.getIdEstudiante(),

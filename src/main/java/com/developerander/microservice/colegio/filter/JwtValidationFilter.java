@@ -56,6 +56,7 @@ public class JwtValidationFilter extends OncePerRequestFilter {
         if (path.equals("/") ||
             path.equals("/index.html") ||
             path.equals("/favicon.ico") ||
+            path.startsWith("/img/") ||
             path.contains("/swagger-ui") ||
             path.contains("/v3/api-docs") ||
             path.contains("/swagger-resources") ||

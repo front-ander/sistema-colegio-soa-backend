@@ -21,6 +21,9 @@ public interface MatriRepository extends JpaRepository<MatriEntity, UUID> {
 
     boolean existsByIdEstudianteAndIdAulaAndEstado(UUID idEstudiante, UUID idAula, EstadoMatricula estado);
 
+    // Verifica si el estudiante ya cuenta con una matrícula activa (REGISTRADA) en cualquier aula
+    boolean existsByIdEstudianteAndEstado(UUID idEstudiante, EstadoMatricula estado);
+
     boolean existsByIdEstudianteAndIdAulaAndEstadoIn(UUID idEstudiante, UUID idAula, Collection<EstadoMatricula> estados);
 
 }
