@@ -47,6 +47,14 @@ public class ReporteService {
                 .filter(m -> "REGISTRADA".equalsIgnoreCase(m.getEstado()))
                 .count();
 
+        long pendientesPago = todas.stream()
+                .filter(m -> "PENDIENTE_PAGO".equalsIgnoreCase(m.getEstado()))
+                .count();
+
+        long enEspera = todas.stream()
+                .filter(m -> "EN_ESPERA".equalsIgnoreCase(m.getEstado()))
+                .count();
+
         long anuladas = todas.stream()
                 .filter(m -> "ANULADA".equalsIgnoreCase(m.getEstado()))
                 .count();
@@ -60,12 +68,14 @@ public class ReporteService {
                         Collectors.counting()
                 ));
 
-        log.info("📊 [REPORTE] Resumen: total={}, registradas={}, anuladas={}",
-                todas.size(), registradas, anuladas);
+        log.info("📊 [REPORTE] Resumen: total={}, registradas={}, pendientesPago={}, enEspera={}, anuladas={}",
+                todas.size(), registradas, pendientesPago, enEspera, anuladas);
 
         return ResumenReporteDto.builder()
                 .totalMatriculas(todas.size())
                 .matriculasRegistradas((int) registradas)
+                .matriculasPendientesPago((int) pendientesPago)
+                .matriculasEnEspera((int) enEspera)
                 .matriculasAnuladas((int) anuladas)
                 .matriculasPorMes(porMes)
                 .generadoEn(LocalDateTime.now().toString())
