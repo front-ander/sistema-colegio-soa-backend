@@ -150,15 +150,17 @@
                     <div class="small fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.6px; font-size: 0.75rem;">
                         <i class="bi bi-images me-1"></i> Vida Escolar
                     </div>
-                    <div class="row g-3 mb-4">
-                        <div class="col-4">
-                            <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="w-100 rounded border border-light border-opacity-25 shadow-sm" style="height: 165px; object-fit: cover;">
-                        </div>
-                        <div class="col-4">
-                            <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="w-100 rounded border border-light border-opacity-25 shadow-sm" style="height: 165px; object-fit: cover;">
-                        </div>
-                        <div class="col-4">
-                            <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="w-100 rounded border border-light border-opacity-25 shadow-sm" style="height: 165px; object-fit: cover;">
+                    <div id="carruselVidaEscolar" class="carousel slide carousel-fade mb-4 rounded overflow-hidden border border-light border-opacity-25 shadow" data-bs-ride="carousel" data-bs-interval="10000" data-bs-pause="false">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-100" style="height: 320px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-100" style="height: 320px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-100" style="height: 320px; object-fit: cover;">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -177,7 +179,7 @@
             <div class="col-lg-5 bg-white p-4 p-lg-5 d-flex flex-column justify-content-center border-start">
                 <div class="mx-auto w-100" style="max-width: 420px;">
                     <div class="text-center pb-3 mb-4 border-bottom">
-                        <i class="bi bi-shield-lock-fill text-primary fs-2 d-block mb-2"></i>
+                        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 border shadow-sm mb-2" style="width: 72px; height: 72px; object-fit: cover;">
                         <h5 class="fw-bold mb-1">Acceso al Sistema SIGA (SOA Auth)</h5>
                         <div class="small text-muted">Autenticación vía <code>auth-service:8085</code></div>
                     </div>
