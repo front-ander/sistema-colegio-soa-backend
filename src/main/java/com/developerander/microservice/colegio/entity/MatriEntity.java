@@ -34,9 +34,8 @@ public class MatriEntity {
     @Column(name = "id_estudiante", nullable = false)
     private UUID idEstudiante;              // Referencia al microservicio de Estudiantes
 
-    @NotNull(message = "El ID del cargo es obligatorio")
     @Column(name = "id_cargo", nullable = false)
-    private UUID idCargo;                   // Referencia al microservicio de Cargos/Pagos
+    private UUID idCargo;                   // Referencia al microservicio de Cargos/Pagos (0000... en EN_ESPERA)
 
     @NotNull(message = "El ID del aula es obligatorio")
     @Column(name = "id_aula", nullable = false)
@@ -47,14 +46,25 @@ public class MatriEntity {
     @Column(name = "fecha_matricula", nullable = false)
     private LocalDate fechaMatricula;       // Fecha en que se realizó la matrícula
 
-    // @Enumerated(EnumType.STRING) = Guarda "REGISTRADA" o "ANULADA" en MySQL
-    // Si usáramos EnumType.ORDINAL guardaría 0 o 1 (menos legible en la BD)
+    // @Enumerated(EnumType.STRING) = Guarda "REGISTRADA", "PENDIENTE_PAGO", "EN_ESPERA" o "ANULADA"
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private EstadoMatricula estado;         // Estado: REGISTRADA o ANULADA (lo pone el Service)
+    @Column(nullable = false, length = 25)
+    private EstadoMatricula estado;
 
-    // Campo transitorio (no se guarda en BD) para probar compensación Saga en desarrollo
+    // Campos transitorios (no se guardan en BD) para orquestación SOA y pruebas
     @Transient
     private boolean simularFallo = false;
+
+    @Transient
+    private String concepto = "Matrícula Regular 2026";
+
+    @Transient
+    private java.math.BigDecimal monto = new java.math.BigDecimal("300.00");
+
+    @Transient
+    private boolean pagoInmediato = false;
+
+    @Transient
+    private boolean enColaEspera = false;
 
 }
