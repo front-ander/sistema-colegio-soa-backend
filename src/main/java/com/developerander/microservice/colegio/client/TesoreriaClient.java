@@ -17,6 +17,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.UUID;
@@ -62,7 +63,9 @@ public class TesoreriaClient {
                     url, HttpMethod.GET, entity, DeudaResponse.class);
             return response.getBody();
         } catch (HttpStatusCodeException e) {
-            log.error("❌ [SOA] TesoreriaService respondió error HTTP {}: {}", e.getStatusCode(), e.getResponseBodyAsString());
+            log.error("❌ [SOA] TesoreriaService respondió error HTTP {}: {}", e.getStatusCode(),
+                    e.getResponseBodyAsString());
+
             throw new ReglaNegocioException("ERR-TES-HTTP",
                     "Error al consultar deudas en TesoreriaService: " + e.getStatusCode(), 503);
         } catch (RestClientException e) {
@@ -72,19 +75,24 @@ public class TesoreriaClient {
         }
     }
 
-    public UUID generarCargo(UUID idEstudiante, UUID idCargoSugerido) {
+    public UUID generarCargo(UUID idEstudiante, UUID idCargoSugerido, String concepto, BigDecimal monto) {
         String url = tesoreriaUrl + "/api/v1/cargos";
+        String conceptoFinal = (concepto != null && !concepto.isBlank()) ? concepto : "Matrícula Regular 2026";
+        BigDecimal montoFinal = (monto != null) ? monto : new BigDecimal("300.00");
+
         try {
-            log.info("🔗 [SOA] POST {} | Estudiante: {}", url, idEstudiante);
+            log.info("🔗 [SOA] POST {} | Estudiante: {} | Concepto: {} | Monto: S/. {}",
+                    url, idEstudiante, conceptoFinal, montoFinal);
             Map<String, Object> body = Map.of(
                     "idEstudiante", idEstudiante.toString(),
-                    "concepto", "Matrícula 2026",
-                    "monto", 300.00,
+                    "concepto", conceptoFinal,
+                    "monto", montoFinal,
                     "fechaVencimiento", LocalDate.now().plusDays(15).toString()
             );
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, buildPropagatedHeaders());
             ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
                     url, HttpMethod.POST, entity, new ParameterizedTypeReference<>() {});
+
             Map<String, Object> respBody = response.getBody();
             if (respBody != null && respBody.get("idCargo") != null) {
                 return UUID.fromString(respBody.get("idCargo").toString());
@@ -94,6 +102,17 @@ public class TesoreriaClient {
             log.error("🚫 [SOA] Error al generar cargo en TesoreriaService: {}", e.getMessage());
             throw new ReglaNegocioException("ERR-TES-503",
                     "No se pudo generar el cargo en TesoreriaService", 503);
+        }
+    }
+
+    public void pagarCargo(UUID idCargo) {
+        String url = tesoreriaUrl + "/api/v1/cargos/" + idCargo + "/pagar";
+        try {
+            log.info("💳 [SOA] PATCH {} (pago inmediato)", url);
+            HttpEntity<Void> entity = new HttpEntity<>(buildPropagatedHeaders());
+            restTemplate.exchange(url, HttpMethod.PATCH, entity, Void.class);
+        } catch (RestClientException e) {
+            log.warn("⚠️ [SOA] No se pudo marcar pago inmediato para cargo {}: {}", idCargo, e.getMessage());
         }
     }
 

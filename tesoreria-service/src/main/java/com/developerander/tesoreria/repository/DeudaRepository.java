@@ -12,4 +12,8 @@ public interface DeudaRepository extends JpaRepository<DeudaEntity, String> {
     // Consulta derivada de Spring Data JPA:
     // Busca únicamente deudas VENCIDAS y NO PAGADAS del estudiante (Regla RN-01)
     List<DeudaEntity> findByIdEstudianteAndDeudaVencidaTrueAndPagadaFalse(String idEstudiante);
+
+    List<DeudaEntity> findByIdEstudiante(String idEstudiante);
+
+    List<DeudaEntity> findAllByOrderByFechaVencimientoDesc();
 }

@@ -216,4 +216,35 @@ public class MatriController {
         return ResponseEntity.ok(resultado);
     }
 
+    @Operation(
+        summary = "Confirmar pago de matrícula pendiente",
+        description = "Cambia una matrícula de PENDIENTE_PAGO a REGISTRADA al recibir el pago del cargo en Tesorería."
+    )
+    @PatchMapping("/confirmar-pago/{idCargo}")
+    public ResponseEntity<MatriEntity> confirmarPagoPorCargo(@PathVariable UUID idCargo) {
+        return matriService.confirmarPagoPorCargo(idCargo)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @Operation(
+        summary = "Promover matrícula desde Cola de Espera",
+        description = "Si el aula ya tiene vacantes disponibles, promueve una matrícula EN_ESPERA, genera el cargo en Tesorería y descuenta la vacante."
+    )
+    @PostMapping("/{id}/promover")
+    public ResponseEntity<MatriEntity> promoverDeEspera(
+            @PathVariable UUID id,
+            @RequestBody(required = false) java.util.Map<String, Object> body) {
+
+        String concepto = body != null && body.get("concepto") != null
+                ? body.get("concepto").toString()
+                : "Matrícula Regular 2026";
+        java.math.BigDecimal monto = body != null && body.get("monto") != null
+                ? new java.math.BigDecimal(body.get("monto").toString())
+                : new java.math.BigDecimal("300.00");
+        boolean pagoInmediato = body != null && Boolean.TRUE.equals(body.get("pagoInmediato"));
+
+        return ResponseEntity.ok(matriService.promoverDeEspera(id, concepto, monto, pagoInmediato));
+    }
+
 }

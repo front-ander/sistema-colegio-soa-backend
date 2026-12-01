@@ -25,6 +25,8 @@ public class ResumenReporteDto {
 
     private int totalMatriculas;             // Total de matrículas en el sistema
     private int matriculasRegistradas;       // Con estado REGISTRADA
+    private int matriculasPendientesPago;    // Con estado PENDIENTE_PAGO
+    private int matriculasEnEspera;          // Con estado EN_ESPERA
     private int matriculasAnuladas;          // Con estado ANULADA
 
     // Desglose por mes: { "2026-11" -> 12, "2026-10" -> 8 }
