@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I.E.P. Señor de los Milagros - Sistema de Matrícula (SIGA)</title>
+    <link rel="icon" type="image/jpeg" href="/img/escudo.jpeg">
     <!-- Bootstrap 5.3 CSS Oficial -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -92,10 +93,10 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
         <div class="container-fluid px-4">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <i class="bi bi-mortarboard-fill text-danger fs-4"></i>
+                <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 shadow-sm" style="width: 42px; height: 42px; object-fit: cover;">
                 <div>
                     <span class="fw-bold d-block lh-1">I.E.P. SEÑOR DE LOS MILAGROS</span>
-                    <small class="text-white-50" style="font-size: 0.72rem;">Sechura, Piura • Sistema de Información y Gestión Académica (SIGA)</small>
+                    <small class="text-white-50" style="font-size: 0.72rem;">Bernal, Sechura · Sistema de Información y Gestión Académica (SIGA)</small>
                 </div>
             </a>
             
@@ -129,44 +130,90 @@
     </nav>
 
     <!-- VISTA 1: LOGIN CONTRA AUTH-SERVICE (PUERTO 8085) -->
-    <div id="vistaLogin" class="container py-5">
+    <div id="vistaLogin" class="container py-4 py-md-5">
         <div class="row justify-content-center">
-            <div class="col-md-5">
-                <div class="card shadow-sm">
-                    <div class="card-header card-header-custom py-3 text-center">
-                        <i class="bi bi-shield-lock-fill text-primary fs-3 d-block mb-1"></i>
-                        <span class="fs-6">Acceso al Sistema SIGA (SOA Auth)</span>
-                        <div class="small text-muted fw-normal">Autenticación vía <code>auth-service:8085</code></div>
-                    </div>
-                    <div class="card-body p-4">
-                        <form id="formLogin" onsubmit="iniciarSesion(event)">
-                            <div class="mb-3">
-                                <label class="form-label small fw-bold">Usuario</label>
-                                <input type="text" id="loginUser" class="form-control form-control-sm" value="secretaria" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label small fw-bold">Contraseña</label>
-                                <input type="password" id="loginPass" class="form-control form-control-sm" value="123456" required>
-                            </div>
-                            <div class="d-grid mb-3">
-                                <button type="submit" id="btnLogin" class="btn btn-primary btn-sm py-2 fw-semibold">
-                                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT
-                                </button>
-                            </div>
-                        </form>
+            <div class="col-lg-10 col-xl-9">
+                <div class="card shadow border-0 overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Columna izquierda: Identidad y Vida Escolar -->
+                        <div class="col-md-6 text-white p-4 d-flex flex-column justify-content-between" style="background: linear-gradient(155deg, #1a365d 0%, #0f2544 100%);">
+                            <div>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <img src="/img/escudo.jpeg" alt="Escudo Institucional" class="rounded-circle bg-white p-1 shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 lh-sm">I.E.P. SEÑOR DE LOS MILAGROS</h5>
+                                        <small class="text-white-50">Bernal, Sechura · Sistema SIGA</small>
+                                    </div>
+                                </div>
 
-                        <div class="border-top pt-3">
-                            <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (clave: <code>123456</code>):</div>
-                            <div class="d-flex flex-wrap gap-1">
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('secretaria')">secretaria</button>
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('tesoreria')">tesoreria</button>
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('docente')">docente</button>
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('direccion')">direccion</button>
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('apoderado')">apoderado</button>
+                                <p class="small text-white-50 mb-3">
+                                    Formación integral, disciplina y excelencia académica. Plataforma institucional conectada mediante arquitectura orientada a servicios (SOA).
+                                </p>
+
+                                <div class="small fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.5px; font-size: 0.72rem;">
+                                    <i class="bi bi-images me-1"></i> Vida Escolar
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="w-100 rounded border border-light border-opacity-25" style="height: 88px; object-fit: cover;">
+                                    </div>
+                                    <div class="col-4">
+                                        <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="w-100 rounded border border-light border-opacity-25" style="height: 88px; object-fit: cover;">
+                                    </div>
+                                    <div class="col-4">
+                                        <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="w-100 rounded border border-light border-opacity-25" style="height: 88px; object-fit: cover;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta informativa discreta de Campaña Matrícula 2026 -->
+                            <div class="rounded p-2 d-flex align-items-center gap-3" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);">
+                                <img src="/img/matricula-2026.jpeg" alt="Campaña Matrícula 2026" class="rounded flex-shrink-0" style="width: 56px; height: 56px; object-fit: cover;">
+                                <div>
+                                    <div class="fw-semibold small text-white">Campaña Matrícula 2026</div>
+                                    <div class="text-white-50" style="font-size: 0.74rem;">Gestión de vacantes, alumnos y tesorería en línea.</div>
+                                </div>
                             </div>
                         </div>
 
-                        <div id="loginAlerta" class="alert alert-danger small py-2 px-3 mt-3 d-none"></div>
+                        <!-- Columna derecha: Formulario de autenticación -->
+                        <div class="col-md-6 bg-white d-flex flex-column justify-content-center">
+                            <div class="card-header card-header-custom bg-white border-bottom py-3 text-center">
+                                <i class="bi bi-shield-lock-fill text-primary fs-3 d-block mb-1"></i>
+                                <span class="fs-6">Acceso al Sistema SIGA (SOA Auth)</span>
+                                <div class="small text-muted fw-normal">Autenticación vía <code>auth-service:8085</code></div>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="formLogin" onsubmit="iniciarSesion(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Usuario</label>
+                                        <input type="text" id="loginUser" class="form-control form-control-sm" value="secretaria" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Contraseña</label>
+                                        <input type="password" id="loginPass" class="form-control form-control-sm" value="123456" required>
+                                    </div>
+                                    <div class="d-grid mb-3">
+                                        <button type="submit" id="btnLogin" class="btn btn-primary btn-sm py-2 fw-semibold">
+                                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div class="border-top pt-3">
+                                    <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (clave: <code>123456</code>):</div>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('secretaria')">secretaria</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('tesoreria')">tesoreria</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('docente')">docente</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('direccion')">direccion</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="llenarLogin('apoderado')">apoderado</button>
+                                    </div>
+                                </div>
+
+                                <div id="loginAlerta" class="alert alert-danger small py-2 px-3 mt-3 d-none"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -953,7 +1000,7 @@
                 IEP SEÑOR DE LOS MILAGROS PIURA
             </p>
             <p class="mb-0 text-muted" style="font-size: 0.8rem;">
-                Propietario:Anderson Oliva Seminario
+                I.E.P. Señor de los Milagros · Proyecto Integrador SOA - UTP (2026)
             </p>
         </div>
     </footer>
