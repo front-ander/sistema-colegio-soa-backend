@@ -1,5 +1,6 @@
 package com.developerander.microservice.colegio.orchestrator;
 
+import com.developerander.microservice.colegio.client.EstudianteClient;
 import com.developerander.microservice.colegio.client.TesoreriaClient;
 import com.developerander.microservice.colegio.dto.DeudaResponse;
 import com.developerander.microservice.colegio.entity.Aula;
@@ -25,6 +26,9 @@ public class ProcesoMatricula {
         private static final Logger log = LoggerFactory.getLogger(ProcesoMatricula.class);
 
     @Autowired
+    private EstudianteClient estudianteClient;
+
+    @Autowired
     private TesoreriaClient tesoreriaClient;
 
     @Autowired
@@ -41,16 +45,19 @@ public class ProcesoMatricula {
 
                 log.info("🚀 [BPM] Iniciando ProcesoMatricula | CorrelationId: {}", correlationId);
 
-        // 1. Validar duplicados (Idempotencia)
-        if (matriRepository.existsByIdEstudianteAndIdAulaAndEstado(
-                matricula.getIdEstudiante(), matricula.getIdAula(), EstadoMatricula.REGISTRADA)) {
-            log.warn("❌ [ERR-DUP] El estudiante {} ya está matriculado en el aula {}",
-                    matricula.getIdEstudiante(), matricula.getIdAula());
+        // 1. Validar existencia del estudiante en alumnos-service (http://localhost:8082)
+        estudianteClient.validarExistencia(matricula.getIdEstudiante());
+
+        // 2. Validar duplicados: el estudiante no puede tener más de una matrícula REGISTRADA
+        if (matriRepository.existsByIdEstudianteAndEstado(
+                matricula.getIdEstudiante(), EstadoMatricula.REGISTRADA)) {
+            log.warn("❌ [ERR-DUP] El estudiante {} ya cuenta con una matrícula registrada",
+                    matricula.getIdEstudiante());
             throw new ReglaNegocioException("ERR-DUP",
-                    "El estudiante ya tiene una matrícula activa en esta aula", 409);
+                    "El estudiante ya cuenta con una matrícula registrada", 409);
         }
 
-        // 2. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
+        // 3. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
         Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())
                 .orElseThrow(() -> new RecursoNoEncontradoException("Aula", "id", matricula.getIdAula()));
 
@@ -61,7 +68,7 @@ public class ProcesoMatricula {
                     "No hay vacantes disponibles en esta aula", 409);
         }
 
-        // 3. Validar deudas reales en TesoreriaService (http://localhost:8081)
+        // 4. Validar deudas reales en TesoreriaService (http://localhost:8081)
         DeudaResponse deuda = tesoreriaClient.consultarDeudas(matricula.getIdEstudiante());
         if (deuda != null && deuda.isTieneDeuda()) {
             log.warn("❌ [ERR-RN01] Estudiante {} registra deuda pendiente en Tesorería",
@@ -70,12 +77,12 @@ public class ProcesoMatricula {
                     "El estudiante registra deuda pendiente en Tesorería", 422);
         }
 
-        // 4. Generar cargo real en TesoreriaService antes de guardar la matrícula
+        // 5. Generar cargo real en TesoreriaService antes de guardar la matrícula
         UUID idCargoGenerado = tesoreriaClient.generarCargo(matricula.getIdEstudiante(), matricula.getIdCargo());
         matricula.setIdCargo(idCargoGenerado);
         matricula.setEstado(EstadoMatricula.REGISTRADA);
 
-        // 5. Persistir matrícula (con compensación Saga si falla o si simularFallo == true)
+        // 6. Persistir matrícula (con compensación Saga si falla o si simularFallo == true)
         MatriEntity matriculaGuardada;
         try {
             if (matricula.isSimularFallo()) {
