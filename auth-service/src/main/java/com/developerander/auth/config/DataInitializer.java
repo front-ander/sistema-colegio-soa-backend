@@ -58,7 +58,21 @@ public class DataInitializer {
                         "550e8400-e29b-41d4-a716-446655440003"
                 ));
             }
+            // Cuentas por DNI para estudiantes semilla (usuario = DNI, contraseña = mismo DNI)
+            crearSiNoExiste(repo, encoder, "a0000000-0000-0000-0000-000000000008", "73215489", "73215489",
+                    "María Fernanda García López", RolUsuario.ESTUDIANTE, "550e8400-e29b-41d4-a716-446655440001");
+            crearSiNoExiste(repo, encoder, "a0000000-0000-0000-0000-000000000009", "74581290", "74581290",
+                    "Juan Carlos Pérez Ramos", RolUsuario.ESTUDIANTE, "550e8400-e29b-41d4-a716-446655440002");
+            crearSiNoExiste(repo, encoder, "a0000000-0000-0000-0000-000000000010", "76123498", "76123498",
+                    "Andrea Nicole Silva Morales", RolUsuario.ESTUDIANTE, "550e8400-e29b-41d4-a716-446655440003");
         };
+    }
+
+    private void crearSiNoExiste(UsuarioRepository repo, PasswordEncoder encoder,
+                                 String id, String username, String rawPass, String nombre, RolUsuario rol, String idEstudiante) {
+        if (repo.findByUsername(username).isEmpty()) {
+            repo.save(crear(id, username, encoder.encode(rawPass), nombre, rol, idEstudiante));
+        }
     }
 
     private UsuarioEntity crear(String id, String username, String passHash, String nombre, RolUsuario rol, String idEstudiante) {

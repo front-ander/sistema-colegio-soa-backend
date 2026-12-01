@@ -2,19 +2,14 @@ package com.developerander.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
 public class RegistroEstudianteRequest {
 
-    @NotBlank(message = "El usuario es obligatorio")
-    @Size(min = 3, max = 50)
-    private String username;
+    private String username; // Opcional: si no se envía, se usa el DNI
 
-    @NotBlank(message = "La contraseña es obligatoria")
-    @Size(min = 4, max = 100)
-    private String password;
+    private String password; // Opcional: si no se envía, se usa el mismo DNI
 
     @NotBlank(message = "El DNI es obligatorio")
     @Pattern(regexp = "\\d{8}", message = "El DNI debe tener 8 dígitos")

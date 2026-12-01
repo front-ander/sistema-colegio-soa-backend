@@ -317,23 +317,13 @@
                             <span class="fw-bold small text-primary"><i class="bi bi-mortarboard"></i> Registro Rápido de Estudiante</span>
                             <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="toggleRegistroEstudiante(false)">Volver al login</button>
                         </div>
-                        <div class="row g-2 mb-2">
-                            <div class="col-6">
-                                <input type="text" id="regUser" class="form-control form-control-sm" placeholder="Usuario *" minlength="3" required>
-                            </div>
-                            <div class="col-6">
-                                <input type="password" id="regPass" class="form-control form-control-sm" placeholder="Contraseña *" minlength="4" required>
-                            </div>
-                        </div>
+                        <div class="small text-muted mb-2">Tu usuario de acceso será tu <strong>DNI</strong> y tu contraseña inicial será tu mismo DNI (o la que elijas).</div>
                         <div class="row g-2 mb-2">
                             <div class="col-5">
                                 <input type="text" id="regDni" class="form-control form-control-sm" placeholder="DNI (8 díg.) *" maxlength="8" pattern="\d{8}" required>
                             </div>
                             <div class="col-7">
-                                <select id="regSexo" class="form-select form-select-sm">
-                                    <option value="M">Masculino (M)</option>
-                                    <option value="F">Femenino (F)</option>
-                                </select>
+                                <input type="password" id="regPass" class="form-control form-control-sm" placeholder="Contraseña (opcional, def: DNI)">
                             </div>
                         </div>
                         <div class="row g-2 mb-2">
@@ -344,9 +334,16 @@
                                 <input type="text" id="regApellidos" class="form-control form-control-sm" placeholder="Apellidos *" required>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label small text-muted mb-1">Fecha de Nacimiento</label>
-                            <input type="date" id="regFechaNac" class="form-control form-control-sm" value="2012-05-10">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <input type="date" id="regFechaNac" class="form-control form-control-sm" value="2012-05-10" title="Fecha de nacimiento">
+                            </div>
+                            <div class="col-6">
+                                <select id="regSexo" class="form-select form-select-sm">
+                                    <option value="M">Masculino (M)</option>
+                                    <option value="F">Femenino (F)</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="d-grid mb-2">
                             <button type="submit" id="btnRegEst" class="btn btn-success btn-sm py-2 fw-semibold">
@@ -356,15 +353,15 @@
                     </form>
 
                     <div id="loginQuickAccessBox" class="border-top pt-3">
-                        <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (clave: <code>123456</code>):</div>
+                        <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (admin: <code>123456</code> · estudiante: <code>su DNI</code>):</div>
                         <div class="d-flex flex-wrap gap-1">
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('secretaria')">secretaria</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('tesoreria')">tesoreria</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('docente')">docente</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('direccion')">direccion</button>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('apoderado')">apoderado</button>
-                            <button type="button" class="btn btn-outline-primary btn-sm py-1" onclick="llenarLogin('estudiante')"><i class="bi bi-mortarboard"></i> estudiante</button>
-                            <button type="button" class="btn btn-outline-danger btn-sm py-1" onclick="llenarLogin('estudiante_deuda')">est. con deuda</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm py-1" onclick="llenarLogin('73215489', '73215489')"><i class="bi bi-mortarboard"></i> DNI 73215489</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm py-1" onclick="llenarLogin('76123498', '76123498')">DNI 76123498 (Deuda)</button>
                         </div>
                     </div>
 
@@ -1540,10 +1537,10 @@
             }, 10000);
         }
 
-        function llenarLogin(usuario) {
+        function llenarLogin(usuario, pass = '123456') {
             toggleRegistroEstudiante(false);
             document.getElementById('loginUser').value = usuario;
-            document.getElementById('loginPass').value = '123456';
+            document.getElementById('loginPass').value = pass;
         }
 
         function toggleRegistroEstudiante(mostrar) {
@@ -1639,10 +1636,12 @@
             btn.disabled = true;
             btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Creando cuenta...';
 
+            const dni = document.getElementById('regDni').value.trim();
+            const passIngresada = document.getElementById('regPass').value;
             const payload = {
-                username: document.getElementById('regUser').value.trim(),
-                password: document.getElementById('regPass').value,
-                dni: document.getElementById('regDni').value.trim(),
+                username: dni,
+                password: passIngresada && passIngresada.trim().length > 0 ? passIngresada : dni,
+                dni,
                 nombres: document.getElementById('regNombres').value.trim(),
                 apellidos: document.getElementById('regApellidos').value.trim(),
                 fechaNacimiento: document.getElementById('regFechaNac').value || '2012-05-10',
@@ -2374,7 +2373,7 @@
                 const data = await res.json();
                 if (res.ok) {
                     mostrarAlertaEstudiantes(
-                        `<strong>${editId ? 'Actualizado' : 'Registrado'} (${res.status}):</strong> ${data.apellidos}, ${data.nombres} (Código: <code>${data.codigoEstudiante}</code>)`,
+                        `<strong>${editId ? 'Actualizado' : 'Registrado'} (${res.status}):</strong> ${data.apellidos}, ${data.nombres} (Código: <code>${data.codigoEstudiante}</code>)<br><small>Portal del Estudiante habilitado — Usuario: <code>${data.dni}</code> · Contraseña: <code>${data.dni}</code></small>`,
                         'success'
                     );
                     cancelarEdicionEstudiante();

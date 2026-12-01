@@ -73,24 +73,33 @@ public class AuthController {
     }
 
     @Operation(summary = "Registro rápido de estudiante",
-               description = "Crea una cuenta de estudiante en colegio_auth_db, lo vincula o registra en alumnos-service (8082) y retorna JWT.")
+               description = "Crea una cuenta de estudiante usando su DNI (usuario = DNI, contraseña = DNI por defecto) y retorna JWT.")
     @PostMapping("/registro-estudiante")
     public ResponseEntity<?> registrarEstudiante(@Valid @RequestBody RegistroEstudianteRequest req) {
-        String username = req.getUsername().trim().toLowerCase();
+        String dni = req.getDni().trim();
+        String username = (req.getUsername() != null && !req.getUsername().isBlank())
+                ? req.getUsername().trim().toLowerCase()
+                : dni;
+        String rawPass = (req.getPassword() != null && !req.getPassword().isBlank())
+                ? req.getPassword()
+                : dni;
+
         if (usuarioRepository.findByUsername(username).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("status", 409, "mensaje", "El nombre de usuario '" + username + "' ya existe"));
+                    .body(Map.of(
+                            "status", 409,
+                            "mensaje", "Ya existe una cuenta con el usuario/DNI '" + username + "'. Inicia sesión usando tu DNI."
+                    ));
         }
 
         UsuarioEntity nuevo = new UsuarioEntity();
         nuevo.setIdUsuario(UUID.randomUUID().toString());
         nuevo.setUsername(username);
-        nuevo.setPassword(passwordEncoder.encode(req.getPassword()));
+        nuevo.setPassword(passwordEncoder.encode(rawPass));
         nuevo.setNombreCompleto(req.getNombres().trim() + " " + req.getApellidos().trim());
         nuevo.setRol(RolUsuario.ESTUDIANTE);
         nuevo.setActivo(true);
 
-        // Genera un token temporal para consultar/crear el estudiante en alumnos-service (8082)
         String tempToken = jwtService.generarToken(nuevo);
         String idEstudiante = resolverORegistrarEnAlumnos(req, tempToken);
         nuevo.setIdEstudiante(idEstudiante);
@@ -106,6 +115,39 @@ public class AuthController {
                 nuevo.getNombreCompleto(),
                 idEstudiante
         ));
+    }
+
+    @Operation(summary = "Aprovisionar acceso automático para estudiante registrado por Secretaría",
+               description = "Crea (si no existe) la cuenta de estudiante con username = DNI y contraseña = DNI.")
+    @PostMapping("/provisionar-estudiante")
+    public ResponseEntity<?> provisionarEstudiante(@RequestBody Map<String, String> body) {
+        String dni = body.get("dni") != null ? body.get("dni").trim() : "";
+        String idEstudiante = body.get("idEstudiante") != null ? body.get("idEstudiante").trim() : "";
+        String nombreCompleto = body.get("nombreCompleto") != null ? body.get("nombreCompleto").trim() : "Estudiante";
+
+        if (dni.isBlank() || idEstudiante.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("mensaje", "dni e idEstudiante son obligatorios"));
+        }
+
+        UsuarioEntity usuario = usuarioRepository.findByUsername(dni).orElse(null);
+        if (usuario == null) {
+            usuario = new UsuarioEntity();
+            usuario.setIdUsuario(UUID.randomUUID().toString());
+            usuario.setUsername(dni);
+            usuario.setPassword(passwordEncoder.encode(dni)); // Contraseña = mismo DNI
+            usuario.setNombreCompleto(nombreCompleto);
+            usuario.setRol(RolUsuario.ESTUDIANTE);
+            usuario.setIdEstudiante(idEstudiante);
+            usuario.setActivo(true);
+            usuarioRepository.save(usuario);
+            log.info("🔑 [AUTH] Cuenta automática creada para estudiante DNI: {} (clave = DNI)", dni);
+        } else {
+            usuario.setNombreCompleto(nombreCompleto);
+            usuario.setIdEstudiante(idEstudiante);
+            usuarioRepository.save(usuario);
+        }
+
+        return ResponseEntity.ok(Map.of("username", usuario.getUsername(), "rol", usuario.getRol().name()));
     }
 
     private String resolverORegistrarEnAlumnos(RegistroEstudianteRequest req, String jwtToken) {

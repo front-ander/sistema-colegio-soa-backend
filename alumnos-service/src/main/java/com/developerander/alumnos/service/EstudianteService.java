@@ -12,8 +12,13 @@ import com.developerander.alumnos.repository.EstudianteRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.time.Year;
 import java.util.List;
@@ -32,6 +37,11 @@ public class EstudianteService {
 
     @Autowired
     private ApoderadoRepository apoderadoRepository;
+
+    @Value("${servicios.auth.url:http://localhost:8085}")
+    private String authUrl;
+
+    private final RestTemplate restTemplate = new RestTemplate();
 
     // ── ESTUDIANTES ───────────────────────────────────────────────────
 
@@ -108,6 +118,7 @@ public class EstudianteService {
         log.info("🎓 [ALUMNOS] Estudiante registrado: {} {} (DNI: {}, Código: {})",
                 guardado.getNombres(), guardado.getApellidos(), guardado.getDni(), guardado.getCodigoEstudiante());
 
+        aprovisionarAccesoPortal(guardado);
         return toResponse(guardado, apoderado);
     }
 
@@ -147,6 +158,7 @@ public class EstudianteService {
         log.info("✏️ [ALUMNOS] Estudiante actualizado: {} (DNI: {})",
                 actualizado.getIdEstudiante(), actualizado.getDni());
 
+        aprovisionarAccesoPortal(actualizado);
         return toResponse(actualizado, apoderado);
     }
 
@@ -264,5 +276,25 @@ public class EstudianteService {
                 .parentesco(e.getParentesco())
                 .apoderado(apod)
                 .build();
+    }
+
+    private void aprovisionarAccesoPortal(EstudianteEntity est) {
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            Map<String, String> body = Map.of(
+                    "idEstudiante", est.getIdEstudiante(),
+                    "dni", est.getDni(),
+                    "nombreCompleto", est.getNombres() + " " + est.getApellidos()
+            );
+            restTemplate.postForEntity(
+                    authUrl + "/api/v1/auth/provisionar-estudiante",
+                    new HttpEntity<>(body, headers),
+                    Void.class
+            );
+            log.info("🔑 [ALUMNOS -> AUTH] Acceso al portal creado/sincronizado para DNI {}", est.getDni());
+        } catch (Exception e) {
+            log.warn("⚠️ [ALUMNOS -> AUTH] No se pudo aprovisionar usuario en auth-service (8085): {}", e.getMessage());
+        }
     }
 }
