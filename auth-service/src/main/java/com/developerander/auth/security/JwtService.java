@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -23,12 +24,16 @@ public class JwtService {
         Date ahora = new Date();
         Date expiracion = new Date(ahora.getTime() + jwtExpirationMs);
 
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("rol", usuario.getRol().name());
+        claims.put("nombre", usuario.getNombreCompleto());
+        if (usuario.getIdEstudiante() != null && !usuario.getIdEstudiante().isBlank()) {
+            claims.put("idEstudiante", usuario.getIdEstudiante());
+        }
+
         return Jwts.builder()
                 .subject(usuario.getUsername())
-                .claims(Map.of(
-                        "rol", usuario.getRol().name(),
-                        "nombre", usuario.getNombreCompleto()
-                ))
+                .claims(claims)
                 .issuedAt(ahora)
                 .expiration(expiracion)
                 .signWith(Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8)))

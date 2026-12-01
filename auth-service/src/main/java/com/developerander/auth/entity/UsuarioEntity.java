@@ -22,8 +22,11 @@ public class UsuarioEntity {
     private String nombreCompleto;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 30)
     private RolUsuario rol;
+
+    @Column(name = "id_estudiante", length = 36)
+    private String idEstudiante;
 
     @Column(nullable = false)
     private boolean activo = true;

@@ -5,5 +5,6 @@ public enum RolUsuario {
     TESORERIA,
     DOCENTE,
     DIRECCION,
-    APODERADO
+    APODERADO,
+    ESTUDIANTE
 }
