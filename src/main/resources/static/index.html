@@ -85,12 +85,48 @@
             font-size: 0.8rem;
             margin: 2px;
         }
+        /* ── Carrusel Peek / Coverflow (Vida Escolar) ── */
+        .peek-carousel {
+            position: relative;
+            height: 410px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .peek-slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 390px;
+            max-width: 72%;
+            border-radius: 10px;
+            object-fit: contain;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, filter 0.75s ease;
+            pointer-events: none;
+        }
+        .peek-slide.is-center {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            z-index: 3;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        }
+        .peek-slide.is-left {
+            transform: translate(-122%, -50%) scale(0.84);
+            opacity: 0.45;
+            z-index: 2;
+            filter: brightness(0.85);
+        }
+        .peek-slide.is-right {
+            transform: translate(22%, -50%) scale(0.84);
+            opacity: 0.45;
+            z-index: 2;
+            filter: brightness(0.85);
+        }
         /* ── Splash / Loader de Inicio de Sesión ── */
         #loginLoaderOverlay {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(15, 37, 68, 0.94);
+            background: rgba(15, 37, 68, 0.95);
             backdrop-filter: blur(6px);
             display: flex;
             flex-direction: column;
@@ -103,37 +139,20 @@
             opacity: 0;
             pointer-events: none;
         }
-        .loader-logo-ring {
-            position: relative;
-            width: 148px;
-            height: 148px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .loader-logo-ring::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.15);
-            border-top-color: #60a5fa;
-            border-right-color: #f87171;
-            animation: spinRing 1s linear infinite;
-        }
-        .loader-logo-ring img {
-            width: 120px;
-            height: 120px;
+        .loader-logo-static {
+            width: 116px;
+            height: 116px;
             object-fit: cover;
             border-radius: 50%;
             background: #fff;
             padding: 4px;
-            animation: pulseLogo 1.6s ease-in-out infinite;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            margin-bottom: 1rem;
         }
         .loader-progress-track {
-            width: 240px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.18);
+            width: 220px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.16);
             border-radius: 999px;
             overflow: hidden;
             margin-top: 16px;
@@ -141,16 +160,9 @@
         .loader-progress-bar {
             width: 0%;
             height: 100%;
-            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            background: #60a5fa;
             border-radius: 999px;
             transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes spinRing {
-            to { transform: rotate(360deg); }
-        }
-        @keyframes pulseLogo {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
         }
     </style>
 </head>
@@ -158,10 +170,8 @@
 
     <!-- PANTALLA DE CARGA AL INICIAR SESIÓN -->
     <div id="loginLoaderOverlay" class="d-none">
-        <div class="loader-logo-ring mb-3">
-            <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros">
-        </div>
-        <h5 class="fw-bold mb-1 tracking-wide">I.E.P. SEÑOR DE LOS MILAGROS</h5>
+        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="loader-logo-static">
+        <h5 class="fw-bold mb-1">I.E.P. SEÑOR DE LOS MILAGROS</h5>
         <div class="small text-white-50" id="loaderStatusText">Iniciando sesión en Sistema SIGA...</div>
         <div class="loader-progress-track">
             <div class="loader-progress-bar" id="loaderProgressBar"></div>
@@ -229,18 +239,10 @@
                     <div class="small fw-semibold text-uppercase text-white-50 mb-2" style="letter-spacing: 0.6px; font-size: 0.75rem;">
                         <i class="bi bi-images me-1"></i> Vida Escolar
                     </div>
-                    <div id="carruselVidaEscolar" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel" data-bs-interval="10000" data-bs-pause="false">
-                        <div class="carousel-inner">
-                            <div class="carousel-item active text-center">
-                                <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
-                            </div>
-                            <div class="carousel-item text-center">
-                                <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
-                            </div>
-                            <div class="carousel-item text-center">
-                                <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="d-block w-auto mw-100 mx-auto rounded" style="height: 440px; object-fit: contain;">
-                            </div>
-                        </div>
+                    <div id="carruselVidaEscolar" class="peek-carousel">
+                        <img src="/img/estudiantes-ajedrez.jpeg" alt="Estudiantes en taller de ajedrez" class="peek-slide is-center">
+                        <img src="/img/estudiantes-ajedrez-2.jpeg" alt="Actividad estudiantil de ajedrez" class="peek-slide is-right">
+                        <img src="/img/matricula2026-2.jpeg" alt="Comunidad educativa 2026" class="peek-slide is-left">
                     </div>
                 </div>
 
@@ -1108,8 +1110,26 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
+            iniciarCarruselPeek();
             verificarSesion();
         });
+
+        function iniciarCarruselPeek() {
+            const slides = Array.from(document.querySelectorAll('#carruselVidaEscolar .peek-slide'));
+            if (slides.length < 3) return;
+            let idx = 0;
+            setInterval(() => {
+                idx = (idx + 1) % slides.length;
+                const leftIdx = (idx - 1 + slides.length) % slides.length;
+                const rightIdx = (idx + 1) % slides.length;
+                slides.forEach((el, i) => {
+                    el.classList.remove('is-center', 'is-left', 'is-right');
+                    if (i === idx) el.classList.add('is-center');
+                    else if (i === leftIdx) el.classList.add('is-left');
+                    else if (i === rightIdx) el.classList.add('is-right');
+                });
+            }, 10000);
+        }
 
         function llenarLogin(usuario) {
             document.getElementById('loginUser').value = usuario;
