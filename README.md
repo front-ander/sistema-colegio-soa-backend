@@ -78,9 +78,6 @@ set MAIL_PASSWORD=TU_CONTRASENA_DE_APLICACION
 mvnw.cmd spring-boot:run
 ```
 
-Reemplaza los valores de Gmail por tu cuenta y una contraseña de aplicación vigente. Ejecuta los comandos en la misma ventana CMD; reinicia el servicio después de cambiar variables. El correo se envía al email guardado en el registro del apoderado (no necesariamente al remitente `MAIL_USERNAME`) cuando una matrícula cambia de `PENDIENTE_PAGO` a `REGISTRADA`. Para corregir un contacto existente, en Gestión de estudiantes selecciona su apoderado y usa el campo **Guardar correo**. Los pagos que ya estaban confirmados no reenvían la notificación; prueba con un nuevo cargo pendiente.
-
-El año lectivo predeterminado es 2027. Al confirmarse la matrícula se crean automáticamente 10 cargos de pensión de S/. 400, con vencimientos mensuales del 22 de marzo al 22 de diciembre de 2027. El cargo de matrícula de S/. 300 permanece separado. Los valores se pueden ajustar con `APP_ACADEMIC_YEAR`, `APP_PENSION_INSTALLMENTS`, `APP_PENSION_MONTHLY_AMOUNT` y `APP_PENSION_FIRST_DUE_DATE`; si cambias el año lectivo, define `APP_ACADEMIC_YEAR` con el mismo valor en las terminales de Tesorería y Matrícula. Reinicia ambos servicios después de cambiarlo.
 
 ### Terminal 5 — `reporte-service` (Puerto 8084)
 ```powershell
@@ -88,7 +85,6 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\mvnw.cmd -f reporte-service\pom.xml spring-boot:run
 ```
 
-Tesorería habilita por defecto el endpoint de pago demo local (`APP_PAYMENTS_DEMO_ENABLED=true`). Solo marca el cargo como pagado en la base de datos; no conecta con bancos, Yape ni Plin. Desactívalo fuera de demostraciones.
 
 > **Nota:** Si PowerShell ya tiene `JAVA_HOME` configurado en las variables del sistema, no hace falta escribir la primera línea.
 
