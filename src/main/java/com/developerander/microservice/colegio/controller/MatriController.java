@@ -20,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;         // Wrapper para controlar código HTTP + body
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpServletRequest;
 
 import jakarta.validation.Valid;                        // Activa las validaciones de @NotNull, etc.
 
@@ -223,6 +224,18 @@ public class MatriController {
         return ResponseEntity.ok(resultado);
     }
 
+    @Operation(summary = "Eliminar matrículas por estudiante", description = "Elimina el historial y libera las vacantes reservadas.")
+    @DeleteMapping("/estudiante/{idEstudiante}")
+    public ResponseEntity<Void> deleteMatriculasByEstudiante(
+            @PathVariable UUID idEstudiante,
+            HttpServletRequest request) {
+        if (!puedeEliminarRegistros(request)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        matriService.eliminarMatriculasPorEstudiante(idEstudiante);
+        return ResponseEntity.noContent().build();
+    }
+
     @Operation(
         summary = "Confirmar pago de matrícula pendiente",
         description = "Cambia una matrícula de PENDIENTE_PAGO a REGISTRADA al recibir el pago del cargo en Tesorería."
@@ -252,6 +265,11 @@ public class MatriController {
         boolean pagoInmediato = body != null && Boolean.TRUE.equals(body.get("pagoInmediato"));
 
         return ResponseEntity.ok(matriService.promoverDeEspera(id, concepto, monto, pagoInmediato));
+    }
+
+    private boolean puedeEliminarRegistros(HttpServletRequest request) {
+        String rol = (String) request.getAttribute("jwt-rol");
+        return "SECRETARIA".equals(rol) || "DIRECCION".equals(rol);
     }
 
 }

@@ -175,6 +175,25 @@ public class TesoreriaController {
         return ResponseEntity.ok(cargoRepository.findAllByOrderByFechaVencimientoDesc());
     }
 
+    @Operation(summary = "Eliminar todos los cargos y deudas de un estudiante", description = "Elimina sus registros financieros al borrar al estudiante. Solo Secretaría o Dirección.")
+    @DeleteMapping("/estudiantes/{idEstudiante}/registros")
+    @Transactional
+    public ResponseEntity<Void> eliminarRegistrosEstudiante(
+            @PathVariable String idEstudiante,
+            HttpServletRequest request) {
+        if (!puedeEliminarRegistros(request)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        List<CargoEntity> cargos = cargoRepository.findByIdEstudiante(idEstudiante);
+        List<DeudaEntity> deudas = deudaRepository.findByIdEstudiante(idEstudiante);
+        cargoRepository.deleteAll(cargos);
+        deudaRepository.deleteAll(deudas);
+        log.info("[TESORERIA] Eliminados {} cargos y {} deudas del estudiante {}",
+                cargos.size(), deudas.size(), idEstudiante);
+        return ResponseEntity.noContent().build();
+    }
+
     // ── 3. GENERAR CARGO DE MATRÍCULA ─────────────────────────────────
     @Operation(summary = "Generar cargo de matrícula",
                description = "Registra un nuevo cargo (PENDIENTE, o PAGADO si monto == 0) y retorna su UUID.")
@@ -564,5 +583,10 @@ public class TesoreriaController {
             log.warn("⚠️ [TESORERIA] No se pudo notificar confirmación a matricula-service: {}", e.getMessage());
             return new ResultadoNotificacionMatricula(false, 0);
         }
+    }
+
+    private boolean puedeEliminarRegistros(HttpServletRequest request) {
+        String rol = (String) request.getAttribute("jwt-rol");
+        return "SECRETARIA".equals(rol) || "DIRECCION".equals(rol);
     }
 }

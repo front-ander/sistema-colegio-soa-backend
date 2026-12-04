@@ -107,18 +107,10 @@ Una vez levantados los servicios:
 
 ---
 
-## 4. Credenciales y datos de prueba
+## 4. Datos de prueba en el módulo de Matrícula
 
-### Usuarios (`auth-service`)
-Todos los usuarios semilla tienen la contraseña **`123456`**:
+No se incluyen aquí nombres de usuario ni contraseñas. Gestiona las credenciales fuera de esta guía.
 
-- `secretaria` (Rol: `SECRETARIA`)
-- `tesoreria` (Rol: `TESORERIA`)
-- `docente` (Rol: `DOCENTE`)
-- `direccion` (Rol: `DIRECCION`)
-- `apoderado` (Rol: `APODERADO`)
-
-### Escenarios de prueba en el módulo de Matrícula
 - **Vacantes de secundaria:** 1ro (30), 2do (28), 3ro (25), 4to (7; 33 de 40 ocupadas) y 5to (1; para validar concurrencia/cola).
 - **Matrícula exitosa (HTTP 201):** Estudiante `550e8400-e29b-41d4-a716-446655440001` o `...0002` (sin deuda) + aula `550e8400-e29b-41d4-a716-446655440011` (1ro de secundaria).
 - **Rechazo por deuda vencida RN-01 (HTTP 422):** Estudiante `550e8400-e29b-41d4-a716-446655440003` (Andrea Silva).
@@ -126,3 +118,5 @@ Todos los usuarios semilla tienen la contraseña **`123456`**:
 - **Rechazo por matrícula duplicada (HTTP 409):** Intentar registrar al mismo estudiante más de una vez en el año lectivo, aunque seleccione otra aula.
 
 El portal del estudiante muestra cargos pendientes, vencidos, pagados y cancelados junto con las deudas. Tesorería genera un QR escaneable localmente (sin depender de un CDN); el botón de simulación marca el cargo como pagado en la base de datos, sin transferencia real. El pago de una cuota de pensión no intenta confirmar una segunda matrícula.
+
+En Tesorería, selecciona un estudiante para consultar solo sus cargos y deudas, o elige **Todos los estudiantes** para ver el listado completo. Al eliminar un estudiante desde Gestión de estudiantes también se eliminan sus matrículas, cargos, deudas y acceso al portal; **Limpiar huérfanos** permite retirar registros asociados a estudiantes que ya no existen.

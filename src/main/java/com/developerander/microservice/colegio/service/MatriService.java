@@ -147,6 +147,22 @@ public class MatriService {
         return false;
     }
 
+    @Transactional
+    public int eliminarMatriculasPorEstudiante(UUID idEstudiante) {
+        List<MatriEntity> matriculas = matriRepository.findByIdEstudiante(idEstudiante);
+        for (MatriEntity matricula : matriculas) {
+            EstadoMatricula estado = matricula.getEstado();
+            if (estado == EstadoMatricula.REGISTRADA || estado == EstadoMatricula.PENDIENTE_PAGO) {
+                aulaRepository.findByIdForUpdate(matricula.getIdAula()).ifPresent(aula -> {
+                    aula.setVacantes(Math.min(aula.getCapacidadMaxima(), aula.getVacantes() + 1));
+                    aulaRepository.save(aula);
+                });
+            }
+        }
+        matriRepository.deleteAll(matriculas);
+        return matriculas.size();
+    }
+
     @Transactional(readOnly = true)
     public List<MatriEntity> getMatriculasByEstado(EstadoMatricula estado) {
         return matriRepository.findByEstado(estado);

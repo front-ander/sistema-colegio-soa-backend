@@ -34,7 +34,7 @@ public class DataInitializer {
                 repo.save(crear("a0000000-0000-0000-0000-000000000003", "docente",    passHash, "Lucía Fernanda Torres (Docente)", RolUsuario.DOCENTE, null));
                 repo.save(crear("a0000000-0000-0000-0000-000000000004", "direccion",  passHash, "Mg. Roberto Chávez (Dirección)", RolUsuario.DIRECCION, null));
                 repo.save(crear("a0000000-0000-0000-0000-000000000005", "apoderado",  passHash, "Carlos García (Apoderado)", RolUsuario.APODERADO, null));
-                log.info("✅ Usuarios administrativos semilla creados en colegio_auth_db (password: 123456)");
+                log.info("✅ Usuarios iniciales creados en colegio_auth_db");
             }
 
             // Usuarios semilla para Portal del Estudiante (si no existen aún)

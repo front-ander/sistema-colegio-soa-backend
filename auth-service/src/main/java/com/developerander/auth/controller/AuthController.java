@@ -7,9 +7,11 @@ import com.developerander.auth.entity.RolUsuario;
 import com.developerander.auth.entity.UsuarioEntity;
 import com.developerander.auth.repository.UsuarioRepository;
 import com.developerander.auth.security.JwtService;
+import io.jsonwebtoken.JwtException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +20,10 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -73,22 +78,20 @@ public class AuthController {
     }
 
     @Operation(summary = "Registro rápido de estudiante",
-               description = "Crea una cuenta de estudiante usando su DNI (usuario = DNI, contraseña = DNI por defecto) y retorna JWT.")
+               description = "Crea una cuenta de estudiante y registra sus datos de apoderado antes de retornar JWT.")
     @PostMapping("/registro-estudiante")
     public ResponseEntity<?> registrarEstudiante(@Valid @RequestBody RegistroEstudianteRequest req) {
         String dni = req.getDni().trim();
         String username = (req.getUsername() != null && !req.getUsername().isBlank())
                 ? req.getUsername().trim().toLowerCase()
                 : dni;
-        String rawPass = (req.getPassword() != null && !req.getPassword().isBlank())
-                ? req.getPassword()
-                : dni;
+        String rawPass = req.getPassword();
 
         if (usuarioRepository.findByUsername(username).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(Map.of(
                             "status", 409,
-                            "mensaje", "Ya existe una cuenta con el usuario/DNI '" + username + "'. Inicia sesión usando tu DNI."
+                            "mensaje", "Ya existe una cuenta con estos datos. Inicia sesión o comunícate con Secretaría."
                     ));
         }
 
@@ -102,17 +105,23 @@ public class AuthController {
 
         String tempToken = jwtService.generarToken(nuevo);
         String idEstudiante = resolverORegistrarEnAlumnos(req, tempToken);
-        nuevo.setIdEstudiante(idEstudiante);
 
-        usuarioRepository.save(nuevo);
-        String finalToken = jwtService.generarToken(nuevo);
+        // alumnos-service aprovisiona la cuenta por DNI al crear el estudiante; se reutiliza aquí.
+        UsuarioEntity usuarioRegistrado = usuarioRepository.findByUsername(username).orElse(nuevo);
+        usuarioRegistrado.setPassword(passwordEncoder.encode(rawPass));
+        usuarioRegistrado.setNombreCompleto(req.getNombres().trim() + " " + req.getApellidos().trim());
+        usuarioRegistrado.setRol(RolUsuario.ESTUDIANTE);
+        usuarioRegistrado.setIdEstudiante(idEstudiante);
+        usuarioRegistrado.setActivo(true);
+        usuarioRepository.save(usuarioRegistrado);
+        String finalToken = jwtService.generarToken(usuarioRegistrado);
 
         log.info("🎓 [AUTH] Nuevo estudiante registrado: {} (idEstudiante: {})", username, idEstudiante);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(new LoginResponse(
                 finalToken,
-                nuevo.getRol().name(),
-                nuevo.getNombreCompleto(),
+                usuarioRegistrado.getRol().name(),
+                usuarioRegistrado.getNombreCompleto(),
                 idEstudiante
         ));
     }
@@ -150,12 +159,35 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("username", usuario.getUsername(), "rol", usuario.getRol().name()));
     }
 
+    @Operation(summary = "Eliminar acceso del estudiante", description = "Elimina las cuentas asociadas al ID de estudiante. Solo Secretaría o Dirección.")
+    @DeleteMapping("/estudiante/{idEstudiante}")
+    public ResponseEntity<Void> eliminarCuentaEstudiante(
+            @PathVariable String idEstudiante,
+            HttpServletRequest request) {
+        String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        String rol;
+        try {
+            rol = jwtService.extraerRol(authorization.substring(7));
+        } catch (JwtException | IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        if (!"SECRETARIA".equals(rol) && !"DIRECCION".equals(rol)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        usuarioRepository.deleteByIdEstudiante(idEstudiante);
+        return ResponseEntity.noContent().build();
+    }
+
     private String resolverORegistrarEnAlumnos(RegistroEstudianteRequest req, String jwtToken) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setBearerAuth(jwtToken);
 
-        // 1. Buscar si ya existe por DNI en alumnos-service
         try {
             ResponseEntity<Map<String, Object>> resp = restTemplate.exchange(
                     alumnosUrl + "/api/v1/estudiantes/dni/" + req.getDni().trim(),
@@ -166,18 +198,23 @@ public class AuthController {
             if (resp.getBody() != null && resp.getBody().get("idEstudiante") != null) {
                 return resp.getBody().get("idEstudiante").toString();
             }
-        } catch (Exception ignored) {
-            // No existe aún o servicio no disponible
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                    "alumnos-service no devolvió el identificador del estudiante.");
+        } catch (HttpClientErrorException.NotFound ignored) {
+            // Un 404 indica que el estudiante todavía debe registrarse.
+        } catch (RestClientException e) {
+            log.error("[AUTH] No se pudo consultar alumnos-service para el registro", e);
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                    "No se pudo validar el estudiante. Intenta nuevamente más tarde.");
         }
 
-        // 2. Intentar registrarlo en alumnos-service
         try {
             Map<String, Object> apod = Map.of(
-                    "dni", req.getDni().trim(),
-                    "nombres", "Apoderado de",
-                    "apellidos", req.getApellidos().trim(),
-                    "celular", "999999999",
-                    "correo", req.getUsername().trim().toLowerCase() + "@colegio.edu.pe"
+                    "dni", req.getApoderado().getDni().trim(),
+                    "nombres", req.getApoderado().getNombres().trim(),
+                    "apellidos", req.getApoderado().getApellidos().trim(),
+                    "celular", req.getApoderado().getCelular().trim(),
+                    "correo", req.getApoderado().getCorreo().trim()
             );
             Map<String, Object> estBody = new HashMap<>();
             estBody.put("dni", req.getDni().trim());
@@ -185,8 +222,8 @@ public class AuthController {
             estBody.put("apellidos", req.getApellidos().trim());
             estBody.put("fechaNacimiento", (req.getFechaNacimiento() != null && !req.getFechaNacimiento().isBlank()) ? req.getFechaNacimiento() : "2012-01-01");
             estBody.put("sexo", (req.getSexo() != null && !req.getSexo().isBlank()) ? req.getSexo().toUpperCase() : "M");
-            estBody.put("direccion", (req.getDireccion() != null && !req.getDireccion().isBlank()) ? req.getDireccion() : "Sechura, Piura");
-            estBody.put("parentesco", "Tutor");
+            estBody.put("direccion", req.getDireccion());
+            estBody.put("parentesco", req.getParentesco());
             estBody.put("apoderado", apod);
 
             ResponseEntity<Map<String, Object>> created = restTemplate.exchange(
@@ -198,10 +235,12 @@ public class AuthController {
             if (created.getBody() != null && created.getBody().get("idEstudiante") != null) {
                 return created.getBody().get("idEstudiante").toString();
             }
-        } catch (Exception e) {
-            log.warn("⚠️ [AUTH] No se pudo sincronizar con alumnos-service (8082): {}", e.getMessage());
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                    "alumnos-service no devolvió el identificador del estudiante.");
+        } catch (RestClientException e) {
+            log.error("[AUTH] No se pudo registrar estudiante y apoderado en alumnos-service", e);
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                    "No se pudo registrar al estudiante y su apoderado. Verifica los datos e intenta nuevamente.");
         }
-
-        return UUID.randomUUID().toString();
     }
 }

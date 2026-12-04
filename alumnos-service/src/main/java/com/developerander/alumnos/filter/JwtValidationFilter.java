@@ -66,6 +66,7 @@ public class JwtValidationFilter extends OncePerRequestFilter {
                     .parseSignedClaims(token)
                     .getPayload();
 
+            request.setAttribute("jwt-rol", claims.get("rol", String.class));
             log.info("✅ [ALUMNOS-JWT] Autorizado | Usuario: {} | Rol: {}",
                     claims.getSubject(), claims.get("rol", String.class));
             filterChain.doFilter(request, response);

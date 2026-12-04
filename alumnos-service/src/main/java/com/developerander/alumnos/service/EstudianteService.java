@@ -15,10 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Year;
 import java.util.List;
@@ -40,6 +44,12 @@ public class EstudianteService {
 
     @Value("${servicios.auth.url:http://localhost:8085}")
     private String authUrl;
+
+    @Value("${servicios.matricula.url:http://localhost:8080}")
+    private String matriculaUrl;
+
+    @Value("${servicios.tesoreria.url:http://localhost:8081}")
+    private String tesoreriaUrl;
 
     private final RestTemplate restTemplate = new RestTemplate();
 
@@ -163,12 +173,45 @@ public class EstudianteService {
     }
 
     @Transactional
-    public void eliminarEstudiante(String id) {
-        if (!estudianteRepository.existsById(id)) {
-            throw new RecursoNoEncontradoException("Estudiante", "id", id);
+    public void eliminarEstudiante(String id, String authorization) {
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Se requiere un token para eliminar registros.");
         }
-        estudianteRepository.deleteById(id);
-        log.info("🗑️ [ALUMNOS] Estudiante eliminado: {}", id);
+
+        EstudianteEntity estudiante = estudianteRepository.findById(id).orElse(null);
+        String idApoderado = estudiante != null ? estudiante.getIdApoderado() : null;
+
+        eliminarRegistrosRelacionados(
+                matriculaUrl + "/api/v1/matriculas/estudiante/" + id, authorization, "matriculas-service");
+        eliminarRegistrosRelacionados(
+                tesoreriaUrl + "/api/v1/estudiantes/" + id + "/registros", authorization, "tesoreria-service");
+        eliminarRegistrosRelacionados(
+                authUrl + "/api/v1/auth/estudiante/" + id, authorization, "auth-service");
+
+        if (estudiante != null) {
+            estudianteRepository.delete(estudiante);
+            estudianteRepository.flush();
+            if (idApoderado != null
+                    && !estudianteRepository.existsByIdApoderado(idApoderado)
+                    && apoderadoRepository.existsById(idApoderado)) {
+                apoderadoRepository.deleteById(idApoderado);
+            }
+        }
+        log.info("🗑️ [ALUMNOS] Eliminados registros relacionados al estudiante {}", id);
+    }
+
+    private void eliminarRegistrosRelacionados(String url, String authorization, String servicio) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.AUTHORIZATION, authorization);
+        try {
+            restTemplate.exchange(url, HttpMethod.DELETE, new HttpEntity<>(headers), Void.class);
+        } catch (RestClientException e) {
+            log.error("[ALUMNOS] No se pudieron eliminar registros en {}", servicio, e);
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "No se pudo completar el borrado en " + servicio + ". El estudiante no se eliminó.",
+                    e);
+        }
     }
 
     // ── APODERADOS ────────────────────────────────────────────────────

@@ -6,6 +6,7 @@ import com.developerander.alumnos.service.EstudianteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -56,8 +57,12 @@ public class EstudianteController {
 
     @Operation(summary = "Eliminar estudiante")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable String id) {
-        estudianteService.eliminarEstudiante(id);
+    public ResponseEntity<Void> eliminar(@PathVariable String id, HttpServletRequest request) {
+        String rol = (String) request.getAttribute("jwt-rol");
+        if (!"SECRETARIA".equals(rol) && !"DIRECCION".equals(rol)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        estudianteService.eliminarEstudiante(id, request.getHeader("Authorization"));
         return ResponseEntity.noContent().build();
     }
 }

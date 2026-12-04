@@ -182,6 +182,69 @@
             border-radius: 999px;
             transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .login-layout {
+            min-height: calc(100vh - 61px);
+            background: #f4f7fb;
+        }
+        .login-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(96, 165, 250, 0.25), transparent 34%),
+                linear-gradient(145deg, #102747 0%, #1a365d 58%, #244b7a 100%);
+        }
+        .login-hero::after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            right: -130px;
+            top: -150px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.035), 0 0 0 75px rgba(255, 255, 255, 0.025);
+            pointer-events: none;
+        }
+        .login-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .login-card {
+            max-width: 460px;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            border: 1px solid #e6ebf2;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 22px 65px rgba(22, 47, 78, 0.12);
+        }
+        .login-card .form-control,
+        .login-card .form-select {
+            min-height: 46px;
+            border-color: #dbe3ee;
+            border-radius: 11px;
+        }
+        .login-card .form-control:focus,
+        .login-card .form-select:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 0.22rem rgba(59, 130, 246, 0.14);
+        }
+        .login-submit {
+            min-height: 48px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #1d4ed8, #2563eb);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+        }
+        .login-submit:hover {
+            background: linear-gradient(100deg, #1e40af, #1d4ed8);
+        }
+        @media (max-width: 991.98px) {
+            .login-hero { min-height: 560px; }
+        }
+        @media (max-width: 575.98px) {
+            .login-hero { min-height: 500px; }
+            .peek-carousel { height: 300px; }
+            .peek-slide { height: 285px; max-width: 86%; }
+        }
     </style>
 </head>
 
@@ -209,7 +272,7 @@
             </a>
 
             <div class="d-flex align-items-center gap-3">
-                <div id="swaggerNavButtons" class="d-flex align-items-center gap-2">
+                <div id="swaggerNavButtons" class="d-none align-items-center gap-2">
                     <a href="/swagger-ui.html" target="_blank" class="btn btn-sm btn-outline-light d-flex align-items-center gap-1">
                         <i class="bi bi-file-earmark-code"></i> Swagger Matrícula (8080)
                     </a>
@@ -246,9 +309,9 @@
 
     <!-- VISTA 1: LOGIN CONTRA AUTH-SERVICE (PUERTO 8085) -->
     <div id="vistaLogin" class="container-fluid px-0">
-        <div class="row g-0" style="min-height: calc(100vh - 61px);">
+        <div class="row g-0 login-layout">
             <!-- Columna izquierda: Identidad y Vida Escolar -->
-            <div class="col-lg-7 text-white p-4 p-lg-5 d-flex flex-column justify-content-between" style="background: linear-gradient(155deg, #1a365d 0%, #0f2544 100%);">
+            <div class="col-lg-7 text-white p-4 p-lg-5 d-flex flex-column justify-content-between login-hero">
                 <div>
                     <div class="d-flex align-items-center gap-3 mb-4">
                         <img src="/img/escudo.jpeg" alt="Escudo Institucional" class="rounded-circle bg-white p-1 shadow" style="width: 72px; height: 72px; object-fit: cover;">
@@ -283,26 +346,27 @@
             </div>
 
             <!-- Columna derecha: Formulario de autenticación -->
-            <div class="col-lg-5 bg-white p-4 p-lg-5 d-flex flex-column justify-content-center border-start">
-                <div class="mx-auto w-100" style="max-width: 420px;">
-                    <div class="text-center pb-3 mb-4 border-bottom">
-                        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 border shadow mb-3" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5 class="fw-bold mb-1">Acceso al Sistema SIGA (SOA Auth)</h5>
-                        <div class="small text-muted">Autenticación vía <code>auth-service:8085</code></div>
+            <div class="col-lg-5 p-3 p-md-4 p-lg-5 d-flex flex-column justify-content-center login-panel">
+                <div class="login-card mx-auto w-100">
+                    <div class="text-center pb-3 mb-4">
+                        <img src="/img/escudo.jpeg" alt="Escudo I.E.P. Señor de los Milagros" class="rounded-circle bg-white p-1 border shadow-sm mb-3" style="width: 88px; height: 88px; object-fit: cover;">
+                        <div class="small text-primary fw-bold text-uppercase mb-2" style="letter-spacing: .12em;">Portal institucional</div>
+                        <h4 class="fw-bold mb-1">Bienvenido</h4>
+                        <div class="small text-muted">Ingresa con tu cuenta para continuar</div>
                     </div>
 
                     <form id="formLogin" onsubmit="iniciarSesion(event)">
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Usuario</label>
-                            <input type="text" id="loginUser" class="form-control" value="secretaria" required>
+                            <label class="form-label small fw-bold" for="loginUser">Usuario</label>
+                            <input type="text" id="loginUser" class="form-control" autocomplete="username" placeholder="Ingresa tu usuario" required>
                         </div>
                         <div class="mb-4">
-                            <label class="form-label small fw-bold">Contraseña</label>
-                            <input type="password" id="loginPass" class="form-control" value="123456" required>
+                            <label class="form-label small fw-bold" for="loginPass">Contraseña</label>
+                            <input type="password" id="loginPass" class="form-control" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
                         </div>
                         <div class="d-grid mb-3">
-                            <button type="submit" id="btnLogin" class="btn btn-primary py-2 fw-semibold">
-                                <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT
+                            <button type="submit" id="btnLogin" class="btn btn-primary login-submit py-2 fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
                             </button>
                         </div>
                         <div class="text-center mb-3">
@@ -317,13 +381,13 @@
                             <span class="fw-bold small text-primary"><i class="bi bi-mortarboard"></i> Registro Rápido de Estudiante</span>
                             <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="toggleRegistroEstudiante(false)">Volver al login</button>
                         </div>
-                        <div class="small text-muted mb-2">Tu usuario de acceso será tu <strong>DNI</strong> y tu contraseña inicial será tu mismo DNI (o la que elijas).</div>
+                        <div class="small text-muted mb-3">Completa tus datos y los de tu apoderado para crear una cuenta.</div>
                         <div class="row g-2 mb-2">
                             <div class="col-5">
-                                <input type="text" id="regDni" class="form-control form-control-sm" placeholder="DNI (8 díg.) *" maxlength="8" pattern="\d{8}" required>
+                                <input type="text" id="regDni" class="form-control form-control-sm" placeholder="DNI (8 díg.) *" maxlength="8" pattern="\d{8}" inputmode="numeric" autocomplete="off" required>
                             </div>
                             <div class="col-7">
-                                <input type="password" id="regPass" class="form-control form-control-sm" placeholder="Contraseña (opcional, def: DNI)">
+                                <input type="password" id="regPass" class="form-control form-control-sm" placeholder="Contraseña (mínimo 8) *" minlength="8" autocomplete="new-password" required>
                             </div>
                         </div>
                         <div class="row g-2 mb-2">
@@ -336,34 +400,60 @@
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-6">
-                                <input type="date" id="regFechaNac" class="form-control form-control-sm" value="2012-05-10" title="Fecha de nacimiento">
+                                <input type="date" id="regFechaNac" class="form-control form-control-sm" title="Fecha de nacimiento" required>
                             </div>
                             <div class="col-6">
-                                <select id="regSexo" class="form-select form-select-sm">
+                                <select id="regSexo" class="form-select form-select-sm" required>
+                                    <option value="" selected disabled>Sexo *</option>
                                     <option value="M">Masculino (M)</option>
                                     <option value="F">Femenino (F)</option>
                                 </select>
                             </div>
                         </div>
+                        <div class="mb-3">
+                            <input type="text" id="regDireccion" class="form-control form-control-sm" maxlength="200" placeholder="Dirección">
+                        </div>
+                        <div class="border-top pt-3 mb-3">
+                            <div class="small fw-bold text-primary mb-2"><i class="bi bi-person-hearts me-1"></i>Datos del apoderado</div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-5">
+                                    <input type="text" id="regApodDni" class="form-control form-control-sm" placeholder="DNI (8 díg.) *" maxlength="8" pattern="\d{8}" inputmode="numeric" autocomplete="off" required>
+                                </div>
+                                <div class="col-7">
+                                    <select id="regParentesco" class="form-select form-select-sm" required>
+                                        <option value="" selected disabled>Parentesco *</option>
+                                        <option value="Padre">Padre</option>
+                                        <option value="Madre">Madre</option>
+                                        <option value="Tutor">Tutor</option>
+                                        <option value="Tío/a">Tío/a</option>
+                                        <option value="Abuelo/a">Abuelo/a</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-6">
+                                    <input type="text" id="regApodNombres" class="form-control form-control-sm" maxlength="100" placeholder="Nombres *" required>
+                                </div>
+                                <div class="col-6">
+                                    <input type="text" id="regApodApellidos" class="form-control form-control-sm" maxlength="100" placeholder="Apellidos *" required>
+                                </div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-5">
+                                    <input type="tel" id="regApodCelular" class="form-control form-control-sm" maxlength="15" placeholder="Celular *" required>
+                                </div>
+                                <div class="col-7">
+                                    <input type="email" id="regApodCorreo" class="form-control form-control-sm" maxlength="120" placeholder="Correo *" required>
+                                </div>
+                            </div>
+                        </div>
                         <div class="d-grid mb-2">
                             <button type="submit" id="btnRegEst" class="btn btn-success btn-sm py-2 fw-semibold">
-                                <i class="bi bi-check-circle"></i> Crear Cuenta e Ingresar al Portal
+                                <i class="bi bi-check-circle"></i> Crear cuenta e ingresar
                             </button>
                         </div>
                     </form>
-
-                    <div id="loginQuickAccessBox" class="border-top pt-3">
-                        <div class="small text-muted mb-2 fw-semibold">Accesos rápidos de prueba (admin: <code>123456</code> · estudiante: <code>su DNI</code>):</div>
-                        <div class="d-flex flex-wrap gap-1">
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('secretaria')">secretaria</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('tesoreria')">tesoreria</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('docente')">docente</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('direccion')">direccion</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-1" onclick="llenarLogin('apoderado')">apoderado</button>
-                            <button type="button" class="btn btn-outline-primary btn-sm py-1" onclick="llenarLogin('73215489', '73215489')"><i class="bi bi-mortarboard"></i> DNI 73215489</button>
-                            <button type="button" class="btn btn-outline-danger btn-sm py-1" onclick="llenarLogin('76123498', '76123498')">DNI 76123498 (Deuda)</button>
-                        </div>
-                    </div>
 
                     <div id="loginAlerta" class="alert alert-danger small py-2 px-3 mt-3 d-none"></div>
                 </div>
@@ -1208,6 +1298,25 @@
                             </div>
                             <div class="card-body p-3">
                                 <div id="tesMsgAlerta" class="d-none"></div>
+                                <div class="row g-2 align-items-end mb-3">
+                                    <div class="col-md-7">
+                                        <label class="form-label small fw-semibold mb-1" for="tesFiltroEstudiante">
+                                            Ver pagos por estudiante
+                                        </label>
+                                        <select id="tesFiltroEstudiante" class="form-select form-select-sm"
+                                            onchange="filtrarCargosEstudiante(this.value)">
+                                            <option value="TODOS">Todos los estudiantes</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-5 text-md-end">
+                                        <button type="button" id="tesLimpiarHuerfanos"
+                                            class="btn btn-sm btn-outline-danger d-none"
+                                            onclick="limpiarRegistrosHuerfanos()">
+                                            <i class="bi bi-trash3"></i> Limpiar huérfanos
+                                            <span class="badge bg-danger ms-1" id="tesHuerfanosCount">0</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 <div class="table-responsive">
                                     <table class="table table-hover table-bordered table-sm mb-0">
                                         <thead>
@@ -1525,7 +1634,10 @@
         let rptFiltroActual = 'TODAS';
         let estudiantesGlobales = [];   // caché de estudiantes reales (8082)
         let estudiantesMap = {};   // idEstudiante -> objeto estudiante
+        let estudiantesCatalogoDisponible = false;
         let apoderadosGlobales = [];   // caché de apoderados (8082)
+        let cargoEstudianteFiltro = '';
+        let tesOrphanIds = [];
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
@@ -1554,12 +1666,6 @@
             }, 10000);
         }
 
-        function llenarLogin(usuario, pass = '123456') {
-            toggleRegistroEstudiante(false);
-            document.getElementById('loginUser').value = usuario;
-            document.getElementById('loginPass').value = pass;
-        }
-
         function toggleRegistroEstudiante(mostrar) {
             document.getElementById('formLogin').classList.toggle('d-none', mostrar);
             document.getElementById('formRegistroEstudiante').classList.toggle('d-none', !mostrar);
@@ -1581,12 +1687,14 @@
                     document.getElementById('vistaDashboard').classList.add('d-none');
                     document.getElementById('vistaEstudiantePortal').classList.remove('d-none');
                     document.getElementById('swaggerNavButtons').classList.add('d-none');
+                    document.getElementById('swaggerNavButtons').classList.remove('d-flex');
                     document.getElementById('badgePortalEstudianteNav').classList.remove('d-none');
                     cargarPortalEstudiante();
                 } else {
                     document.getElementById('vistaEstudiantePortal').classList.add('d-none');
                     document.getElementById('vistaDashboard').classList.remove('d-none');
                     document.getElementById('swaggerNavButtons').classList.remove('d-none');
+                    document.getElementById('swaggerNavButtons').classList.add('d-flex');
                     document.getElementById('badgePortalEstudianteNav').classList.add('d-none');
                     cargarEstudiantes(true)
                         .then(() => cargarAulas(true))
@@ -1598,8 +1706,85 @@
                 document.getElementById('vistaDashboard').classList.add('d-none');
                 document.getElementById('vistaEstudiantePortal').classList.add('d-none');
                 document.getElementById('userHeaderInfo').classList.add('d-none');
-                document.getElementById('swaggerNavButtons').classList.remove('d-none');
+                document.getElementById('swaggerNavButtons').classList.add('d-none');
+                document.getElementById('swaggerNavButtons').classList.remove('d-flex');
                 document.getElementById('badgePortalEstudianteNav').classList.add('d-none');
+            }
+        }
+
+        function actualizarFiltroEstudianteCargos() {
+            const select = document.getElementById('tesFiltroEstudiante');
+            const botonHuerfanos = document.getElementById('tesLimpiarHuerfanos');
+            if (!estudiantesCatalogoDisponible) {
+                select.disabled = true;
+                select.innerHTML = '<option value="">No se pudo consultar la lista de estudiantes</option>';
+                cargoEstudianteFiltro = '';
+                tesOrphanIds = [];
+                botonHuerfanos.classList.add('d-none');
+                return;
+            }
+
+            select.disabled = false;
+            const idsConRegistros = [...new Set(
+                cargosGlobales.concat(deudasGlobales)
+                    .map(registro => registro.idEstudiante)
+                    .filter(Boolean)
+            )];
+            tesOrphanIds = idsConRegistros.filter(id => !estudiantesMap[id]);
+
+            const valorAnterior = cargoEstudianteFiltro;
+            const opciones = [
+                '<option value="" disabled>Selecciona un estudiante o un filtro</option>',
+                '<option value="TODOS">Todos los estudiantes</option>'
+            ]
+                .concat(estudiantesGlobales.map(estudiante =>
+                    `<option value="${estudiante.idEstudiante}">${estudiante.apellidos}, ${estudiante.nombres} · DNI ${estudiante.dni}</option>`
+                ));
+            if (tesOrphanIds.length > 0) {
+                opciones.push(`<option value="HUERFANOS">Estudiantes eliminados (${tesOrphanIds.length})</option>`);
+            }
+            select.innerHTML = opciones.join('');
+            cargoEstudianteFiltro = [...select.options].some(option => option.value === valorAnterior)
+                ? valorAnterior
+                : '';
+            select.value = cargoEstudianteFiltro;
+
+            document.getElementById('tesHuerfanosCount').innerText = tesOrphanIds.length;
+            botonHuerfanos.classList.toggle('d-none', tesOrphanIds.length === 0);
+        }
+
+        function filtrarCargosEstudiante(idEstudiante) {
+            cargoEstudianteFiltro = idEstudiante;
+            renderizarCargos();
+            renderizarDeudas();
+        }
+
+        function coincideFiltroEstudiante(idEstudiante) {
+            if (!cargoEstudianteFiltro) return false;
+            if (cargoEstudianteFiltro === 'TODOS') return true;
+            if (cargoEstudianteFiltro === 'HUERFANOS') return tesOrphanIds.includes(idEstudiante);
+            return idEstudiante === cargoEstudianteFiltro;
+        }
+
+        async function limpiarRegistrosHuerfanos() {
+            if (!estudiantesCatalogoDisponible || tesOrphanIds.length === 0) return;
+            const ids = [...tesOrphanIds];
+            if (!confirm(`Se eliminarán permanentemente matrículas, cargos, deudas y accesos de ${ids.length} estudiante(s) que ya no están registrados. ¿Continuar?`)) return;
+
+            const boton = document.getElementById('tesLimpiarHuerfanos');
+            boton.disabled = true;
+            try {
+                for (const id of ids) {
+                    await borrarRegistrosRelacionadosEstudiante(id);
+                }
+                await cargarEstudiantes();
+                await Promise.all([cargarMatriculas(), cargarTesoreria()]);
+                mostrarAlertaTesoreria(`Se eliminaron los registros huérfanos de ${ids.length} estudiante(s).`, 'success');
+            } catch (error) {
+                await cargarTesoreria();
+                mostrarAlertaTesoreria('La limpieza se detuvo: ' + error.message, 'danger');
+            } finally {
+                boton.disabled = false;
             }
         }
 
@@ -1645,7 +1830,7 @@
                     else sessionStorage.removeItem('jwt_id_estudiante');
                     verificarSesion();
                 } else {
-                    alerta.innerText = data.mensaje || 'Credenciales incorrectas.';
+                    alerta.innerText = data.mensaje || data.message || 'Usuario o contraseña incorrectos.';
                     alerta.classList.remove('d-none');
                 }
             } catch (err) {
@@ -1653,7 +1838,7 @@
                 alerta.classList.remove('d-none');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión y Obtener JWT';
+                btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión';
             }
         }
 
@@ -1669,12 +1854,21 @@
             const passIngresada = document.getElementById('regPass').value;
             const payload = {
                 username: dni,
-                password: passIngresada && passIngresada.trim().length > 0 ? passIngresada : dni,
+                password: passIngresada,
                 dni,
                 nombres: document.getElementById('regNombres').value.trim(),
                 apellidos: document.getElementById('regApellidos').value.trim(),
-                fechaNacimiento: document.getElementById('regFechaNac').value || '2012-05-10',
-                sexo: document.getElementById('regSexo').value
+                fechaNacimiento: document.getElementById('regFechaNac').value,
+                sexo: document.getElementById('regSexo').value,
+                direccion: document.getElementById('regDireccion').value.trim() || null,
+                parentesco: document.getElementById('regParentesco').value,
+                apoderado: {
+                    dni: document.getElementById('regApodDni').value.trim(),
+                    nombres: document.getElementById('regApodNombres').value.trim(),
+                    apellidos: document.getElementById('regApodApellidos').value.trim(),
+                    celular: document.getElementById('regApodCelular').value.trim(),
+                    correo: document.getElementById('regApodCorreo').value.trim()
+                }
             };
 
             try {
@@ -1691,7 +1885,8 @@
                     if (data.idEstudiante) sessionStorage.setItem('jwt_id_estudiante', data.idEstudiante);
                     mostrarPantallaCargaYEntrar();
                 } else {
-                    alerta.innerText = data.mensaje || 'No se pudo completar el registro.';
+                    alerta.innerText = data.mensaje || data.message || data.detail || data.error ||
+                        `No se pudo completar el registro (HTTP ${res.status}).`;
                     alerta.classList.remove('d-none');
                 }
             } catch (err) {
@@ -1699,7 +1894,7 @@
                 alerta.classList.remove('d-none');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-check-circle"></i> Crear Cuenta e Ingresar al Portal';
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Crear cuenta e ingresar';
             }
         }
 
@@ -2273,6 +2468,7 @@
         // ══════════════════════════════════════════════════════════
 
         async function cargarEstudiantes(silencioso = false) {
+            estudiantesCatalogoDisponible = false;
             try {
                 const res = await fetch(ALUMNOS_URL, { headers: authHeaders() });
                 const corr = res.headers.get('X-Correlation-ID');
@@ -2287,6 +2483,7 @@
                 estudiantesGlobales = await res.json();
                 estudiantesMap = {};
                 estudiantesGlobales.forEach(e => { estudiantesMap[e.idEstudiante] = e; });
+                estudiantesCatalogoDisponible = true;
 
                 poblarSelectEstudiantesMatricula();
                 renderizarTablaEstudiantes();
@@ -2460,7 +2657,7 @@
                 const data = await res.json();
                 if (res.ok) {
                     mostrarAlertaEstudiantes(
-                        `<strong>${editId ? 'Actualizado' : 'Registrado'} (${res.status}):</strong> ${data.apellidos}, ${data.nombres} (Código: <code>${data.codigoEstudiante}</code>)<br><small>Portal del Estudiante habilitado — Usuario: <code>${data.dni}</code> · Contraseña: <code>${data.dni}</code></small>`,
+                        `<strong>${editId ? 'Actualizado' : 'Registrado'} (${res.status}):</strong> ${data.apellidos}, ${data.nombres} (Código: <code>${data.codigoEstudiante}</code>)<br><small>Acceso al portal habilitado.</small>`,
                         'success'
                     );
                     cancelarEdicionEstudiante();
@@ -2515,27 +2712,31 @@
 
         async function eliminarEstudiante(id) {
             const est = estudiantesMap[id];
-            const nombre = est ? `${est.apellidos}, ${est.nombres} (DNI: ${est.dni})` : id;
-            if (!confirm(`¿Confirma eliminar al estudiante:\n${nombre}?`)) return;
+            const nombre = est ? `${est.apellidos}, ${est.nombres} (DNI: ${est.dni})` : `registros del estudiante ${id}`;
+            if (!confirm(`¿Confirma eliminar ${nombre} junto con sus matrículas, pagos, deudas y acceso al portal?`)) return;
 
             try {
-                const res = await fetch(`${ALUMNOS_URL}/${id}`, {
-                    method: 'DELETE',
-                    headers: authHeaders()
-                });
-                if (res.status === 401) {
-                    cerrarSesion();
-                    return;
-                }
-                if (res.status === 204 || res.ok) {
-                    mostrarAlertaEstudiantes(`Estudiante <code>${nombre}</code> eliminado.`, 'secondary');
-                    await cargarEstudiantes();
-                } else {
-                    const data = await res.json().catch(() => ({}));
-                    mostrarAlertaEstudiantes(data.mensaje || 'No se pudo eliminar el estudiante.', 'danger');
-                }
+                await borrarRegistrosRelacionadosEstudiante(id);
+                await cargarEstudiantes();
+                await Promise.all([cargarMatriculas(), cargarTesoreria()]);
+                mostrarAlertaEstudiantes(`Se eliminó <code>${nombre}</code> y sus registros relacionados.`, 'success');
             } catch (err) {
-                mostrarAlertaEstudiantes('Error al eliminar: ' + err.message, 'danger');
+                mostrarAlertaEstudiantes('No se pudo completar el borrado: ' + err.message, 'danger');
+            }
+        }
+
+        async function borrarRegistrosRelacionadosEstudiante(id) {
+            const res = await fetch(`${ALUMNOS_URL}/${encodeURIComponent(id)}`, {
+                method: 'DELETE',
+                headers: authHeaders()
+            });
+            if (res.status === 401) {
+                cerrarSesion();
+                throw new Error('La sesión expiró. Inicia sesión nuevamente.');
+            }
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.mensaje || data.message || `HTTP ${res.status}`);
             }
         }
 
@@ -2632,9 +2833,13 @@
                     cerrarSesion();
                     return;
                 }
-                cargosGlobales = resCargos.ok ? await resCargos.json() : [];
-                deudasGlobales = resDeudas.ok ? await resDeudas.json() : [];
+                if (!resCargos.ok || !resDeudas.ok) {
+                    throw new Error(`HTTP ${!resCargos.ok ? resCargos.status : resDeudas.status}`);
+                }
+                cargosGlobales = await resCargos.json();
+                deudasGlobales = await resDeudas.json();
 
+                actualizarFiltroEstudianteCargos();
                 actualizarMetricasTesoreria();
                 renderizarCargos();
                 renderizarDeudas();
@@ -2669,12 +2874,16 @@
 
         function renderizarCargos() {
             const tbody = document.getElementById('tesCargosBody');
-            const lista = cargoFiltroActual === 'TODOS'
-                ? cargosGlobales
-                : cargosGlobales.filter(c => c.estado === cargoFiltroActual);
+            const lista = cargosGlobales.filter(c => {
+                const coincideEstado = cargoFiltroActual === 'TODOS' || c.estado === cargoFiltroActual;
+                return coincideEstado && coincideFiltroEstudiante(c.idEstudiante);
+            });
 
             if (lista.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted small">No hay cargos para el filtro seleccionado.</td></tr>';
+                const mensaje = cargoEstudianteFiltro
+                    ? 'No hay cargos para este estudiante y filtro.'
+                    : 'Selecciona un estudiante o “Todos los estudiantes” para ver los cargos.';
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted small">${mensaje}</td></tr>`;
                 return;
             }
 
@@ -2707,12 +2916,16 @@
 
         function renderizarDeudas() {
             const tbody = document.getElementById('tesDeudasBody');
-            if (deudasGlobales.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-muted small">Sin deudas registradas.</td></tr>';
+            const lista = deudasGlobales.filter(d => coincideFiltroEstudiante(d.idEstudiante));
+            if (lista.length === 0) {
+                const mensaje = cargoEstudianteFiltro
+                    ? 'Sin deudas para este estudiante.'
+                    : 'Selecciona un estudiante o “Todos los estudiantes” para ver las deudas.';
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted small">${mensaje}</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = deudasGlobales.map(d => {
+            tbody.innerHTML = lista.map(d => {
                 const est = estudiantesMap[d.idEstudiante];
                 const nom = est ? `<div class="fw-semibold small">${est.apellidos}, ${est.nombres}</div>`
                     : `<small class="font-monospace text-muted">${(d.idEstudiante || '').substring(0, 14)}...</small>`;
@@ -2825,7 +3038,8 @@
                 if (resAulas.ok) {
                     estPortalAulas = await resAulas.json();
                     const selAula = document.getElementById('estPortalAula');
-                    selAula.innerHTML = estPortalAulas.map(a =>
+                    selAula.innerHTML = '<option value="" selected disabled>Selecciona grado y sección</option>' +
+                        estPortalAulas.map(a =>
                         `<option value="${a.idAula}">${a.grado} - Sección "${a.seccion}" (${a.vacantes} vacante${a.vacantes === 1 ? '' : 's'})</option>`
                     ).join('');
                     onCambioAulaEstudiante(selAula.value);
@@ -3076,6 +3290,10 @@
             e.preventDefault();
             const idEst = sessionStorage.getItem('jwt_id_estudiante');
             const idAula = document.getElementById('estPortalAula').value;
+            if (!idAula) {
+                mostrarAlertaPortalEstudiante('Selecciona el grado y la sección donde deseas matricularte.', 'warning');
+                return;
+            }
             const [concepto, montoStr] = document.getElementById('estPortalTarifa').value.split('|');
             const monto = parseFloat(montoStr || '300');
             const enColaEspera = document.getElementById('estPortalChkEspera').checked;
@@ -3118,7 +3336,10 @@
                     }
                 } else {
                     const cod = data.codigo ? `[${data.codigo}] ` : '';
-                    mostrarAlertaPortalEstudiante(`<strong>No se pudo procesar (${res.status}):</strong> ${cod}${data.mensaje || data.error}`, 'danger');
+                    if (res.status === 409) {
+                        await cargarPortalEstudiante();
+                    }
+                    mostrarAlertaPortalEstudiante(`<strong>No se pudo procesar (${res.status}):</strong> ${cod}${data.mensaje || data.message || data.error || 'Verifica los datos e intenta nuevamente.'}`, 'danger');
                 }
             } catch (err) {
                 mostrarAlertaPortalEstudiante('Error de conexión con el sistema: ' + err.message, 'danger');
