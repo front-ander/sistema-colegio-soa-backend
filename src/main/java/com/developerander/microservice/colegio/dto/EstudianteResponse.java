@@ -12,4 +12,5 @@ public class EstudianteResponse {
     private String dni;
     private String nombres;
     private String apellidos;
+    private ApoderadoResponse apoderado;
 }

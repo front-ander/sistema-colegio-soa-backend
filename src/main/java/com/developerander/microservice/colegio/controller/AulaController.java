@@ -25,6 +25,6 @@ public class AulaController {
     @Operation(summary = "Listar todas las aulas con vacantes disponibles")
     @GetMapping
     public ResponseEntity<List<Aula>> listarAulas() {
-        return ResponseEntity.ok(aulaRepository.findAll());
+        return ResponseEntity.ok(aulaRepository.findAllByOrderByPeriodoAscGradoAscSeccionAsc());
     }
 }

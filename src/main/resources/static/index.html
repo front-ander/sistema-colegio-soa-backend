@@ -272,11 +272,11 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta informativa discreta de Campaña Matrícula 2026 -->
+                <!-- Tarjeta informativa de campaña de matrícula -->
                 <div class="rounded p-3 d-flex align-items-center gap-3" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);">
-                    <img src="/img/matricula-2026.jpeg" alt="Campaña Matrícula 2026" class="rounded flex-shrink-0 shadow-sm" style="width: 68px; height: 68px; object-fit: cover;">
+                    <img src="/img/matricula-2026.jpeg" alt="Campaña de matrícula" class="rounded flex-shrink-0 shadow-sm" style="width: 68px; height: 68px; object-fit: cover;">
                     <div>
-                        <div class="fw-semibold text-white">Campaña Matrícula 2026</div>
+                        <div class="fw-semibold text-white">Campaña de matrícula</div>
                         <div class="small text-white-50">Gestión de vacantes, alumnos y tesorería en línea.</div>
                     </div>
                 </div>
@@ -405,7 +405,7 @@
                     </li>
                 </ul>
                 <div class="small text-muted py-2">
-                    <i class="bi bi-calendar3"></i> Año Lectivo 2026
+                    <i class="bi bi-calendar3"></i> Año Lectivo 2027
                 </div>
             </div>
         </div>
@@ -533,12 +533,12 @@
                                                 class="text-danger">*</span></label>
                                         <select class="form-select form-select-sm mb-1" id="selectTarifaPreset"
                                             onchange="seleccionarTarifa(this.value)">
-                                            <option value="Matrícula Regular 2026|300.00|0">Matrícula Regular 2026 — S/.
+                                            <option value="Matrícula Regular 2027|300.00|0">Matrícula Regular 2027 — S/.
                                                 300.00</option>
-                                            <option value="Ratificación de Matrícula 2026|250.00|0">Ratificación de
-                                                Matrícula 2026 — S/. 250.00</option>
-                                            <option value="Matrícula por Traslado 2026|350.00|0">Matrícula por Traslado
-                                                2026 — S/. 350.00</option>
+                                            <option value="Ratificación de Matrícula 2027|250.00|0">Ratificación de
+                                                Matrícula 2027 — S/. 250.00</option>
+                                            <option value="Matrícula por Traslado 2027|350.00|0">Matrícula por Traslado
+                                                2027 — S/. 350.00</option>
                                             <option value="Matrícula Exonerada / Beca|0.00|1">Matrícula Exonerada / Beca
                                                 — S/. 0.00</option>
                                             <option value="CUSTOM">-- Personalizar concepto y monto --</option>
@@ -546,7 +546,7 @@
                                         <div class="row g-1 mb-1">
                                             <div class="col-8">
                                                 <input type="text" class="form-control form-control-sm"
-                                                    id="txtConceptoMatricula" value="Matrícula Regular 2026"
+                                                    id="txtConceptoMatricula" value="Matrícula Regular 2027"
                                                     placeholder="Concepto" required>
                                             </div>
                                             <div class="col-4">
@@ -573,16 +573,15 @@
                                                 class="text-danger">*</span></label>
                                         <select class="form-select form-select-sm mb-1" id="selectAulaPreset"
                                             onchange="seleccionarAula(this.value)">
-                                            <option value="550e8400-e29b-41d4-a716-446655440013">5to Primaria - Sección
-                                                "A" (10 vacantes)</option>
-                                            <option value="550e8400-e29b-41d4-a716-446655440011">3ro Primaria - Sección
-                                                "A" (1 vacante - Concurrencia)</option>
-                                            <option value="550e8400-e29b-41d4-a716-446655440012">4to Primaria - Sección
-                                                "B" (0 vacantes - RN-02)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440011">1ro Secundaria - Sección "A" (30 vacantes)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440012">2do Secundaria - Sección "A" (28 vacantes)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440014">3ro Secundaria - Sección "A" (25 vacantes)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440013">4to Secundaria - Sección "A" (7 vacantes)</option>
+                                            <option value="550e8400-e29b-41d4-a716-446655440015">5to Secundaria - Sección "A" (1 vacante - prueba de cola)</option>
                                         </select>
                                         <input type="text"
                                             class="form-control form-control-sm font-monospace text-muted"
-                                            id="txtIdAula" value="550e8400-e29b-41d4-a716-446655440013" required>
+                                            id="txtIdAula" value="550e8400-e29b-41d4-a716-446655440011" required>
                                         <div id="boxColaEspera"
                                             class="alert alert-info py-2 px-2 mt-2 mb-0 small d-none">
                                             <div class="fw-semibold mb-1"><i class="bi bi-hourglass"></i> Aula sin
@@ -1030,6 +1029,19 @@
                                             <input type="email" id="apodCorreo" class="form-control form-control-sm"
                                                 maxlength="120" placeholder="Correo electrónico (Ej: padre@gmail.com)">
                                         </div>
+                                        <div id="estEditarApoderadoBox" class="p-2 bg-light border rounded d-none mt-2">
+                                            <div class="small text-muted mb-2">
+                                                Correo actual del apoderado seleccionado. Al guardarlo se actualizará para sus estudiantes asociados.
+                                            </div>
+                                            <div class="input-group input-group-sm">
+                                                <input type="email" id="apodCorreoExistente" class="form-control"
+                                                    maxlength="120" aria-label="Correo actual del apoderado">
+                                                <button type="button" class="btn btn-outline-primary"
+                                                    onclick="actualizarCorreoApoderadoSeleccionado()">
+                                                    Guardar correo
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
 
                                     <div class="d-grid gap-2">
@@ -1271,8 +1283,8 @@
             <div class="alert alert-secondary py-2 px-3 d-flex flex-wrap justify-content-between align-items-center mb-4 small" role="alert">
                 <div class="d-flex align-items-center gap-2">
                     <img src="/img/escudo.jpeg" alt="Escudo" class="rounded-circle bg-white" style="width:24px;height:24px;object-fit:cover;">
-                    <strong>Mi Portal del Estudiante · Año Lectivo 2026:</strong>
-                    <span class="text-muted">Autogestión de matrícula, pagos por QR bancario y estado financiero.</span>
+                    <strong id="estPortalAnioLectivoTitulo">Mi Portal del Estudiante · Año Lectivo 2027:</strong>
+                    <span class="text-muted">Autogestión de matrícula, pagos demo por QR y estado financiero.</span>
                 </div>
                 <div class="mt-1 mt-md-0 d-flex gap-2 align-items-center">
                     <span class="badge bg-success"><i class="bi bi-shield-check"></i> JWT Activo</span>
@@ -1311,7 +1323,7 @@
                         <div class="card-body">
                             <div class="text-muted small text-uppercase fw-semibold mb-1">Estado Académico</div>
                             <h5 class="fw-bold mb-1" id="estPortalEstadoAcad">Sin matrícula registrada</h5>
-                            <div class="small text-muted" id="estPortalDetalleAcad">Solicita tu matrícula 2026 desde el formulario.</div>
+                            <div class="small text-muted" id="estPortalDetalleAcad">Solicita tu matrícula 2027 desde el formulario.</div>
                         </div>
                     </div>
                 </div>
@@ -1331,10 +1343,13 @@
                 <div class="col-lg-5">
                     <div class="card">
                         <div class="card-header card-header-custom d-flex justify-content-between align-items-center" style="background-color:#1a365d; color:#fff;">
-                            <span><i class="bi bi-qr-code-scan me-1"></i> Solicitar Matrícula 2026</span>
-                            <span class="badge bg-light text-dark">Pago QR</span>
+                            <span id="estPortalTituloMatricula"><i class="bi bi-qr-code-scan me-1"></i> Solicitar Matrícula 2027</span>
+                            <span class="badge bg-light text-dark">Pago demo QR</span>
                         </div>
                         <div class="card-body">
+                            <div id="estPortalMatriculaActivaAlert" class="alert alert-info small d-none">
+                                Ya tienes una matrícula activa para este año lectivo.
+                            </div>
                             <form id="formMatriculaEstudiante" onsubmit="solicitarMatriculaEstudiante(event)">
                                 <div class="mb-3">
                                     <label class="form-label small fw-bold">Grado y Sección <span class="text-danger">*</span></label>
@@ -1353,7 +1368,7 @@
                                 <div class="mb-3">
                                     <label class="form-label small fw-bold">Concepto de Pago <span class="text-danger">*</span></label>
                                     <select id="estPortalTarifa" class="form-select form-select-sm" required></select>
-                                    <div class="form-text small">Al confirmar se generará tu código QR bancario por el monto exacto.</div>
+                                    <div class="form-text small">Se generará un QR de demostración. No procesa pagos bancarios.</div>
                                 </div>
 
                                 <div class="d-grid">
@@ -1426,7 +1441,7 @@
         </div>
     </div>
 
-    <!-- MODAL DE PAGO POR QR BANCARIO (YAPE / PLIN / TRANSFERENCIA) -->
+    <!-- MODAL DE PAGO QR LOCAL DE DEMOSTRACIÓN -->
     <div class="modal fade" id="modalPagoQR" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg">
@@ -1434,25 +1449,19 @@
                     <div class="d-flex align-items-center gap-2">
                         <img src="/img/escudo.jpeg" alt="Escudo" class="rounded-circle bg-white p-1" style="width:32px;height:32px;object-fit:cover;">
                         <div>
-                            <h6 class="modal-title fw-bold mb-0">Pago con QR Bancario</h6>
-                            <small class="text-white-50">I.E.P. Señor de los Milagros · Tesorería en Línea</small>
+                            <h6 class="modal-title fw-bold mb-0">Pago local de demostración</h6>
+                            <small class="text-white-50">I.E.P. Señor de los Milagros · Sin conexión bancaria</small>
                         </div>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body text-center p-4">
-                    <div class="d-flex justify-content-center gap-2 mb-3">
-                        <span class="badge rounded-pill px-3 py-1" style="background:#742284;">Yape</span>
-                        <span class="badge rounded-pill px-3 py-1" style="background:#00b1ea;">Plin</span>
-                        <span class="badge rounded-pill px-3 py-1 bg-dark">Transferencia Interbancaria</span>
-                    </div>
-
                     <div class="p-3 bg-light border rounded-3 d-inline-block mb-3 shadow-sm">
-                        <div id="qrSvgContainer"></div>
+                        <div id="qrImageContainer"></div>
                     </div>
 
                     <h3 class="fw-bold text-primary mb-1" id="qrMontoTexto">S/. 0.00</h3>
-                    <div class="fw-semibold small text-dark" id="qrConceptoTexto">Matrícula 2026</div>
+                    <div class="fw-semibold small text-dark" id="qrConceptoTexto">Matrícula 2027</div>
                     <div class="small text-muted mb-2" id="qrEstudianteTexto">—</div>
                     <div class="small text-muted mb-3">
                         Operación / Cargo: <code id="qrCargoIdTexto">—</code>
@@ -1460,12 +1469,16 @@
 
                     <div class="alert alert-warning small py-2 text-start mb-3">
                         <i class="bi bi-info-circle me-1"></i>
-                        Si cierras esta ventana sin confirmar, tu matrícula quedará en estado <strong>PENDIENTE_PAGO</strong> para pagarla más tarde.
+                        Al abrir el enlace del QR se registra el pago solo en esta base local. No se realiza ningún cobro bancario; el enlace vence en 5 minutos.
                     </div>
 
                     <div class="d-grid gap-2">
+                        <video id="qrScannerVideo" class="d-none w-100 rounded border mb-2" playsinline></video>
+                        <button type="button" id="btnEscanearQR" class="btn btn-outline-primary" onclick="iniciarEscaneoQR()">
+                            <i class="bi bi-camera"></i> Escanear con cámara
+                        </button>
                         <button type="button" id="btnConfirmarPagoQR" class="btn btn-success py-2 fw-semibold" onclick="confirmarPagoQR()">
-                            <i class="bi bi-qr-code-scan"></i> Simular Escaneo y Confirmar Pago Bancario
+                            <i class="bi bi-check-circle"></i> Simular pago local
                         </button>
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">
                             Cerrar y pagar después
@@ -1490,12 +1503,12 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
     <!-- LÓGICA JAVASCRIPT CONECTADA A AUTH-SERVICE (8085) + MATRICULA-SERVICE (8080) -->
     <script>
         const AUTH_URL = 'http://localhost:8085/api/v1/auth/login';
         const AUTH_REGISTRO_URL   = 'http://localhost:8085/api/v1/auth/registro-estudiante';
         const ENDPOINT_MATRICULAS = '/api/v1/matriculas';
+        let ANIO_LECTIVO_ACTUAL = 2027;
         const ENDPOINT_AULAS = '/api/v1/aulas';
         const TESORERIA_URL = 'http://localhost:8081/api/v1';
         const ALUMNOS_URL = 'http://localhost:8082/api/v1/estudiantes';
@@ -1517,6 +1530,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('txtFechaMatricula').value = new Date().toISOString().split('T')[0];
             iniciarCarruselPeek();
+            document.getElementById('modalPagoQR').addEventListener('hidden.bs.modal', () => {
+                detenerEscaneoQR();
+                detenerSeguimientoPagoQR();
+            });
             verificarSesion();
         });
 
@@ -1586,6 +1603,18 @@
             }
         }
 
+        async function leerRespuestaAuth(res) {
+            const body = await res.text();
+            if (!body.trim()) {
+                throw new Error(`auth-service respondió HTTP ${res.status} sin contenido.`);
+            }
+            try {
+                return JSON.parse(body);
+            } catch {
+                throw new Error(`auth-service respondió HTTP ${res.status} con una respuesta no válida.`);
+            }
+        }
+
         async function iniciarSesion(e) {
             e.preventDefault();
             const btn = document.getElementById('btnLogin');
@@ -1606,7 +1635,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const data = await res.json();
+                const data = await leerRespuestaAuth(res);
 
                 if (res.ok && data.token) {
                     sessionStorage.setItem('jwt_token', data.token);
@@ -1620,7 +1649,7 @@
                     alerta.classList.remove('d-none');
                 }
             } catch (err) {
-                alerta.innerText = 'No se pudo conectar con auth-service (puerto 8085). Asegúrate de haberlo levantado.';
+                alerta.innerText = err.message;
                 alerta.classList.remove('d-none');
             } finally {
                 btn.disabled = false;
@@ -1654,7 +1683,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const data = await res.json();
+                const data = await leerRespuestaAuth(res);
                 if (res.ok && data.token) {
                     sessionStorage.setItem('jwt_token', data.token);
                     sessionStorage.setItem('jwt_rol', data.rol);
@@ -1666,7 +1695,7 @@
                     alerta.classList.remove('d-none');
                 }
             } catch (err) {
-                alerta.innerText = 'No se pudo conectar con auth-service (8085): ' + err.message;
+                alerta.innerText = err.message;
                 alerta.classList.remove('d-none');
             } finally {
                 btn.disabled = false;
@@ -1709,6 +1738,11 @@
                 ...extra,
                 ...(token ? { 'Authorization': `Bearer ${token}` } : {})
             };
+        }
+
+        function fechaLocalISO() {
+            const hoy = new Date();
+            return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
         }
 
         // 1. CARGAR LISTADO DE MATRÍCULAS (GET /api/v1/matriculas)
@@ -1988,7 +2022,7 @@
         function seleccionarAula(val) {
             document.getElementById('txtIdAula').value = val;
             const aula = aulasGlobales.find(a => a.idAula === val);
-            const sinVacantes = aula ? aula.vacantes <= 0 : (val === '550e8400-e29b-41d4-a716-446655440012');
+            const sinVacantes = aula ? aula.vacantes <= 0 : false;
             document.getElementById('boxColaEspera').classList.toggle('d-none', !sinVacantes);
             if (!sinVacantes) document.getElementById('chkColaEspera').checked = false;
         }
@@ -2030,7 +2064,7 @@
         }
 
         async function promoverMatricula(idMatricula) {
-            const concepto = document.getElementById('txtConceptoMatricula').value.trim() || 'Matrícula Regular 2026';
+            const concepto = document.getElementById('txtConceptoMatricula').value.trim() || 'Matrícula Regular 2027';
             const monto = parseFloat(document.getElementById('txtMontoMatricula').value || '300');
             if (!confirm(`¿Promover matrícula del Lobby de Espera usando "${concepto}" (S/. ${monto.toFixed(2)})?`)) return;
 
@@ -2321,9 +2355,62 @@
             const box = document.getElementById('estNuevoApoderadoBox');
             const esNuevo = val === 'NUEVO';
             box.classList.toggle('d-none', !esNuevo);
+            const apoderado = apoderadosGlobales.find(a => a.idApoderado === val);
+            const editBox = document.getElementById('estEditarApoderadoBox');
+            editBox.classList.toggle('d-none', esNuevo || !apoderado);
+            if (apoderado) {
+                document.getElementById('apodCorreoExistente').value = apoderado.correo || '';
+            }
             ['apodDni', 'apodNombres', 'apodApellidos', 'apodCelular', 'apodCorreo'].forEach(id => {
                 document.getElementById(id).required = esNuevo;
             });
+        }
+
+        async function actualizarCorreoApoderadoSeleccionado() {
+            const idApoderado = document.getElementById('estSelectApoderado').value;
+            const apoderado = apoderadosGlobales.find(a => a.idApoderado === idApoderado);
+            const correoInput = document.getElementById('apodCorreoExistente');
+            const boton = document.querySelector('#estEditarApoderadoBox button');
+            if (!apoderado) {
+                mostrarAlertaEstudiantes('Selecciona un apoderado existente para actualizar su correo.', 'warning');
+                return;
+            }
+            if (!correoInput.checkValidity() || !correoInput.value.trim()) {
+                correoInput.reportValidity();
+                return;
+            }
+
+            boton.disabled = true;
+            try {
+                const res = await fetch(`${APODERADOS_URL}/${encodeURIComponent(idApoderado)}`, {
+                    method: 'PUT',
+                    headers: authHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify({
+                        dni: apoderado.dni,
+                        nombres: apoderado.nombres,
+                        apellidos: apoderado.apellidos,
+                        celular: apoderado.celular,
+                        correo: correoInput.value.trim()
+                    })
+                });
+                if (res.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    mostrarAlertaEstudiantes(data.mensaje || data.error || 'No se pudo actualizar el correo del apoderado.', 'danger');
+                    return;
+                }
+
+                mostrarAlertaEstudiantes('Correo del apoderado actualizado. Se usará en las próximas notificaciones de pago.', 'success');
+                await cargarApoderados();
+            } catch (error) {
+                mostrarAlertaEstudiantes('Error al actualizar el apoderado en alumnos-service (8082): ' + error.message, 'danger');
+            } finally {
+                boton.disabled = false;
+            }
         }
 
         async function guardarEstudiante(e) {
@@ -2703,6 +2790,7 @@
         // ══════════════════════════════════════════════════════════
         let qrCargoActualId = null;
         let qrModalInstance = null;
+        let qrPagoSeguimientoTimer = null;
         let estPortalAulas = [];
         let estPortalCargos = [];
 
@@ -2718,10 +2806,22 @@
 
             // 1. Cargar aulas y tarifas para el formulario de autogestión
             try {
-                const [resAulas, resTarifas] = await Promise.all([
+                const [resAulas, resTarifas, resConfiguracion] = await Promise.all([
                     fetch(ENDPOINT_AULAS, { headers: authHeaders() }),
-                    fetch(`${TESORERIA_URL}/tarifas`, { headers: authHeaders() })
+                    fetch(`${TESORERIA_URL}/tarifas`, { headers: authHeaders() }),
+                    fetch(`${ENDPOINT_MATRICULAS}/configuracion`, { headers: authHeaders() })
                 ]);
+                if (resConfiguracion.ok) {
+                    const configuracion = await resConfiguracion.json();
+                    const anio = Number(configuracion.anioLectivo);
+                    if (Number.isInteger(anio) && anio > 0) {
+                        ANIO_LECTIVO_ACTUAL = anio;
+                        document.getElementById('estPortalAnioLectivoTitulo').innerText =
+                            `Mi Portal del Estudiante · Año Lectivo ${anio}:`;
+                        document.getElementById('estPortalTituloMatricula').innerHTML =
+                            `<i class="bi bi-qr-code-scan me-1"></i> Solicitar Matrícula ${anio}`;
+                    }
+                }
                 if (resAulas.ok) {
                     estPortalAulas = await resAulas.json();
                     const selAula = document.getElementById('estPortalAula');
@@ -2736,7 +2836,10 @@
                         `<option value="${t.concepto}|${Number(t.monto).toFixed(2)}">${t.concepto} — S/. ${Number(t.monto).toFixed(2)}</option>`
                     ).join('');
                 }
-            } catch (e) { /* fallback silencioso */ }
+            } catch (e) {
+                console.error('No se pudieron cargar aulas y tarifas para el portal.', e);
+                mostrarAlertaPortalEstudiante('No se pudieron cargar las aulas o tarifas. Intenta actualizar el portal.', 'danger');
+            }
 
             // 2. Cargar datos personales desde alumnos-service (8082)
             try {
@@ -2750,7 +2853,9 @@
                         ? `Apoderado: ${est.apoderado.apellidos}, ${est.apoderado.nombres} (${est.parentesco})`
                         : `Parentesco: ${est.parentesco || '—'}`;
                 }
-            } catch (e) { /* alumnos-service opcional */ }
+            } catch (e) {
+                console.error('No se pudieron cargar los datos personales del estudiante.', e);
+            }
 
             // 3. Cargar matrículas, cargos y deudas del estudiante
             try {
@@ -2763,6 +2868,9 @@
                 if (corr) document.getElementById('txtCorrEstudiante').innerText = 'X-Correlation-ID: ' + corr;
 
                 if (resMat.status === 401) { cerrarSesion(); return; }
+                if (!resMat.ok || !resCargos.ok || !resDeudas.ok) {
+                    throw new Error('No se pudieron consultar matrículas, cargos o deudas. Verifica los servicios y vuelve a actualizar.');
+                }
 
                 const misMats = resMat.ok ? await resMat.json() : [];
                 estPortalCargos = resCargos.ok ? await resCargos.json() : [];
@@ -2770,7 +2878,7 @@
 
                 renderizarPortalEstado(misMats, estPortalCargos, misDeudas);
                 renderizarPortalMatriculas(misMats);
-                renderizarPortalPagos(estPortalCargos, misDeudas);
+                renderizarPortalPagos(estPortalCargos, misDeudas, misMats);
             } catch (err) {
                 mostrarAlertaPortalEstudiante('Error cargando tu información: ' + err.message, 'danger');
             }
@@ -2784,14 +2892,15 @@
         }
 
         function renderizarPortalEstado(mats, cargos, deudas) {
-            const reg = mats.find(m => m.estado === 'REGISTRADA');
-            const pend = mats.find(m => m.estado === 'PENDIENTE_PAGO');
-            const esp = mats.find(m => m.estado === 'EN_ESPERA');
+            const matsAnioActual = mats.filter(m => obtenerAnioLectivo(m) === ANIO_LECTIVO_ACTUAL);
+            const reg = matsAnioActual.find(m => m.estado === 'REGISTRADA');
+            const pend = matsAnioActual.find(m => m.estado === 'PENDIENTE_PAGO');
+            const esp = matsAnioActual.find(m => m.estado === 'EN_ESPERA');
 
             const elAcad = document.getElementById('estPortalEstadoAcad');
             const detAcad = document.getElementById('estPortalDetalleAcad');
             if (reg) {
-                elAcad.innerHTML = '<span class="text-success">Matriculado (2026)</span>';
+                elAcad.innerHTML = `<span class="text-success">Matriculado (${ANIO_LECTIVO_ACTUAL})</span>`;
                 const aula = estPortalAulas.find(a => a.idAula === reg.idAula);
                 detAcad.innerText = aula ? `${aula.grado} - Sección "${aula.seccion}"` : 'Matrícula confirmada';
             } else if (pend) {
@@ -2802,11 +2911,13 @@
                 detAcad.innerText = 'En cola por disponibilidad de vacante.';
             } else {
                 elAcad.innerHTML = '<span class="text-secondary">Sin matrícula activa</span>';
-                detAcad.innerText = 'Selecciona un grado y solicita tu matrícula 2026.';
+                detAcad.innerText = `Selecciona un grado y solicita tu matrícula ${ANIO_LECTIVO_ACTUAL}.`;
             }
 
-            const deudasVencidas = deudas.filter(d => d.deudaVencida && !d.pagada);
+            const hoy = fechaLocalISO();
+            const deudasVencidas = deudas.filter(d => !d.pagada && (d.deudaVencida || d.fechaVencimiento < hoy));
             const cargosPendientes = cargos.filter(c => c.estado === 'PENDIENTE');
+            const cargosVencidos = cargosPendientes.filter(c => c.fechaVencimiento && c.fechaVencimiento < hoy);
 
             const alertDeuda = document.getElementById('estPortalDeudaAlert');
             if (deudasVencidas.length > 0) {
@@ -2823,10 +2934,14 @@
             if (deudasVencidas.length > 0) {
                 elFin.innerHTML = '<span class="text-danger">Deuda Vencida (RN-01)</span>';
                 detFin.innerText = 'Matrícula bloqueada hasta regularizar.';
+            } else if (cargosVencidos.length > 0) {
+                const totalVencido = cargosVencidos.reduce((s, c) => s + Number(c.monto || 0), 0).toFixed(2);
+                elFin.innerHTML = `<span class="text-danger">S/. ${totalVencido} vencidos</span>`;
+                detFin.innerText = `${cargosVencidos.length} cargo(s) vencido(s), visible(s) en tu historial.`;
             } else if (cargosPendientes.length > 0) {
                 const totalC = cargosPendientes.reduce((s, c) => s + Number(c.monto || 0), 0).toFixed(2);
                 elFin.innerHTML = `<span class="text-warning">S/. ${totalC} por pagar</span>`;
-                detFin.innerText = `${cargosPendientes.length} cargo(s) pendiente(s) de pago QR.`;
+                detFin.innerText = `${cargosPendientes.length} cargo(s) pendiente(s); el historial muestra también pagos y cancelaciones.`;
             } else {
                 elFin.innerHTML = '<span class="text-success">Al día</span>';
                 detFin.innerText = 'Sin deudas ni cargos pendientes.';
@@ -2835,6 +2950,23 @@
 
         function renderizarPortalMatriculas(mats) {
             const tbody = document.getElementById('estPortalMatriculasBody');
+            const anioLectivo = ANIO_LECTIVO_ACTUAL;
+            const estadosActivos = ['REGISTRADA', 'PENDIENTE_PAGO', 'EN_ESPERA'];
+            const matriculaActiva = mats.find(m =>
+                obtenerAnioLectivo(m) === anioLectivo
+                && estadosActivos.includes(m.estado)
+            );
+            const formulario = document.getElementById('formMatriculaEstudiante');
+            const alertaActiva = document.getElementById('estPortalMatriculaActivaAlert');
+            formulario.classList.toggle('d-none', Boolean(matriculaActiva));
+            alertaActiva.classList.toggle('d-none', !matriculaActiva);
+            if (matriculaActiva) {
+                const aula = estPortalAulas.find(a => a.idAula === matriculaActiva.idAula);
+                const grado = aula ? `${aula.grado} - Sección "${aula.seccion}"` : 'un grado';
+                alertaActiva.innerText =
+                    `Ya tienes una matrícula o solicitud activa para ${anioLectivo} (${grado}). No puedes solicitar otra; continúa desde la fila correspondiente en “Mis Solicitudes y Matrículas”.`;
+            }
+
             if (mats.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="4" class="text-center py-3 text-muted small">Aún no tienes solicitudes de matrícula.</td></tr>';
                 return;
@@ -2852,8 +2984,8 @@
 
                 const cargo = estPortalCargos.find(c => c.idCargo === m.idCargo);
                 const btnPagar = m.estado === 'PENDIENTE_PAGO'
-                    ? `<button class="btn btn-sm btn-success py-0 px-2" onclick="abrirModalQR('${m.idCargo}', '${cargo ? cargo.concepto : 'Matrícula 2026'}', '${cargo ? cargo.monto : '300.00'}')">
-                           <i class="bi bi-qr-code"></i> Pagar QR
+                    ? `<button class="btn btn-sm btn-success py-0 px-2" onclick="abrirModalQR('${m.idCargo}', '${cargo ? cargo.concepto : 'Matrícula 2027'}', '${cargo ? cargo.monto : '300.00'}')">
+                           <i class="bi bi-qr-code"></i> Pagar demo
                        </button>`
                     : '<span class="text-muted small">—</span>';
 
@@ -2867,38 +2999,64 @@
             }).join('');
         }
 
-        function renderizarPortalPagos(cargos, deudas) {
+        function obtenerAnioLectivo(matricula) {
+            const anio = Number(matricula.anioLectivo || String(matricula.fechaMatricula || '').slice(0, 4));
+            return Number.isInteger(anio) && anio > 0 ? anio : null;
+        }
+
+        function renderizarPortalPagos(cargos, deudas, matriculas) {
             const tbody = document.getElementById('estPortalPagosBody');
             if (cargos.length === 0 && deudas.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted small">No registras cargos ni deudas.</td></tr>';
                 return;
             }
 
+            const cargosMatriculaPendiente = new Set(
+                matriculas
+                    .filter(m => m.estado === 'PENDIENTE_PAGO')
+                    .map(m => String(m.idCargo))
+            );
             const filasCargos = cargos.map(c => {
+                const cargoVencido = c.estado === 'PENDIENTE' && c.fechaVencimiento
+                    && c.fechaVencimiento < fechaLocalISO();
                 const badge = c.estado === 'PAGADO'
                     ? '<span class="badge bg-success-subtle text-success border">PAGADO</span>'
+                    : cargoVencido
+                        ? '<span class="badge bg-danger-subtle text-danger border">VENCIDO</span>'
                     : c.estado === 'PENDIENTE'
                         ? '<span class="badge bg-warning-subtle text-dark border border-warning">PENDIENTE</span>'
-                        : '<span class="badge bg-secondary-subtle text-secondary border">ANULADO</span>';
+                        : '<span class="badge bg-secondary-subtle text-secondary border">CANCELADO</span>';
+                const esPension = c.tipoCargo === 'PENSION';
+                const matriculaPendiente = cargosMatriculaPendiente.has(String(c.idCargo));
+                const detalleCargo = esPension
+                    ? `Pensión ${c.anioLectivo || ''} · Cuota ${c.numeroCuota || ''}`
+                    : matriculaPendiente
+                        ? 'Cargo de matrícula · solicitud pendiente'
+                        : 'Cargo de matrícula sin solicitud pendiente';
+                const puedePagar = c.estado === 'PENDIENTE' && (esPension || matriculaPendiente);
                 return `
                     <tr>
-                        <td><div class="small fw-semibold">${c.concepto}</div><small class="text-muted">Cargo de Matrícula</small></td>
+                        <td><div class="small fw-semibold">${c.concepto}</div><small class="text-muted">${detalleCargo}</small></td>
                         <td class="fw-semibold small">S/. ${Number(c.monto).toFixed(2)}</td>
                         <td class="small">${c.fechaVencimiento || '—'}</td>
                         <td class="text-center">${badge}</td>
                         <td class="text-center">
-                            ${c.estado === 'PENDIENTE' ? `
+                            ${puedePagar ? `
                                 <button class="btn btn-sm btn-primary py-0 px-2" onclick="abrirModalQR('${c.idCargo}', '${c.concepto}', '${c.monto}')">
-                                    <i class="bi bi-qr-code"></i> Pagar QR
-                                </button>` : '<span class="text-muted small">—</span>'}
+                                    <i class="bi bi-qr-code"></i> Pagar demo
+                                </button>` : c.estado === 'PENDIENTE'
+                                    ? '<span class="text-muted small">Sin matrícula pendiente</span>'
+                                    : '<span class="text-muted small">—</span>'}
                         </td>
                     </tr>`;
             }).join('');
 
             const filasDeudas = deudas.map(d => {
+                const deudaVencida = !d.pagada && (d.deudaVencida
+                    || (d.fechaVencimiento && d.fechaVencimiento < fechaLocalISO()));
                 const badge = d.pagada
                     ? '<span class="badge bg-success-subtle text-success border">PAGADA</span>'
-                    : d.deudaVencida
+                    : deudaVencida
                         ? '<span class="badge bg-danger-subtle text-danger border">VENCIDA (RN-01)</span>'
                         : '<span class="badge bg-warning-subtle text-dark border">VIGENTE</span>';
                 return `
@@ -2930,6 +3088,7 @@
                 idEstudiante: idEst,
                 idCargo: 'c0000000-0000-0000-0000-000000000001',
                 idAula,
+                anioLectivo: ANIO_LECTIVO_ACTUAL,
                 fechaMatricula: new Date().toISOString().split('T')[0],
                 concepto,
                 monto,
@@ -2950,7 +3109,7 @@
                 if (res.status === 201) {
                     await cargarPortalEstudiante();
                     if (data.estado === 'PENDIENTE_PAGO') {
-                        mostrarAlertaPortalEstudiante('Solicitud registrada como <strong>PENDIENTE_PAGO</strong>. Completa el pago con tu QR bancario.', 'info');
+                        mostrarAlertaPortalEstudiante('Solicitud registrada como <strong>PENDIENTE_PAGO</strong>. Completa la simulación local con el QR de demostración.', 'info');
                         abrirModalQR(data.idCargo, concepto, monto);
                     } else if (data.estado === 'EN_ESPERA') {
                         mostrarAlertaPortalEstudiante('Te registraste en la <strong>Lista de Espera (EN_ESPERA)</strong> sin cobro hasta que se libere una vacante.', 'info');
@@ -2969,79 +3128,204 @@
             }
         }
 
+        let qrPayloadActual = '';
+        let qrObjectUrl = null;
+        let qrScannerStream = null;
+        let qrScannerFrame = null;
+
         function abrirModalQR(idCargo, concepto, monto) {
             qrCargoActualId = idCargo;
+            iniciarSeguimientoPagoQR(idCargo);
             document.getElementById('qrMontoTexto').innerText = 'S/. ' + Number(monto).toFixed(2);
-            document.getElementById('qrConceptoTexto').innerText = concepto || 'Matrícula 2026';
+            document.getElementById('qrConceptoTexto').innerText = concepto || 'Matrícula 2027';
             document.getElementById('qrEstudianteTexto').innerText = sessionStorage.getItem('jwt_nombre') || '';
             document.getElementById('qrCargoIdTexto').innerText = idCargo;
-            dibujarQrSvg(idCargo + '|' + monto);
+            qrPayloadActual = '';
+            cargarCodigoQr(idCargo);
 
             const modalEl = document.getElementById('modalPagoQR');
             if (!qrModalInstance) qrModalInstance = new bootstrap.Modal(modalEl);
             qrModalInstance.show();
         }
 
-        function dibujarQrSvg(seedText) {
-            const size = 21;
-            let hash = 2166136261;
-            for (let i = 0; i < seedText.length; i++) {
-                hash ^= seedText.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-            const isFinder = (r, c) =>
-                (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-            const finderCell = (r, c) => {
-                const lr = r >= size - 7 ? r - (size - 7) : r;
-                const lc = c >= size - 7 ? c - (size - 7) : c;
-                return lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
-            };
-
-            let rects = '';
-            for (let r = 0; r < size; r++) {
-                for (let c = 0; c < size; c++) {
-                    let dark = false;
-                    if (isFinder(r, c)) {
-                        dark = finderCell(r, c);
-                    } else {
-                        hash = Math.imul(hash ^ (r * 31 + c), 16777619);
-                        dark = (hash & 1) === 1;
-                    }
-                    if (dark) {
-                        rects += `<rect x="${c * 8}" y="${r * 8}" width="8" height="8" fill="#1a365d"/>`;
-                    }
+        function iniciarSeguimientoPagoQR(idCargo) {
+            detenerSeguimientoPagoQR();
+            let intentos = 0;
+            let consultaEnCurso = false;
+            qrPagoSeguimientoTimer = setInterval(async () => {
+                if (qrCargoActualId !== idCargo || intentos >= 100) {
+                    detenerSeguimientoPagoQR();
+                    return;
                 }
+                if (consultaEnCurso) return;
+                consultaEnCurso = true;
+                intentos++;
+
+                try {
+                    const idEstudiante = sessionStorage.getItem('jwt_id_estudiante');
+                    if (!idEstudiante) {
+                        detenerSeguimientoPagoQR();
+                        return;
+                    }
+                    const response = await fetch(
+                        `${TESORERIA_URL}/cargos?idEstudiante=${encodeURIComponent(idEstudiante)}`,
+                        { headers: authHeaders() }
+                    );
+                    if (response.status === 401) {
+                        detenerSeguimientoPagoQR();
+                        cerrarSesion();
+                        return;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`Tesorería respondió HTTP ${response.status}`);
+                    }
+
+                    const cargos = await response.json();
+                    const cargo = cargos.find(item => item.idCargo === idCargo);
+                    if (cargo && cargo.estado === 'PAGADO') {
+                        detenerSeguimientoPagoQR();
+                        await cargarPortalEstudiante();
+                        if (qrModalInstance) qrModalInstance.hide();
+                        mostrarAlertaPortalEstudiante(
+                            '<strong>¡Pago registrado desde el QR!</strong> El portal se actualizó automáticamente; no se realizó ningún cobro bancario.',
+                            'success'
+                        );
+                    }
+                } catch (error) {
+                    console.error('No se pudo consultar el estado del pago QR.', error);
+                } finally {
+                    consultaEnCurso = false;
+                }
+            }, 3000);
+        }
+
+        function detenerSeguimientoPagoQR() {
+            if (qrPagoSeguimientoTimer) {
+                clearInterval(qrPagoSeguimientoTimer);
+                qrPagoSeguimientoTimer = null;
             }
-            document.getElementById('qrSvgContainer').innerHTML =
-                `<svg width="168" height="168" viewBox="0 0 ${size * 8} ${size * 8}" xmlns="http://www.w3.org/2000/svg" style="background:#fff;padding:6px;">${rects}</svg>`;
+        }
+
+        async function cargarCodigoQr(idCargo) {
+            const container = document.getElementById('qrImageContainer');
+            container.innerHTML = '<span class="text-muted small">Generando código QR...</span>';
+            try {
+                const response = await fetch(`${TESORERIA_URL}/cargos/${idCargo}/qr-demo`, {
+                    headers: authHeaders()
+                });
+                if (response.status === 401) {
+                    cerrarSesion();
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(`Tesorería respondió HTTP ${response.status}`);
+                }
+
+                qrPayloadActual = response.headers.get('X-Demo-Payment-Url') || '';
+                if (!qrPayloadActual) {
+                    throw new Error('Tesorería no devolvió el enlace de pago del QR.');
+                }
+                const imagen = await response.blob();
+                if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+                qrObjectUrl = URL.createObjectURL(imagen);
+                const img = document.createElement('img');
+                img.src = qrObjectUrl;
+                img.alt = 'QR de pago de demostración local';
+                img.width = 240;
+                img.height = 240;
+                container.replaceChildren(img);
+            } catch (error) {
+                console.error('No se pudo cargar el QR de demostración.', error);
+                container.innerText = 'No se pudo generar el QR local. Intenta actualizar el cargo.';
+            }
+        }
+
+        async function iniciarEscaneoQR() {
+            if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) {
+                mostrarAlertaPortalEstudiante('Este navegador no permite escanear con cámara. Escanea el QR con la cámara del teléfono y abre el enlace para registrar el pago local.', 'warning');
+                return;
+            }
+
+            try {
+                const detector = new BarcodeDetector({ formats: ['qr_code'] });
+                qrScannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                const video = document.getElementById('qrScannerVideo');
+                video.srcObject = qrScannerStream;
+                video.classList.remove('d-none');
+                await video.play();
+
+                const escanear = async () => {
+                    if (!qrScannerStream) return;
+                    try {
+                        const codigos = await detector.detect(video);
+                        if (codigos.length > 0) {
+                            detenerEscaneoQR();
+                            if (codigos[0].rawValue !== qrPayloadActual) {
+                                mostrarAlertaPortalEstudiante('El QR escaneado no corresponde a este cargo.', 'danger');
+                                return;
+                            }
+                            window.location.assign(qrPayloadActual);
+                            return;
+                        }
+                        qrScannerFrame = requestAnimationFrame(escanear);
+                    } catch (error) {
+                        detenerEscaneoQR();
+                        mostrarAlertaPortalEstudiante('No se pudo leer el QR con la cámara: ' + error.message, 'danger');
+                    }
+                };
+                escanear();
+            } catch (error) {
+                detenerEscaneoQR();
+                mostrarAlertaPortalEstudiante('No se pudo iniciar la cámara: ' + error.message, 'danger');
+            }
+        }
+
+        function detenerEscaneoQR() {
+            if (qrScannerFrame) cancelAnimationFrame(qrScannerFrame);
+            qrScannerFrame = null;
+            if (qrScannerStream) {
+                qrScannerStream.getTracks().forEach(track => track.stop());
+                qrScannerStream = null;
+            }
+            const video = document.getElementById('qrScannerVideo');
+            if (video) {
+                video.srcObject = null;
+                video.classList.add('d-none');
+            }
+            if (qrObjectUrl) {
+                URL.revokeObjectURL(qrObjectUrl);
+                qrObjectUrl = null;
+                document.getElementById('qrImageContainer').innerHTML = '';
+            }
         }
 
         async function confirmarPagoQR() {
             if (!qrCargoActualId) return;
             const btn = document.getElementById('btnConfirmarPagoQR');
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Validando transferencia QR...';
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Registrando pago local...';
 
             try {
-                const res = await fetch(`${TESORERIA_URL}/cargos/${qrCargoActualId}/pagar`, {
-                    method: 'PATCH',
-                    headers: authHeaders()
+                const res = await fetch(`${TESORERIA_URL}/cargos/${qrCargoActualId}/pago-demo`, {
+                    method: 'POST',
+                    headers: authHeaders({ 'Content-Type': 'application/json' })
                 });
                 const corr = res.headers.get('X-Correlation-ID');
                 if (corr) document.getElementById('txtCorrEstudiante').innerText = 'X-Correlation-ID: ' + corr;
 
                 if (res.ok) {
                     if (qrModalInstance) qrModalInstance.hide();
-                    mostrarAlertaPortalEstudiante('<strong>¡Pago QR confirmado!</strong> Tu pago fue registrado en Tesorería y tu matrícula quedó <strong>REGISTRADA</strong>.', 'success');
+                    mostrarAlertaPortalEstudiante('<strong>¡Pago de demostración registrado!</strong> El cargo cambió localmente a pagado; no se realizó ningún cobro bancario.', 'success');
                     await cargarPortalEstudiante();
                 } else {
-                    alert('No se pudo confirmar el pago QR.');
+                    const data = await res.json().catch(() => ({}));
+                    mostrarAlertaPortalEstudiante(data.mensaje || 'No se pudo registrar el pago local.', 'danger');
                 }
             } catch (err) {
-                alert('Error al conectar con tesoreria-service (8081): ' + err.message);
+                mostrarAlertaPortalEstudiante('Error al conectar con tesoreria-service (8081): ' + err.message, 'danger');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-qr-code-scan"></i> Simular Escaneo y Confirmar Pago Bancario';
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Simular pago local';
             }
         }
 

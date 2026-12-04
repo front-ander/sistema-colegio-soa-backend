@@ -26,4 +26,9 @@ public interface MatriRepository extends JpaRepository<MatriEntity, UUID> {
 
     boolean existsByIdEstudianteAndIdAulaAndEstadoIn(UUID idEstudiante, UUID idAula, Collection<EstadoMatricula> estados);
 
+    boolean existsByIdEstudianteAndAnioLectivoAndEstadoIn(
+            UUID idEstudiante,
+            Integer anioLectivo,
+            Collection<EstadoMatricula> estados);
+
 }

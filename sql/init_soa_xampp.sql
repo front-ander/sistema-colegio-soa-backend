@@ -95,6 +95,10 @@ CREATE TABLE IF NOT EXISTS cargos (
     fecha_vencimiento DATE NOT NULL,
     estado ENUM('PENDIENTE', 'PAGADO', 'ANULADO_COMPENSACION') NOT NULL DEFAULT 'PENDIENTE',
     motivo_anulacion VARCHAR(255) NULL,
+    tipo_cargo VARCHAR(20) NULL,
+    anio_lectivo INT NULL,
+    numero_cuota INT NULL,
+    UNIQUE KEY uk_cargo_pension_anio_cuota (id_estudiante, tipo_cargo, anio_lectivo, numero_cuota),
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -131,15 +135,23 @@ CREATE TABLE IF NOT EXISTS matricula (
     id_cargo CHAR(36) NOT NULL,
     id_aula CHAR(36) NOT NULL,
     fecha_matricula DATE NOT NULL,
+    anio_lectivo INT NULL,
     estado ENUM('REGISTRADA', 'ANULADA') NOT NULL DEFAULT 'REGISTRADA',
     UNIQUE KEY uk_estudiante_aula_estado (id_estudiante, id_aula, estado)
 );
 
 INSERT INTO aulas (id_aula, periodo, grado, seccion, capacidad_maxima, vacantes) VALUES
-('550e8400-e29b-41d4-a716-446655440011', '2026', '3ro Primaria', 'A', 25, 1),
-('550e8400-e29b-41d4-a716-446655440012', '2026', '4to Primaria', 'B', 25, 0),
-('550e8400-e29b-41d4-a716-446655440013', '2026', '5to Primaria', 'A', 30, 10)
-ON DUPLICATE KEY UPDATE vacantes = VALUES(vacantes);
+('550e8400-e29b-41d4-a716-446655440011', '2027', '1ro Secundaria', 'A', 35, 30),
+('550e8400-e29b-41d4-a716-446655440012', '2027', '2do Secundaria', 'A', 35, 28),
+('550e8400-e29b-41d4-a716-446655440014', '2027', '3ro Secundaria', 'A', 35, 25),
+('550e8400-e29b-41d4-a716-446655440013', '2027', '4to Secundaria', 'A', 40, 7),
+('550e8400-e29b-41d4-a716-446655440015', '2027', '5to Secundaria', 'A', 35, 1)
+ON DUPLICATE KEY UPDATE
+    periodo = VALUES(periodo),
+    grado = VALUES(grado),
+    seccion = VALUES(seccion),
+    capacidad_maxima = VALUES(capacidad_maxima),
+    vacantes = VALUES(vacantes);
 
 
 /* 5. BASE DE DATOS: colegio_academico_db (Puerto 8083 - academico-service) */

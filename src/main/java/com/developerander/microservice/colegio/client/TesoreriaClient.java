@@ -2,6 +2,8 @@ package com.developerander.microservice.colegio.client;
 
 import com.developerander.microservice.colegio.dto.DeudaResponse;
 import com.developerander.microservice.colegio.exception.ReglaNegocioException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +20,10 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Date;
 import java.util.Map;
 import java.util.UUID;
 
@@ -32,6 +37,9 @@ public class TesoreriaClient {
 
     @Value("${servicios.tesoreria.url:http://localhost:8081}")
     private String tesoreriaUrl;
+
+    @Value("${app.security.jwt.secret:colegio-secret-key-apf3-2026-muy-larga-256bits}")
+    private String jwtSecret;
 
     private HttpHeaders buildPropagatedHeaders() {
         HttpHeaders headers = new HttpHeaders();
@@ -77,7 +85,7 @@ public class TesoreriaClient {
 
     public UUID generarCargo(UUID idEstudiante, UUID idCargoSugerido, String concepto, BigDecimal monto) {
         String url = tesoreriaUrl + "/api/v1/cargos";
-        String conceptoFinal = (concepto != null && !concepto.isBlank()) ? concepto : "Matrícula Regular 2026";
+        String conceptoFinal = (concepto != null && !concepto.isBlank()) ? concepto : "Matrícula Regular 2027";
         BigDecimal montoFinal = (monto != null) ? monto : new BigDecimal("300.00");
 
         try {
@@ -102,6 +110,52 @@ public class TesoreriaClient {
             throw new ReglaNegocioException("ERR-TES-503",
                     "No se pudo generar el cargo en TesoreriaService", 503);
         }
+    }
+
+    public void generarCuotasPension(
+            UUID idEstudiante,
+            int anioLectivo,
+            int cantidadCuotas,
+            BigDecimal montoPorCuota,
+            LocalDate primeraFechaVencimiento) {
+        String url = tesoreriaUrl + "/api/v1/cargos/cuotas/pension";
+        Map<String, Object> body = Map.of(
+                "idEstudiante", idEstudiante.toString(),
+                "anioLectivo", anioLectivo,
+                "cantidadCuotas", cantidadCuotas,
+                "montoPorCuota", montoPorCuota,
+                "primeraFechaVencimiento", primeraFechaVencimiento.toString()
+        );
+        HttpHeaders headers = buildPropagatedHeaders();
+        headers.setBearerAuth(crearTokenServicioMatricula());
+
+        try {
+            log.info("🔗 [SOA] POST {} | Estudiante: {} | Año: {} | Cuotas: {} x S/. {}",
+                    url, idEstudiante, anioLectivo, cantidadCuotas, montoPorCuota);
+            restTemplate.exchange(url, HttpMethod.POST, new HttpEntity<>(body, headers), String.class);
+        } catch (HttpStatusCodeException e) {
+            log.error("❌ [SOA] TesoreriaService no pudo generar cuotas (HTTP {}): {}",
+                    e.getStatusCode(), e.getResponseBodyAsString());
+            int status = e.getStatusCode().value() == 409 ? 409 : 503;
+            throw new ReglaNegocioException("ERR-TES-PLAN",
+                    "No se pudo generar el plan de cuotas en TesoreriaService (HTTP "
+                            + e.getStatusCode().value() + ")", status);
+        } catch (RestClientException e) {
+            log.error("🚫 [SOA] Error al generar cuotas en TesoreriaService: {}", e.getMessage());
+            throw new ReglaNegocioException("ERR-TES-503",
+                    "No se pudo generar el plan de cuotas en TesoreriaService", 503);
+        }
+    }
+
+    private String crearTokenServicioMatricula() {
+        Instant ahora = Instant.now();
+        return Jwts.builder()
+                .subject("matricula-service")
+                .claim("rol", "MATRICULA_SERVICE")
+                .issuedAt(Date.from(ahora))
+                .expiration(Date.from(ahora.plusSeconds(60)))
+                .signWith(Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8)))
+                .compact();
     }
 
     public void pagarCargo(UUID idCargo) {

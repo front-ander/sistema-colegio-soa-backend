@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;                        // Activa las validaciones de @NotNull, etc.
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 // ══════════════════════════════════════════════════════════════════════
@@ -72,6 +73,12 @@ public class MatriController {
     @ResponseStatus(HttpStatus.OK)          // Siempre devuelve 200
     public List<MatriEntity> getAllMatriculas() {
         return matriService.getAllMatriculas(); // Delega al service
+    }
+
+    @Operation(summary = "Consultar el año lectivo actual")
+    @GetMapping("/configuracion")
+    public Map<String, Integer> getConfiguracion() {
+        return Map.of("anioLectivo", matriService.getAnioLectivoActual());
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -220,7 +227,7 @@ public class MatriController {
         summary = "Confirmar pago de matrícula pendiente",
         description = "Cambia una matrícula de PENDIENTE_PAGO a REGISTRADA al recibir el pago del cargo en Tesorería."
     )
-    @PatchMapping("/confirmar-pago/{idCargo}")
+    @RequestMapping(value = "/confirmar-pago/{idCargo}", method = {RequestMethod.PATCH, RequestMethod.POST})
     public ResponseEntity<MatriEntity> confirmarPagoPorCargo(@PathVariable UUID idCargo) {
         return matriService.confirmarPagoPorCargo(idCargo)
                 .map(ResponseEntity::ok)

@@ -41,6 +41,9 @@ public class MatriEntity {
     @Column(name = "id_aula", nullable = false)
     private UUID idAula;                    // Referencia al microservicio de Aulas
 
+    @Column(name = "anio_lectivo")
+    private Integer anioLectivo;
+
     // ── DATOS DE LA MATRÍCULA ─────────────────────────────────────────
     @NotNull(message = "La fecha de matrícula es obligatoria")
     @Column(name = "fecha_matricula", nullable = false)
@@ -56,7 +59,7 @@ public class MatriEntity {
     private boolean simularFallo = false;
 
     @Transient
-    private String concepto = "Matrícula Regular 2026";
+    private String concepto = "Matrícula Regular 2027";
 
     @Transient
     private java.math.BigDecimal monto = new java.math.BigDecimal("300.00");

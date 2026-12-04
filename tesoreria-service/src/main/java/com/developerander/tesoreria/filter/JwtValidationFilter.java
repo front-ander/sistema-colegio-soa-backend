@@ -48,6 +48,12 @@ public class JwtValidationFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
+        if (("GET".equalsIgnoreCase(request.getMethod()) && path.equals("/demo-pago.html"))
+                || ("POST".equalsIgnoreCase(request.getMethod())
+                    && path.equals("/api/v1/cargos/pago-demo-link"))) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         if (!jwtEnabled) {
             filterChain.doFilter(request, response);
@@ -68,6 +74,8 @@ public class JwtValidationFilter extends OncePerRequestFilter {
                     .parseSignedClaims(token)
                     .getPayload();
 
+            request.setAttribute("jwt-rol", claims.get("rol", String.class));
+            request.setAttribute("jwt-id-estudiante", claims.get("idEstudiante", String.class));
             log.info("✅ [TESORERIA-JWT] Autorizado | Usuario: {} | Rol: {}",
                     claims.getSubject(), claims.get("rol", String.class));
             filterChain.doFilter(request, response);

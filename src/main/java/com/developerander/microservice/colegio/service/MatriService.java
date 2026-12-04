@@ -2,18 +2,23 @@ package com.developerander.microservice.colegio.service;
 
 import com.developerander.microservice.colegio.entity.EstadoMatricula;
 import com.developerander.microservice.colegio.entity.MatriEntity;
+import com.developerander.microservice.colegio.event.PagoConfirmadoEvent;
 import com.developerander.microservice.colegio.filter.CorrelationIdFilter;
 import com.developerander.microservice.colegio.orchestrator.ProcesoMatricula;
+import com.developerander.microservice.colegio.client.TesoreriaClient;
 import com.developerander.microservice.colegio.repository.AulaRepository;
 import com.developerander.microservice.colegio.repository.MatriRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,6 +35,28 @@ public class MatriService {
     @Autowired
     private ProcesoMatricula procesoMatricula;
 
+    @Autowired
+    private TesoreriaClient tesoreriaClient;
+
+    @Autowired
+    private ApplicationEventPublisher eventPublisher;
+
+    @Value("${app.pension.installments:10}")
+    private int cantidadCuotasPension;
+
+    @Value("${app.pension.monthly-amount:400.00}")
+    private BigDecimal montoCuotaPension;
+
+    @Value("${app.pension.first-due-date:2027-03-22}")
+    private LocalDate primeraFechaVencimientoPension;
+
+    @Value("${app.academic.year:2027}")
+    private int anioLectivoActual;
+
+    public int getAnioLectivoActual() {
+        return anioLectivoActual;
+    }
+
     @Transactional(readOnly = true)
     public List<MatriEntity> getAllMatriculas() {
         return matriRepository.findAll();
@@ -43,7 +70,9 @@ public class MatriService {
     @Transactional
     public MatriEntity createMatricula(MatriEntity matriEntity) {
         String correlationId = extraerCorrelationId();
-        return procesoMatricula.ejecutar(matriEntity, correlationId);
+        MatriEntity creada = procesoMatricula.ejecutar(matriEntity, correlationId);
+        generarCuotasPensionSiRegistrada(creada);
+        return creada;
     }
 
     @Transactional
@@ -76,7 +105,10 @@ public class MatriService {
         return matriRepository.findByIdCargo(idCargo).map(m -> {
             if (m.getEstado() == EstadoMatricula.PENDIENTE_PAGO) {
                 m.setEstado(EstadoMatricula.REGISTRADA);
-                return matriRepository.save(m);
+                MatriEntity actualizada = matriRepository.save(m);
+                generarCuotasPensionSiRegistrada(actualizada);
+                eventPublisher.publishEvent(new PagoConfirmadoEvent(actualizada.getIdEstudiante(), idCargo));
+                return actualizada;
             }
             return m;
         });
@@ -84,7 +116,26 @@ public class MatriService {
 
     @Transactional
     public MatriEntity promoverDeEspera(UUID idMatricula, String concepto, BigDecimal monto, boolean pagoInmediato) {
-        return procesoMatricula.promoverDeEspera(idMatricula, concepto, monto, pagoInmediato, extraerCorrelationId());
+        MatriEntity promovida = procesoMatricula.promoverDeEspera(
+                idMatricula, concepto, monto, pagoInmediato, extraerCorrelationId());
+        generarCuotasPensionSiRegistrada(promovida);
+        return promovida;
+    }
+
+    private void generarCuotasPensionSiRegistrada(MatriEntity matricula) {
+        if (matricula.getEstado() != EstadoMatricula.REGISTRADA) {
+            return;
+        }
+        if (matricula.getAnioLectivo() == null) {
+            throw new IllegalStateException("La matrícula registrada no tiene año lectivo.");
+        }
+
+        tesoreriaClient.generarCuotasPension(
+                matricula.getIdEstudiante(),
+                matricula.getAnioLectivo(),
+                cantidadCuotasPension,
+                montoCuotaPension,
+                primeraFechaVencimientoPension.withYear(matricula.getAnioLectivo()));
     }
 
     @Transactional

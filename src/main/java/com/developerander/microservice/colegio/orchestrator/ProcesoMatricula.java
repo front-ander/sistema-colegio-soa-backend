@@ -15,6 +15,7 @@ import com.developerander.microservice.colegio.repository.MatriRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,9 @@ public class ProcesoMatricula {
 
         private static final Logger log = LoggerFactory.getLogger(ProcesoMatricula.class);
         private static final UUID CARGO_VACIO = UUID.fromString("00000000-0000-0000-0000-000000000000");
+
+        @Value("${app.academic.year:2027}")
+        private int anioLectivoActual;
 
     @Autowired
     private EstudianteClient estudianteClient;
@@ -51,15 +55,17 @@ public class ProcesoMatricula {
         // 1. Validar existencia del estudiante en alumnos-service (http://localhost:8082)
         estudianteClient.validarExistencia(matricula.getIdEstudiante());
 
-        // 2. Validar duplicados (REGISTRADA, PENDIENTE_PAGO o EN_ESPERA en la misma aula)
-        if (matriRepository.existsByIdEstudianteAndIdAulaAndEstadoIn(
+        // El año lectivo es independiente de la fecha en que se solicita la matrícula.
+        int anioLectivo = anioLectivoActual;
+        matricula.setAnioLectivo(anioLectivo);
+        if (matriRepository.existsByIdEstudianteAndAnioLectivoAndEstadoIn(
                 matricula.getIdEstudiante(),
-                matricula.getIdAula(),
+                anioLectivo,
                 List.of(EstadoMatricula.REGISTRADA, EstadoMatricula.PENDIENTE_PAGO, EstadoMatricula.EN_ESPERA))) {
-            log.warn("❌ [ERR-DUP] El estudiante {} ya tiene matrícula o solicitud activa en el aula {}",
-                    matricula.getIdEstudiante(), matricula.getIdAula());
+            log.warn("❌ [ERR-DUP] El estudiante {} ya tiene una matrícula activa para el año lectivo {}",
+                    matricula.getIdEstudiante(), anioLectivo);
             throw new ReglaNegocioException("ERR-DUP",
-                    "El estudiante ya tiene una matrícula activa, pendiente de pago o en cola de espera en esta aula", 409);
+                    "El estudiante ya tiene una matrícula o solicitud activa para el año lectivo " + anioLectivo, 409);
         }
 
         // 3. Validar vacantes con bloqueo pesimista (SELECT ... FOR UPDATE)
@@ -159,6 +165,10 @@ public class ProcesoMatricula {
                 if (matricula.getEstado() != EstadoMatricula.EN_ESPERA) {
                         throw new ReglaNegocioException("ERR-ESTADO",
                                         "Solo se pueden promover matrículas en estado EN_ESPERA", 409);
+                }
+
+                if (matricula.getAnioLectivo() == null) {
+                        matricula.setAnioLectivo(anioLectivoActual);
                 }
 
                 Aula aula = aulaRepository.findByIdForUpdate(matricula.getIdAula())

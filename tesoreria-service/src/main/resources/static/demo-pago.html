@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Pago de demostración - Colegio</title>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f6fb; font: 16px system-ui, sans-serif; color: #172033; }
+        main { width: min(90vw, 440px); padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 12px 32px #1020401a; text-align: center; }
+        h1 { font-size: 1.4rem; }
+        #status { color: #475569; line-height: 1.5; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Pago de demostración</h1>
+    <p id="status">Registrando el pago local. No se realizará ningún cobro bancario.</p>
+</main>
+<script>
+    (async function () {
+        const status = document.getElementById('status');
+        const token = new URLSearchParams(window.location.search).get('token');
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        if (!token) {
+            status.textContent = 'El enlace no contiene un código de pago. Genera un QR nuevo desde el portal.';
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/v1/cargos/pago-demo-link', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.mensaje || `No se pudo registrar el pago (HTTP ${response.status}).`);
+            }
+            status.textContent = 'Pago local registrado correctamente. No se realizó ningún cobro bancario.';
+        } catch (error) {
+            status.textContent = error.message || 'No se pudo conectar con Tesorería. Verifica que el servicio esté activo.';
+        }
+    })();
+</script>
+</body>
+</html>

@@ -10,9 +10,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.List;
 
 @Repository
 public interface AulaRepository extends JpaRepository<Aula, UUID> {
+
+    List<Aula> findAllByOrderByPeriodoAscGradoAscSeccionAsc();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM Aula a WHERE a.idAula = :id")

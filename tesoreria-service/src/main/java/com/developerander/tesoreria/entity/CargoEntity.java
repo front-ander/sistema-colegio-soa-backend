@@ -8,7 +8,9 @@ import java.time.LocalDate;
 // Mapea la tabla `cargos` en la base de datos `colegio_tesoreria_db`
 @Data
 @Entity
-@Table(name = "cargos")
+@Table(name = "cargos", uniqueConstraints = @UniqueConstraint(
+        name = "uk_cargo_pension_anio_cuota",
+        columnNames = {"id_estudiante", "tipo_cargo", "anio_lectivo", "numero_cuota"}))
 public class CargoEntity {
 
     @Id
@@ -33,4 +35,14 @@ public class CargoEntity {
 
     @Column(name = "motivo_anulacion", length = 255)
     private String motivoAnulacion;     // Se llena cuando se ejecuta compensación Saga
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_cargo", length = 20)
+    private TipoCargo tipoCargo = TipoCargo.MATRICULA;
+
+    @Column(name = "anio_lectivo")
+    private Integer anioLectivo;
+
+    @Column(name = "numero_cuota")
+    private Integer numeroCuota;
 }
